@@ -1,9 +1,20 @@
 # Paid-media section — source for the AI Studio workspace
 
-This is a **plain text file on purpose.** The previous attempts failed because they
-were `.zip` attachments, and Gemini's attachment pipeline rejects `application/zip`
-with `INVALID_ARGUMENT` before the agent runs — which is why those turns showed
-"Invalid argument" after 0s. Text and images are accepted; archives are not.
+**Do not attach this as a `.zip`.** Two earlier attempts failed that way: AI Studio
+returned `Invalid argument` after 0s, which is the API rejecting the request payload
+before the agent runs. A `.webp` upload failed the same way — AI Studio showed the
+files with generic document icons rather than image thumbnails, so it never recognised
+them as images.
+
+The captures are therefore shipped as **JPEG**, and this source is shipped as **plain
+text**.
+
+## Before uploading 29 images, test with 2
+
+Attach just two JPEGs and send. If that fails, the attachment path is the problem and
+no amount of reformatting will help — use the workspace's own code/file panel (the
+`</>` and folder icons in the toolbar) to create files directly, which bypasses the
+chat attachment pipeline entirely.
 
 ## Instructions for the agent
 
@@ -46,13 +57,12 @@ and every tile renders empty with no error. The root should be
 
 ## The 29 images
 
-The images are a separate upload: every `*.webp` in `public/media/paid-media/`. WebP is
-an accepted attachment type, so they can be uploaded directly. They must land at that
-exact path — the registries reference `/media/paid-media/<name>.webp`.
+Every `*.jpg` in `public/media/paid-media/` — 1.9 MB in total, largest 134 KB. They
+must land at that exact path; the registries reference `/media/paid-media/<name>.jpg`.
 
-Two of them are redacted derivatives. After they land, confirm the two dashboard
-captures still show solid REDACTED blocks over the account identifiers. If they do not,
-the wrong files were copied, and the unredacted originals must never ship.
+Two are redacted derivatives. After they land, confirm the two dashboard captures still
+show solid REDACTED blocks over the account identifiers. If they do not, the wrong
+files were copied, and the unredacted originals must never ship.
 
 ---
 
@@ -148,7 +158,7 @@ export interface PaidMediaCreative extends PaidMediaImageAsset {
 // ---------------------------------------------------------------------------
 export const GOOGLE_ADS_REPORT: PaidMediaReport = {
   id: 'gads-report-01',
-  src: '/media/paid-media/gads-report-performance-totals-1600.webp',
+  src: '/media/paid-media/gads-report-performance-totals-1600.jpg',
   sourceFile: '3353210d-384b-43e0-b26b-83586934e310.JPG',
   alt:
     'Google Ads performance table showing the column labels Clicks, Impr., CTR, Avg. CPC, Cost, Cost per conversion, Conversions, Conversion value and Conversion value per cost, four campaign rows, and a shaded total row reading 151,202 clicks, 2,603,774 impressions and a 5.81% click-through rate.',
@@ -235,7 +245,7 @@ export const GOOGLE_ADS_REPORT: PaidMediaReport = {
 export const GOOGLE_ADS_CREATIVES: PaidMediaCreative[] = [
   {
     id: 'gads-creative-body-sculpting-uk',
-    src: '/media/paid-media/gads-creative-body-sculpting-uk-booking-470.webp',
+    src: '/media/paid-media/gads-creative-body-sculpting-uk-booking-470.jpg',
     sourceFile: '099499a4-ac67-4b84-b39b-b6c8ddd5afbe.JPG',
     brandAsShown: 'Body Sculpting UK Ltd.',
     displayUrl: 'www.bodysculptinguk.com/body-sculpting/uk',
@@ -252,7 +262,7 @@ export const GOOGLE_ADS_CREATIVES: PaidMediaCreative[] = [
   },
   {
     id: 'gads-creative-ghl-starboys',
-    src: '/media/paid-media/gads-creative-ghl-starboys-automation-644.webp',
+    src: '/media/paid-media/gads-creative-ghl-starboys-automation-644.jpg',
     sourceFile: '38e7d263-48de-4d76-96ed-8616f4ff6960.JPG',
     brandAsShown: 'GHL STARBOYS',
     displayUrl: 'www.ghlstarboys.com/gohighlevel/expert-va',
@@ -269,7 +279,7 @@ export const GOOGLE_ADS_CREATIVES: PaidMediaCreative[] = [
   },
   {
     id: 'gads-creative-rozi-academy',
-    src: '/media/paid-media/gads-creative-rozi-academy-va-360.webp',
+    src: '/media/paid-media/gads-creative-rozi-academy-va-360.jpg',
     sourceFile: 'b629ee6b-e86e-463d-a48e-5b22b89fdb96.JPG',
     brandAsShown: 'Rozi Academy',
     displayUrl: 'www.roziacademy.com/virtual/assistant',
@@ -375,7 +385,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'account-dashboard',
     platform: 'Google Ads',
     tile: 'feature',
-    src: '/media/paid-media/gads-account-manager-alltime-redacted-1534.webp',
+    src: '/media/paid-media/gads-account-manager-alltime-redacted-1534.jpg',
     sourceFile: '1a2ac642-37e8-4f30-bcd7-df184f3a1d33.JPG',
     duplicateOf: '975df0ac-aa22-4912-afa8-a154621dc55d.JPG',
     derivative: 'redacted',
@@ -403,7 +413,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'account-dashboard',
     platform: 'Google Ads',
     tile: 'wide',
-    src: '/media/paid-media/gads-account-overview-redacted-818.webp',
+    src: '/media/paid-media/gads-account-overview-redacted-818.jpg',
     sourceFile: 'c12c7121-0033-4ef1-a0dc-f1fe265c9b0d.JPG',
     derivative: 'redacted',
     width: 818,
@@ -434,7 +444,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'performance-report',
     platform: 'Google Ads',
     tile: 'feature',
-    src: '/media/paid-media/gads-report-performance-totals-1600.webp',
+    src: '/media/paid-media/gads-report-performance-totals-1600.jpg',
     sourceFile: '3353210d-384b-43e0-b26b-83586934e310.JPG',
     derivative: 'recompressed-only',
     width: 1600,
@@ -465,7 +475,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'performance-report',
     platform: 'Google Ads',
     tile: 'wide',
-    src: '/media/paid-media/gads-report-gbp-381k-impr-1600.webp',
+    src: '/media/paid-media/gads-report-gbp-381k-impr-1600.jpg',
     sourceFile: '46a6c52e-2de2-4cd8-bcfe-5d9ca0b7f045.JPG',
     derivative: 'recompressed-only',
     width: 1600,
@@ -493,7 +503,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'performance-report',
     platform: 'Google Ads',
     tile: 'wide',
-    src: '/media/paid-media/gads-report-gbp-158k-impr-1570.webp',
+    src: '/media/paid-media/gads-report-gbp-158k-impr-1570.jpg',
     sourceFile: 'f03d261a-6d64-40ea-b15b-3e9ac03cf711.JPG',
     derivative: 'recompressed-only',
     width: 1570,
@@ -524,7 +534,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'performance-report',
     platform: 'Google Ads',
     tile: 'tall',
-    src: '/media/paid-media/gads-report-gbp-account-rollup-782.webp',
+    src: '/media/paid-media/gads-report-gbp-account-rollup-782.jpg',
     sourceFile: '6c521374-e82d-4f48-b082-0cb3af391b20.JPG',
     derivative: 'recompressed-only',
     width: 782,
@@ -555,7 +565,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'performance-report',
     platform: 'Google Ads',
     tile: 'wide',
-    src: '/media/paid-media/gads-report-eur-875k-impr-1206.webp',
+    src: '/media/paid-media/gads-report-eur-875k-impr-1206.jpg',
     sourceFile: '9cb0654e-d5a5-4800-8e8f-b3f30cef81c0.JPG',
     derivative: 'recompressed-only',
     width: 1206,
@@ -587,7 +597,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'performance-report',
     platform: 'Google Ads',
     tile: 'tall',
-    src: '/media/paid-media/gads-report-chf-12953-clicks-948.webp',
+    src: '/media/paid-media/gads-report-chf-12953-clicks-948.jpg',
     sourceFile: '20f73ec6-addd-479c-89bd-ac23c820fabb.JPG',
     derivative: 'recompressed-only',
     width: 948,
@@ -616,7 +626,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'performance-report',
     platform: 'Google Ads',
     tile: 'wide',
-    src: '/media/paid-media/gads-report-aud-28k-impr-1467.webp',
+    src: '/media/paid-media/gads-report-aud-28k-impr-1467.jpg',
     sourceFile: 'dbe3bf9d-c8e2-4d6e-bc76-fc5fcaeea893.JPG',
     derivative: 'recompressed-only',
     width: 1467,
@@ -643,7 +653,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'performance-report',
     platform: 'Google Ads',
     tile: 'standard',
-    src: '/media/paid-media/gads-report-usd-419k-impr-1080.webp',
+    src: '/media/paid-media/gads-report-usd-419k-impr-1080.jpg',
     sourceFile: '27bda672-5918-4eb4-9c87-7b9b8817ed98.JPG',
     derivative: 'recompressed-only',
     width: 1080,
@@ -670,7 +680,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'performance-report',
     platform: 'Google Ads',
     tile: 'standard',
-    src: '/media/paid-media/gads-report-usd-1-5m-impr-1200.webp',
+    src: '/media/paid-media/gads-report-usd-1-5m-impr-1200.jpg',
     sourceFile: 'a9128e1c-bca8-4607-a95a-63b09e71b5ce.JPG',
     derivative: 'recompressed-only',
     width: 1200,
@@ -699,7 +709,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'performance-report',
     platform: 'Google Ads',
     tile: 'wide',
-    src: '/media/paid-media/gads-report-usd-829k-impr-847.webp',
+    src: '/media/paid-media/gads-report-usd-829k-impr-847.jpg',
     sourceFile: '5cfb81d9-7438-4446-99be-8309c89d3d22.JPG',
     duplicateOf: 'e778c4d5-3bd0-4e16-a14f-1a7443542314.JPG',
     derivative: 'recompressed-only',
@@ -728,7 +738,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'performance-report',
     platform: 'Google Ads',
     tile: 'wide',
-    src: '/media/paid-media/gads-report-usd-roas-rows-1408.webp',
+    src: '/media/paid-media/gads-report-usd-roas-rows-1408.jpg',
     sourceFile: '013062c8-68df-4054-bc2a-5b1d3c8ffb55.JPG',
     derivative: 'recompressed-only',
     width: 1408,
@@ -754,7 +764,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'performance-report',
     platform: 'Google Ads',
     tile: 'wide',
-    src: '/media/paid-media/gads-report-usd-campaign-deltas-1058.webp',
+    src: '/media/paid-media/gads-report-usd-campaign-deltas-1058.jpg',
     sourceFile: '9fbd667f-22cb-4a00-8882-76618cf69436.JPG',
     derivative: 'recompressed-only',
     width: 1058,
@@ -784,7 +794,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'performance-report',
     platform: 'Google Ads',
     tile: 'wide',
-    src: '/media/paid-media/gads-report-usd-pmax-rollup-832.webp',
+    src: '/media/paid-media/gads-report-usd-pmax-rollup-832.jpg',
     sourceFile: '76435908-29b4-4df8-8fd8-beb84dc1d3c2.JPG',
     duplicateOf: 'f56b509a-f020-40ce-9b4e-a35769e52463.JPG',
     derivative: 'recompressed-only',
@@ -818,7 +828,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'meta',
     platform: 'Meta Ads',
     tile: 'tall',
-    src: '/media/paid-media/meta-ads-manager-spend-reach-634.webp',
+    src: '/media/paid-media/meta-ads-manager-spend-reach-634.jpg',
     sourceFile: 'a50be329-6d84-48ae-9788-c9d312bf7c49.JPG',
     derivative: 'recompressed-only',
     width: 634,
@@ -852,7 +862,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     platform: 'Google Ads',
     tile: 'standard',
     featured: true,
-    src: '/media/paid-media/gads-creative-body-sculpting-uk-booking-470.webp',
+    src: '/media/paid-media/gads-creative-body-sculpting-uk-booking-470.jpg',
     sourceFile: '099499a4-ac67-4b84-b39b-b6c8ddd5afbe.JPG',
     derivative: 'cropped-to-content',
     width: 470,
@@ -874,7 +884,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'creative',
     platform: 'Google Ads',
     tile: 'standard',
-    src: '/media/paid-media/gads-creative-body-sculpting-uk-consultation-502.webp',
+    src: '/media/paid-media/gads-creative-body-sculpting-uk-consultation-502.jpg',
     sourceFile: '2e962890-3e6f-4c33-a994-b9c8773949e8.JPG',
     derivative: 'recompressed-only',
     width: 502,
@@ -897,7 +907,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'creative',
     platform: 'Google Ads',
     tile: 'standard',
-    src: '/media/paid-media/gads-creative-body-sculpting-uk-fat-removal-559.webp',
+    src: '/media/paid-media/gads-creative-body-sculpting-uk-fat-removal-559.jpg',
     sourceFile: '4418fc30-2158-4486-a1ff-e5e4cfea12f9.JPG',
     derivative: 'recompressed-only',
     width: 559,
@@ -918,7 +928,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'creative',
     platform: 'Google Ads',
     tile: 'standard',
-    src: '/media/paid-media/gads-creative-body-sculpting-uk-solutions-604.webp',
+    src: '/media/paid-media/gads-creative-body-sculpting-uk-solutions-604.jpg',
     sourceFile: 'd2bd9d15-d8d3-41c2-ace9-15ec3666a2f5.JPG',
     derivative: 'recompressed-only',
     width: 604,
@@ -939,7 +949,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'creative',
     platform: 'Google Ads',
     tile: 'wide',
-    src: '/media/paid-media/gads-creative-body-sculpting-uk-sale-desktop-780.webp',
+    src: '/media/paid-media/gads-creative-body-sculpting-uk-sale-desktop-780.jpg',
     sourceFile: 'fc8368e6-2d55-415b-a960-e76f46d2193e.JPG',
     derivative: 'recompressed-only',
     width: 780,
@@ -961,7 +971,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'creative',
     platform: 'Google Ads',
     tile: 'standard',
-    src: '/media/paid-media/gads-creative-body-sculpting-uk-call-mobile-595.webp',
+    src: '/media/paid-media/gads-creative-body-sculpting-uk-call-mobile-595.jpg',
     sourceFile: '464aff5f-e12c-4fa9-93df-b97c19545d5b.JPG',
     derivative: 'recompressed-only',
     width: 595,
@@ -983,7 +993,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'creative',
     platform: 'Google Ads',
     tile: 'wide',
-    src: '/media/paid-media/gads-creative-body-sculpting-uk-call-desktop-1036.webp',
+    src: '/media/paid-media/gads-creative-body-sculpting-uk-call-desktop-1036.jpg',
     sourceFile: 'b3d5d989-e67e-4ec0-84d0-9b5e218e51a6.JPG',
     derivative: 'recompressed-only',
     width: 1036,
@@ -1004,7 +1014,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'creative',
     platform: 'Google Ads',
     tile: 'wide',
-    src: '/media/paid-media/gads-creative-body-sculpting-uk-serp-1335.webp',
+    src: '/media/paid-media/gads-creative-body-sculpting-uk-serp-1335.jpg',
     sourceFile: 'e4b7f033-c61a-40a7-8a77-887f7fb60a8d.JPG',
     derivative: 'recompressed-only',
     width: 1335,
@@ -1029,7 +1039,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     platform: 'Google Ads',
     tile: 'standard',
     featured: true,
-    src: '/media/paid-media/gads-creative-ghl-starboys-automation-644.webp',
+    src: '/media/paid-media/gads-creative-ghl-starboys-automation-644.jpg',
     sourceFile: '38e7d263-48de-4d76-96ed-8616f4ff6960.JPG',
     derivative: 'cropped-to-content',
     width: 644,
@@ -1051,7 +1061,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'creative',
     platform: 'Google Ads',
     tile: 'standard',
-    src: '/media/paid-media/gads-creative-ghl-starboys-va-rate-752.webp',
+    src: '/media/paid-media/gads-creative-ghl-starboys-va-rate-752.jpg',
     sourceFile: '410e03d2-1d57-4803-bbfd-a9394e8df084.JPG',
     derivative: 'recompressed-only',
     width: 752,
@@ -1072,7 +1082,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'creative',
     platform: 'Google Ads',
     tile: 'wide',
-    src: '/media/paid-media/gads-creative-ghl-starboys-va-desktop-759.webp',
+    src: '/media/paid-media/gads-creative-ghl-starboys-va-desktop-759.jpg',
     sourceFile: '55364dba-d7e7-4cf1-ac4d-5abd9e02e0ef.JPG',
     derivative: 'recompressed-only',
     width: 759,
@@ -1093,7 +1103,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     category: 'creative',
     platform: 'Google Ads',
     tile: 'wide',
-    src: '/media/paid-media/gads-creative-ghl-starboys-workflow-1059.webp',
+    src: '/media/paid-media/gads-creative-ghl-starboys-workflow-1059.jpg',
     sourceFile: '96327ddd-5c47-49e4-886c-7f5744666ce6.JPG',
     derivative: 'recompressed-only',
     width: 1059,
@@ -1115,7 +1125,7 @@ export const PAID_MEDIA_ARCHIVE: ArchiveCapture[] = [
     platform: 'Google Ads',
     tile: 'tall',
     featured: true,
-    src: '/media/paid-media/gads-creative-rozi-academy-va-360.webp',
+    src: '/media/paid-media/gads-creative-rozi-academy-va-360.jpg',
     sourceFile: 'b629ee6b-e86e-463d-a48e-5b22b89fdb96.JPG',
     derivative: 'cropped-to-content',
     width: 360,

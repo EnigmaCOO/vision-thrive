@@ -87,7 +87,7 @@ export interface PaidMediaCreative extends PaidMediaImageAsset {
 // ---------------------------------------------------------------------------
 export const GOOGLE_ADS_REPORT: PaidMediaReport = {
   id: 'gads-report-01',
-  src: '/media/paid-media/gads-report-performance-totals-1600.webp',
+  src: '/media/paid-media/gads-report-performance-totals-1600.jpg',
   sourceFile: '3353210d-384b-43e0-b26b-83586934e310.JPG',
   alt:
     'Google Ads performance table showing the column labels Clicks, Impr., CTR, Avg. CPC, Cost, Cost per conversion, Conversions, Conversion value and Conversion value per cost, four campaign rows, and a shaded total row reading 151,202 clicks, 2,603,774 impressions and a 5.81% click-through rate.',
@@ -174,7 +174,7 @@ export const GOOGLE_ADS_REPORT: PaidMediaReport = {
 export const GOOGLE_ADS_CREATIVES: PaidMediaCreative[] = [
   {
     id: 'gads-creative-body-sculpting-uk',
-    src: '/media/paid-media/gads-creative-body-sculpting-uk-booking-470.webp',
+    src: '/media/paid-media/gads-creative-body-sculpting-uk-booking-470.jpg',
     sourceFile: '099499a4-ac67-4b84-b39b-b6c8ddd5afbe.JPG',
     brandAsShown: 'Body Sculpting UK Ltd.',
     displayUrl: 'www.bodysculptinguk.com/body-sculpting/uk',
@@ -191,7 +191,7 @@ export const GOOGLE_ADS_CREATIVES: PaidMediaCreative[] = [
   },
   {
     id: 'gads-creative-ghl-starboys',
-    src: '/media/paid-media/gads-creative-ghl-starboys-automation-644.webp',
+    src: '/media/paid-media/gads-creative-ghl-starboys-automation-644.jpg',
     sourceFile: '38e7d263-48de-4d76-96ed-8616f4ff6960.JPG',
     brandAsShown: 'GHL STARBOYS',
     displayUrl: 'www.ghlstarboys.com/gohighlevel/expert-va',
@@ -208,7 +208,7 @@ export const GOOGLE_ADS_CREATIVES: PaidMediaCreative[] = [
   },
   {
     id: 'gads-creative-rozi-academy',
-    src: '/media/paid-media/gads-creative-rozi-academy-va-360.webp',
+    src: '/media/paid-media/gads-creative-rozi-academy-va-360.jpg',
     sourceFile: 'b629ee6b-e86e-463d-a48e-5b22b89fdb96.JPG',
     brandAsShown: 'Rozi Academy',
     displayUrl: 'www.roziacademy.com/virtual/assistant',
