@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --bg-main: #F2F7F8;
+    --bg-card: #FFFFFF;
+    --text-main: #053E4A;
+    --text-muted: #4B6E78;
+    --border-subtle: #D2E2E6;
+    --brand-teal: #053E4A;
+    --brand-teal-dark: #032A33;
+    --brand-teal-light: #0C5464;
+    --brand-gold: #F5CA12;
+  }
+  
+  .dark {
+    --bg-main: #053E4A;
+    --bg-card: #084957;
+    --text-main: #FFFFFF;
+    --text-muted: #A3CCD6;
+    --border-subtle: rgba(255, 255, 255, 0.12);
+    --brand-teal: #053E4A;
+    --brand-teal-dark: #032A33;
+    --brand-teal-light: #0C5464;
+    --brand-gold: #F5CA12;
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Buzz Interactive inspired geometric polygon masks */
+.clip-polygon-hero {
+  clip-path: polygon(0 4%, 100% 0%, 98% 96%, 2% 100%);
+  transition: clip-path 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clip-polygon-hero:hover {
+  clip-path: polygon(0 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.clip-polygon-card {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+}
+
+/* Custom scrollbar matching petrol teal and star gold */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #032A33;
+}
+::-webkit-scrollbar-thumb {
+  background: #0C5464;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F5CA12;
+}

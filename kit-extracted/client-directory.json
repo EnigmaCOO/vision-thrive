@@ -1,0 +1,152 @@
+[
+  {
+    "id": "client-01",
+    "name": "Top Notch Flooring",
+    "url": "https://tnremodelingflorida.com",
+    "marketAsSupplied": "USA",
+    "source": "Professional_Numbered_Business_Portfolio.pdf",
+    "relationship": "user-supplied client list; role unspecified",
+    "productionLogo": null,
+    "logoNote": "embedded in PDF; obtain original for production"
+  },
+  {
+    "id": "client-02",
+    "name": "Receipt Hunter",
+    "url": "https://construction.receipt-hunter.com",
+    "marketAsSupplied": "USA",
+    "source": "Professional_Numbered_Business_Portfolio.pdf",
+    "relationship": "user-supplied client list; role unspecified",
+    "productionLogo": null,
+    "logoNote": "embedded in PDF; obtain original for production"
+  },
+  {
+    "id": "client-03",
+    "name": "Heritage Hound",
+    "url": "https://getheritagehound.com",
+    "marketAsSupplied": "USA",
+    "source": "Professional_Numbered_Business_Portfolio.pdf",
+    "relationship": "user-supplied client list; role unspecified",
+    "productionLogo": null,
+    "logoNote": "embedded in PDF; obtain original for production"
+  },
+  {
+    "id": "client-04",
+    "name": "Bodies Boutique",
+    "url": "https://bodiesboutique.com",
+    "marketAsSupplied": "USA",
+    "source": "Professional_Numbered_Business_Portfolio.pdf",
+    "relationship": "user-supplied client list; role unspecified",
+    "productionLogo": null,
+    "logoNote": "embedded in PDF; obtain original for production"
+  },
+  {
+    "id": "client-05",
+    "name": "Baldwins Consulting",
+    "url": "https://baldwinsconsulting.com",
+    "marketAsSupplied": "Not specified",
+    "source": "Professional_Numbered_Business_Portfolio.pdf",
+    "relationship": "user-supplied client list; role unspecified",
+    "productionLogo": null,
+    "logoNote": "embedded in PDF; obtain original for production"
+  },
+  {
+    "id": "client-06",
+    "name": "Kennedy Coaching",
+    "url": "https://kennedycoaching.net",
+    "marketAsSupplied": "Australia",
+    "source": "Professional_Numbered_Business_Portfolio.pdf",
+    "relationship": "user-supplied client list; role unspecified",
+    "productionLogo": null,
+    "logoNote": "embedded in PDF; obtain original for production"
+  },
+  {
+    "id": "client-07",
+    "name": "Hauptsache",
+    "url": "https://hauptsache.at",
+    "marketAsSupplied": "Austria & Germany",
+    "source": "Professional_Numbered_Business_Portfolio.pdf",
+    "relationship": "user-supplied client list; role unspecified",
+    "productionLogo": null,
+    "logoNote": "embedded in PDF; obtain original for production"
+  },
+  {
+    "id": "client-08",
+    "name": "Zodiac Supplementation",
+    "url": "https://zodiacsupplementation.com",
+    "marketAsSupplied": "USA",
+    "source": "Professional_Numbered_Business_Portfolio.pdf",
+    "relationship": "user-supplied client list; role unspecified",
+    "productionLogo": null,
+    "logoNote": "embedded in PDF; obtain original for production"
+  },
+  {
+    "id": "client-09",
+    "name": "CoosjeBright",
+    "url": "https://coosjebright.com",
+    "marketAsSupplied": "Netherlands",
+    "source": "Professional_Numbered_Business_Portfolio.pdf",
+    "relationship": "user-supplied client list; role unspecified",
+    "productionLogo": null,
+    "logoNote": "embedded in PDF; obtain original for production"
+  },
+  {
+    "id": "client-10",
+    "name": "Sandoll",
+    "url": "https://sandoll.ca",
+    "marketAsSupplied": "USA",
+    "source": "Professional_Numbered_Business_Portfolio.pdf",
+    "relationship": "user-supplied client list; role unspecified",
+    "productionLogo": null,
+    "logoNote": "not provided"
+  },
+  {
+    "id": "client-11",
+    "name": "Black Magick Matters",
+    "url": "https://www.blackmagickmatters.com",
+    "marketAsSupplied": "USA",
+    "source": "Professional_Numbered_Business_Portfolio.pdf",
+    "relationship": "user-supplied client list; role unspecified",
+    "productionLogo": null,
+    "logoNote": "embedded in PDF; obtain original for production"
+  },
+  {
+    "id": "client-12",
+    "name": "Human Trusted",
+    "url": "https://humantrusted.io",
+    "marketAsSupplied": "USA",
+    "source": "Professional_Numbered_Business_Portfolio.pdf",
+    "relationship": "user-supplied client list; role unspecified",
+    "productionLogo": null,
+    "logoNote": "embedded in PDF; obtain original for production"
+  },
+  {
+    "id": "client-13",
+    "name": "Yasaman Luxe",
+    "url": "https://www.yasamanluxe.com",
+    "marketAsSupplied": "Germany",
+    "source": "Professional_Numbered_Business_Portfolio.pdf",
+    "relationship": "user-supplied client list; role unspecified",
+    "productionLogo": null,
+    "logoNote": "embedded in PDF; obtain original for production"
+  },
+  {
+    "id": "client-14",
+    "name": "Mainstreet",
+    "url": "https://www.mainst.biz",
+    "marketAsSupplied": "Canada",
+    "source": "Professional_Numbered_Business_Portfolio.pdf",
+    "relationship": "user-supplied client list; role unspecified",
+    "productionLogo": null,
+    "logoNote": "embedded in PDF; obtain original for production"
+  },
+  {
+    "id": "client-15",
+    "name": "University Kia",
+    "url": "https://www.universitykia.com",
+    "marketAsSupplied": "USA",
+    "source": "Professional_Numbered_Business_Portfolio.pdf",
+    "relationship": "user-supplied client list; role unspecified",
+    "productionLogo": null,
+    "logoNote": "not provided"
+  }
+]

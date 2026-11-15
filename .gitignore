@@ -1,0 +1,20 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Runtime enquiry store. server.ts recreates both on boot.
+# These fill with real customer names, email addresses and uploaded briefs,
+# which must never enter git history.
+data/enquiries.json
+data/uploads/
+
+# This project's lockfile is bun.lock. package-lock.json is a local npm artefact.
+package-lock.json
+
+# Transfer artefact for hand-carrying changes into AI Studio.
+ai-studio-sync.zip
