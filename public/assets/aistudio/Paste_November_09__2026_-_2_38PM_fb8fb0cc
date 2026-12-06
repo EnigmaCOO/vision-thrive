@@ -1,0 +1,274 @@
+# Vision Thrive — platform execution plan
+
+Prepared 9 November 2026. Planning deliverable; no production website has been built or deployed.
+
+## 1. Recommended direction
+
+Build an editorial, motion-led public website with React, Next.js and TypeScript, developed through Google AI Studio and deployed to Google Cloud Run. Use semantic web components for search discovery, accessibility, content editing and conversion. Develop a separate React Native mobile product only when its user journeys justify one.
+
+The business objective is qualified enquiries across marketing, technology, creative production, built-environment services and procurement. The website should make that breadth understandable within a few seconds, then lead each visitor to relevant work and a service-specific enquiry.
+
+Your message is the controlling scope. The supplied 73-page brief is a content and requirements source, including its developer notes; it is not permission to publish, send emails, run campaigns, or configure external accounts. Preserve supplied copy except where the explicit additions or identified inconsistencies require tracked editorial changes.
+
+### Google AI Studio and React Native
+
+Google documents a full-stack web environment with React as the default frontend, a Node.js backend, GitHub integration and Cloud Run deployment. Its separate Android path generates Kotlin/Jetpack Compose, which is not React Native. Google also documents a Next.js-to-Cloud-Run workflow. Start with a small deployment experiment to verify the selected account, region, framework and publishing path before building the full site. [AI Studio documentation](https://ai.google.dev/gemini-api/docs/aistudio-build-mode?authuser=467) · [Google's Next.js guide](https://cloud.google.com/use-cases/nextjs-app-building-guide)
+
+AI Studio is the development environment; Cloud Run is the production runtime. Source control, domain ownership, persistent storage, secrets, monitoring and backups must remain explicitly managed. If the generated project defaults to a client-only React application, require a deliberate migration to the agreed Next.js structure before content production. Do not label a client-only build as server-rendered.
+
+React Native remains a future client portal option: project progress, artwork approval, secure document exchange and push notifications. Share types, validation rules, API contracts and design tokens with the website. Do not assume DOM animation components transfer to native screens. Offline persistence, maps, location tracking, bookings and camera access in your message describe service capabilities, not automatic requirements for Vision Thrive's own website.
+
+## 2. Reference audit: what the evidence supports
+
+Reviewed the live public HTML, stylesheet, inline scripts and Webflow interaction configuration of [Buzz Interactive](https://www.buzzinteractive.co/). This is a source-level motion audit. The embedded browser failed and desktop browser control lacked permissions, so live visual behavior, mobile rendering, navigation continuity and frame rates remain unverified. Timings below are code settings, not measured experience. Shared interaction definitions may exist for other pages; their presence alone does not establish activation on the homepage.
+
+### A. Cinematic hero: polygon to full-screen video
+
+Evidence: `.video-wrapper` starts at 60% width and 60vh, clipped to an asymmetric four-point polygon. GSAP expands it to 100% width and 100vh with a rectangular clip. ScrollTrigger starts at `top 60%`, ends at `bottom bottom`, and scrubs progress over a `.sticky-track`; its base height is 200vh. A separate Webflow action defines pointer-driven rotation up to ±25 degrees on both axes. The video includes muted, looping, inline playback and an audio toggle.
+
+Why it matters: an unconventional media silhouette becomes an immersive brand statement as the visitor scrolls. This is a stronger signature than generic fade-in sections.
+
+Vision Thrive adaptation: retain the supplied static H1 and lead form in the first viewport, then reveal an original showreel directly below. Use one controlled desktop scroll sequence; reduce pointer tilt to a proposed ±4–6 degrees. Mobile gets a stable poster and explicit play control, without a long pinned scroll. Keep captions and playback controls available. A compelling showreel is an asset dependency, not something animation code can replace.
+
+### B. Typography: stagger, skew and reading masks
+
+Evidence: real homepage elements use `data-skew-up`: lines and words are split, words start 100% below the clipping line with −6 degree skew, and animate for 1.5 seconds using `expo.out` with 0.03-second stagger. Trigger: `top 85%`. About-section paragraphs use per-word masks whose width shrinks to zero with `scrub: 1`, between `top center` and `bottom center`.
+
+Other reveal utilities exist for word sliding, scaling and random letter opacity, but their selectors were not found on actual homepage elements in the inspected HTML. Treat them as available code, not verified visible effects.
+
+Vision Thrive adaptation: use masked line reveals on selected headings, proposed 700–900 ms with 50–80 ms stagger. Keep the SEO H1 and paragraph text readable before animation initializes. Reserve scroll-controlled reading effects for a short brand statement, never long service descriptions. Expose a single accessible text version; decorative split text must not be read repeatedly by screen readers.
+
+### C. Hero entrance and cycling service language
+
+Evidence: homepage markup contains a service-word ticker. Shared Webflow configuration includes a mobile hero sequence with rotation, translation, scale and opacity, with delayed `outExpo` stages. The exact desktop ticker cadence and live startup order were not verified.
+
+Vision Thrive adaptation: keep the brief's long H1 unchanged. Place a short animated supporting phrase in a reserved-size area if useful; avoid cycling the primary H1. No artificial loading screen or multi-second barrier before the quote action becomes usable. Proposed entrance completes within 900 ms, independent of video download.
+
+### D. Continuous client strip
+
+Evidence: duplicated marquee groups and a Webflow action move `.marquee-inner-wrap` from 0 to −99.6% over 15 seconds. This supports a continuous-loop design; the visual seam was not tested.
+
+Vision Thrive adaptation: approved client logos only, with the brief's minimum of six before showing the strip. Use a slower proposed 25–35-second loop, pause control and pause on hover/focus. Hide duplicate content from assistive technology. Reduced-motion mode renders a static wrapping grid.
+
+### E. Selected work: video previews and layered labels
+
+Evidence: desktop `.hover-video` elements play on hover and pause on leave; playback resets after 300 ms if still inactive. At viewport widths of 1024px or less, an IntersectionObserver uses a 0.5 threshold to manage playback. Webflow defines a title-width reveal plus staggered service chips using `outBack` easing.
+
+Vision Thrive adaptation: image-first project cards with optional short video previews. Pointer hover and keyboard focus expose equivalent controls; touch receives a visible play button and visible metadata. Load media near the viewport or on intent, pause offscreen, and limit concurrent playback. Use proposed 250–400 ms label transitions and 1.02–1.04 image scaling. Project titles and links remain visible without hover.
+
+### F. Services: spatial sequencing and responsive simplification
+
+Evidence: the homepage has a sticky services structure, with a base 250vh track, a 200vh override and an `auto` override. Shared actions define moving service imagery and hover-expanding pointer icons. These establish intended scroll choreography; its exact visible ordering still needs browser verification.
+
+Vision Thrive adaptation: nine service destinations grouped into four meaningful families. Desktop may pair a sticky visual panel with a changing service list; mobile becomes ordinary stacked content or accordions. Keep all links reachable by keyboard and avoid trapping visitors in a horizontal scroll sequence. Only one section should demand sustained scroll choreography.
+
+### G. Navigation, buttons and form states
+
+Evidence: navigation link text is cloned and rolls upward by 100% in 300 ms. Shared menu actions use 400 ms `inOutQuint` transforms. Button actions expand a background and scale an icon; some stages run for one second. Checkbox styling uses a 250 ms fill transition and scales selected chips to 0.9.
+
+Vision Thrive adaptation: use 180–250 ms hover/focus feedback, a 300–400 ms menu and a restrained fill/arrow transition. Keep label position and tap targets stable. Recreate behavior with semantic links, buttons and native form inputs. Do not reproduce duplicate accessible labels or rely on hover to disclose navigation.
+
+### H. Cursor, counters and physics footer
+
+Evidence: a custom pointer layer follows mouse coordinates; base CSS hides the system cursor and responsive CSS hides the custom layer at a breakpoint. Counters use IntersectionObserver and short intervals, resetting offscreen; the configured base duration is 3000 ms, though integer increments affect actual completion time. A Matter.js footer starts at 10% visibility, with four draggable image bodies, boundary walls and spring-like mouse constraints. The negative collision group means those four bodies do not collide with each other.
+
+Vision Thrive adaptation: keep the ordinary pointer by default; an optional decorative follower must never replace access to controls. Animate verified metrics once, proposed 800–1200 ms, then retain the values. Put original draggable visual objects only in the creative footer, loaded on demand, with a static alternative. Suspend simulation offscreen and on reduced motion. Three.js is not required to achieve this particular physics effect.
+
+### What should not be claimed from this audit
+
+No measured 60 FPS, Core Web Vitals result, exact mobile reproduction, cross-page transition, custom preloader behavior, or Three.js rendering was established. The inspected source does establish Webflow interactions, GSAP/ScrollTrigger, SplitType, Lenis, Matter.js and jQuery usage. Lenis is configured with `lerp: 0.1`, wheel multiplier 0.5 and `smoothTouch: false`; those are implementation settings, not a recommendation to slow Vision Thrive's scrolling.
+
+The first design sprint must capture desktop and mobile recordings, inspect hover/focus/menu behavior, test reduced motion and document any difference between these code findings and the running reference.
+
+## 3. Service architecture and content reconciliation
+
+Preserve the eight original service URLs. Add a ninth division, Technical Solutions & Procurement, based on your explicit request. Update every count-dependent heading, service dropdown, navigation grouping, footer, FAQ and overview consistently; keep those edits in a content change log.
+
+### Four service families
+
+- Digital Growth: Digital Marketing; Website Development; Ecommerce Solutions.
+- Creative & Production: Creative Studio; Printing & Branding; Corporate Gifts, Awards & Trophies.
+- Architecture & Visualization: Architecture & Town Planning; 3D Visualization & Animation.
+- Technical Solutions & Procurement: discovery, technology sourcing, RFQ/RFP support, public-sector procurement support, solution architecture and lifecycle coordination.
+
+Under Website Development, present capability sections for modern web interfaces, React Native mobile systems, backend/cloud infrastructure, and Applied AI & RAG. These can become dedicated landing pages when unique case studies and enough approved content exist. Do not create thin duplicate pages for every framework.
+
+Under Digital Marketing, group paid media channels separately from campaign objectives. Channels: Meta, Google, TikTok, Snapchat, Reddit (assumed correction of “Raddiet”), Microsoft/Bing, LinkedIn and X/Twitter. Objectives: ecommerce sales, qualified business leads, website traffic, retention and business development. “Full-stack advertising” means the connected service from strategy and creative through landing pages, measurement, CRM follow-up and reporting. It does not require building an ad-buying platform in release one.
+
+CRM automation coverage includes lead routing, deduplication, scoring, acknowledgement, follow-up tasks, nurture with appropriate marketing permission and failed-delivery alerts. Support a provider adapter; choose the actual CRM before live integration.
+
+### Procurement destination
+
+Proposed route: `/services/technical-solutions-procurement`. Show supply categories the company actually fulfills, the six requested workflow stages, supported markets and an RFQ CTA. Distinguish direct general supply from advisory procurement support. The form should capture organization, country, tender/reference number, submission deadline and timezone, requirements, quantities, delivery location and attachments.
+
+Create an editable credentials area for verified vendor registrations and supporting capability documents. Do not infer that Vision Thrive is an approved government vendor from the desired positioning. No automatic tender submission, award promise, supplier marketplace or bid-pricing engine is in the initial website scope.
+
+### Brief issues to resolve before copy freeze
+
+- Homepage lists 12 marketing tiles; detailed marketing page lists 13 including Brand Strategy. Include Brand Strategy in the canonical service model and align the homepage or explicitly curate it as a subset.
+- Add the missing catalog route: `/services/gifts-awards-trophies/catalog`. Filter by category, material and occasion; prefill a quote request. No public prices or checkout in this release.
+- Add detail routes `/portfolio/[slug]`, `/case-studies/[slug]` and `/blog/[slug]` to the implementation inventory, plus job details if needed.
+- Preserve original header/menu group intent, but add the fourth procurement group and revise “eight” language to “nine” after the service model is finalized.
+- The master upload field permits PDF/JPG/PNG/DOC/ZIP up to 20 MB, while printing copy also promises AI/PSD/INDD/EPS. Define accepted intake formats consistently; a safe first release can use the stated upload allowlist and explain secure transfer for source artwork.
+- The home process has five stages; the company page has six including Review. Model Review as a visible substage or standardize the sequence through an editorial decision.
+- The source's technology list is a capabilities list, not an instruction to install every technology. Likewise, “PostgreSQL Pool: Max 50 Conns” is not an approved production capacity limit.
+- Claims about app-store experience, licenses, manufacturing, offices, partner status, response times and supported languages need owner verification before publication. Treat sample AI visibility and predictable-lead-flow promises as copy to review, not guarantees.
+
+## 4. Experience and page system
+
+### Homepage composition
+
+Use a light editorial foundation, deep contrasting feature sections, bold headings and one approved brand accent. The exact colors, fonts and logo treatment remain provisional until the supplied brand assets are reviewed. Use original Vision Thrive imagery and content rather than copying Buzz branding or portfolio assets.
+
+Recommended sequence: sticky header and quote action; static digital-marketing-led H1 with lead form; optional approved client strip; cinematic showreel; concise company introduction; grouped services; digital marketing focus; verified numbers; reasons to choose Vision Thrive and process; industry links; featured projects and case-study results; testimonials and technology platforms; FAQs and latest articles; closing enquiry and three offices. This retains the brief's content while proposing a deliberate media insertion and visual hierarchy.
+
+The full master form is long. Keep it available as specified; a shorter hero form or progressive disclosure is a proposed conversion experiment, not a silent removal of required fields. On mobile, put the main message and CTA first and the form immediately after. Avoid simultaneous floating controls covering inputs or cookie choices.
+
+### Reusable templates
+
+Build a small number of robust templates: homepage; services directory; service detail; filtered work/library listing; portfolio detail; case-study detail; blog/article; location detail; standard company/legal content; contact/enquiry; adaptive quote/RFQ; catalog; careers; thank-you and 404.
+
+Keep the full brief sitemap, including About, Why Choose Us, Industries, Clients & Partners, Testimonials, FAQs, Blog, Contact, Locations and its USA/UAE/Pakistan pages, Careers and all three legal pages. Evidence-dependent pages may be implemented as drafts and omitted from navigation/indexing until ready. The brief requires at least two verified case studies before linking that section from the main menu.
+
+A service template contains: hero and enquiry, overview, subservices, benefits, process, target audiences, related work, FAQs and closing CTA. Use anchor navigation and expandable details for long service pages. Serve their content as readable HTML rather than hiding all information inside animation canvases.
+
+### Design and motion system
+
+Define semantic tokens for colors, typography, spacing, radii, container widths, layers and motion. Proposed breakpoints: compact below 768px, intermediate 768–1023px and expansive from 1024px, then verify real content at 320–1920px. Use fluid sizing rather than desktop layouts scaled down.
+
+Motion tiers: 180–250 ms for controls; 300–450 ms for panels; 700–900 ms for major heading entrances. These are proposed Vision Thrive values, not exact Buzz measurements. Motion ownership must be explicit: CSS for simple states, GSAP/ScrollTrigger for signature sequences. Add Motion/Framer Motion only if a specific component needs it; never have two libraries animate the same property.
+
+Use native scrolling initially. Add Lenis only if the motion prototype demonstrates an improvement without breaking keyboard navigation, hash links, restoration, touch scrolling or reduced motion. Load Three.js only for a real, approved 3D experience on relevant pages, with a poster fallback. A rendered showreel usually supplies more value per byte for the initial marketing site.
+
+Reduced motion removes pinning, pointer tilt, reading masks, marquees and physics; content remains in its final readable state. Handle route changes and resize with scoped setup and cleanup. [GSAP responsive animation lifecycle](https://gsap.com/docs/v3/GSAP/gsap.matchMedia%28%29/)
+
+## 5. Production architecture
+
+Use Next.js App Router with TypeScript. Public content and metadata render on the server or are prerendered; interactive menus, forms and animation regions are small client components. Do not make the entire page a client component simply to animate one section. [Next.js component model](https://nextjs.org/docs/app/getting-started/server-and-client-components) · [Metadata API](https://nextjs.org/docs/app/api-reference/functions/generate-metadata)
+
+Recommended initial backend is a modular application, not many microservices. Route handlers cover enquiries, quotes, upload authorization and signed CMS webhooks. A separate background worker handles CRM and email retries. Prefer one ORM, such as Prisma, against managed PostgreSQL; do not introduce Prisma and Drizzle together without a concrete reason.
+
+Use a managed headless CMS selected through an editor trial. Required acceptance: editors can change service content, media, office details and SEO without code; drafts, previews, publishing roles and revision history work. If all infrastructure must live within GCP, evaluate a self-hosted CMS separately because it adds deployment and maintenance work. AI Studio alone is not the editorial CMS.
+
+### Content and operational models
+
+CMS collections: Service, ServiceGroup, Project, CaseStudy, Testimonial, ClientLogo, TechnologyCredential, Article, Author, TeamMember, Location, CareerOpening, FAQ and CatalogProduct. Global settings own contact details, social links, menus and office references. Add publish status, permissions/evidence references and last-reviewed date to claims and credentials.
+
+Operational database: Lead, QuoteRequest, ProcurementRequest, Attachment, ConsentRecord and DeliveryAttempt/Outbox. Keep enquiries and CVs outside the public CMS. Associate submissions with a stable ID, service, chosen country, source route and sanitized UTM attribution. Store service IDs, not fragile display-name matching.
+
+Infrastructure: Cloud Run web service; managed PostgreSQL; private object storage for uploads; public media delivery with optimized derivatives; server-side secrets; authenticated editorial administration; scheduled backups, logs, error reporting and uptime monitoring. Separate staging and production data/secrets. Cloud Run local disk must not be the durable upload store.
+
+Connection capacity is a deployment calculation: maximum instances × pool per instance plus worker/admin connections must stay below the database budget with headroom. Tune after load testing. Do not copy a fixed 50-connection pool into every autoscaling instance.
+
+### Reliable enquiries and quotes
+
+1. Validate inputs on client and server, verify spam challenge, enforce rate limits and file constraints.
+2. Upload to private quarantine storage with short-lived authorization; inspect actual file type, scan for malware and limit archive expansion. Prevent public indexing and executable content delivery.
+3. Persist the submission plus consent and an outbox job atomically. Return success only after durable acceptance; do not make CRM availability a prerequisite for keeping a lead.
+4. Queue CRM synchronization and office notification to Contact@visionthrive.com. Send the specified acknowledgement through the approved email provider. Retry temporary failures with deduplication; alert an operator on exhausted retries.
+5. Route using the visitor's selected country, with an explicit default office. Any inferred location is only a correctable hint; no device geolocation prompt is needed for a contact form.
+6. Redirect to thank-you with a non-sensitive receipt token. Count conversion once for an accepted submission; directly loading or refreshing `/thank-you` must not create a new lead conversion.
+
+Quote fields adapt to printing, gifts, development or procurement. Require quantities/specifications only when relevant. File upload progress, validation, offline/network failure, retry and duplicate-submit states are part of the design. No passwords or API keys belong in browser code. Keep contact consent separate from optional marketing subscription.
+
+### Analytics and advertising
+
+Create a measurement plan before tags: service engagement, quote start, accepted lead, accepted quote, contact clicks, catalog download and later CRM-qualified lead. Persist campaign attribution according to the agreed consent policy. Implement the brief's GA4/GTM and selected Meta, Google, LinkedIn and TikTok integrations with consent controls; other advertising services do not automatically require installing every network pixel.
+
+Client and server conversion reporting share an event ID for deduplication. Server-side tracking must honor the same consent decisions. Do not send project details, upload names, phone numbers or email addresses in analytics URLs or event labels. Report qualified leads and opportunities rather than raw form counts alone.
+
+## 6. Delivery roadmap and decision gates
+
+Planning estimate: 8–10 weeks for a senior full-stack engineer, a dedicated designer/motion specialist, part-time QA and an available content owner. This assumes brand assets and approvals arrive on schedule, one CMS, one CRM, English launch and no native app. A solo engineer handling design/content should plan for a longer schedule. This is an estimate, not a fixed quote.
+
+### Week 1 — scope, assets and technical proof
+
+Owner: engineering lead + business/content owner. Reconcile service taxonomy and sitemap; confirm what is marketed versus actually built; inventory all placeholders; nominate CMS/CRM/email options. Prove one Next.js page and a test backend endpoint build and deploy through the selected AI Studio/Cloud Run workflow.
+
+Exit: signed-off route inventory, content change log, brand input list, infrastructure decision record and a working staging deployment. Main risk retired: choosing a framework/workflow the account cannot run.
+
+### Week 2 — art direction and motion prototype
+
+Owner: designer + frontend engineer. Produce desktop/mobile homepage layouts and one long service page. Prototype the showreel reveal, heading entrance and project preview using original or clearly labeled draft assets. Finish the live reference verification when browser access is available.
+
+Exit: agreed visual direction, motion specification, readable reduced-motion version and first performance trace. Decide here whether smooth scrolling or optional 3D earns its cost.
+
+### Weeks 3–4 — shared system and editorial templates
+
+Owner: full-stack engineer + content owner. Build tokens, navigation, footer, service template, directories and CMS models. Import the brief into structured content; create the procurement addition as a draft. Implement portfolio/case study/article/location/catalog templates, previews and media handling.
+
+Exit: all required routes represented, no broken navigation, mobile menu works by keyboard, editors can update content and office details in one place, and server-rendered content/metadata is confirmed.
+
+### Weeks 5–6 — conversion and integrations
+
+Owner: backend/full-stack engineer + business operations. Implement enquiry, quote, RFQ, careers and newsletter workflows; private uploads; database persistence; CRM/email adapter; consent; tracking and deduplication. Finish actual service and project content.
+
+Exit: valid submissions arrive exactly once, invalid/spam submissions are rejected, CRM downtime does not lose leads, consent rejection prevents nonessential tags, attachment restrictions work, and office routing matches the approved rules.
+
+### Week 7 — motion polish and performance
+
+Owner: frontend engineer + motion designer. Apply approved animation recipes across templates, tune image/video loading, finalize mobile fallbacks and remove competing effects. Add physics or 3D only after the core experience passes its budget.
+
+Exit: major journeys stay responsive during media playback; no text clipping, scroll traps or route-change leaks; all decorative motion can be reduced.
+
+### Week 8 — launch readiness
+
+Owner: QA + engineering + content owner. Test actual iOS Safari and Android Chrome plus current desktop browsers; review accessibility, search metadata, forms, consent, restore procedures and editorial workflows. Verify supplied legal copy and business claims with their owners. Train the editorial/operations team.
+
+Exit: agreed acceptance checks pass, production configuration and DNS are ready, rollback is rehearsed, and content is approved for release.
+
+### Weeks 9–10 — contingency, launch and stabilization
+
+Allow for media delivery, external integration permissions, content corrections and defects. Deploy the approved release; verify custom-domain behavior, redirects, accepted submissions, email delivery and tracking; monitor actual visitor performance. Hand over runbook, source repository, admin instructions, backup/restore procedure and ownership register.
+
+Critical path: brand/content readiness → approved motion prototype → shared templates/CMS → reliable submissions → integration and device QA → launch. Asset and content work can proceed alongside engineering, but unresolved material claims cannot be replaced with fabricated evidence.
+
+## 7. Acceptance and operational quality
+
+Performance targets: LCP ≤2.5 seconds, INP ≤200 ms and CLS ≤0.1 at the 75th percentile, segmented for mobile and desktop after enough real traffic exists. Use lab testing before launch, but do not claim a Lighthouse score proves field INP. Target smooth 60 Hz animation on agreed representative devices; measure rather than promise “zero jank.” [Core Web Vitals thresholds](https://web.dev/articles/defining-core-web-vitals-thresholds?authuser=10) · [Lab versus field measurement](https://web.dev/articles/vitals)
+
+Proposed starting budgets: critical first-viewport transfer under 1 MB excluding deferred video, initial compressed JavaScript under 250 KB where feasible, and a roughly 200 KB optimized hero poster. Measure the real framework build and adjust consciously. Defer physics, 3D, below-fold video and third-party embeds; reserve dimensions to prevent layout shift. Prioritize the actual LCP asset rather than lazy-loading it.
+
+Accessibility baseline is the brief's WCAG 2.1 AA. Test keyboard paths, focus return after menu closure, Escape dismissal, labelled inputs, error summaries, readable contrast, 200% zoom, screen-reader reading order, video controls/captions and pause controls for continuing motion. Use comfortable touch targets and prevent sticky UI from hiding focused controls.
+
+SEO checks: one meaningful H1, unique editable title/description, canonical URLs, XML sitemap, robots rules, internal links, real 404 status, redirect map when replacing an existing site and unique location content. Validate Organization, LocalBusiness, Service, Article and Breadcrumb data where appropriate. Review markup eligibility rather than adding ratings indiscriminately.
+
+The brief's FAQ schema expectation needs updating: Google's current documentation says FAQ rich results stopped appearing in May 2026. Keep useful FAQ content; do not promise a search enhancement from FAQPage markup. No hreflang until real alternate-language pages exist. [Google Search documentation updates](https://developers.google.com/search/updates)
+
+Security/operations checks: admin MFA and roles, least-privilege access, private uploads, server-side validation, sanitized CMS rich text, dependency checks, webhook signatures, redacted logs, retention rules, backup restoration and submission-delivery alerts. Test a failed CRM call, email outage, oversized/mislabeled upload, duplicate click and direct thank-you visit.
+
+Scope boundaries for launch: no customer login unless explicitly added; no payments or ecommerce checkout for Vision Thrive; no autonomous advertising spend; no tender submission system; no native app; no live RAG assistant. Those are separate product phases. A future RAG assistant should use approved documents, citations, refusal/uncertainty behavior, evaluation and human handoff before public release.
+
+## 8. Google AI Studio build sequence
+
+Work in small verified increments and checkpoint each milestone in the source repository. Keep a persistent brief containing route inventory, component conventions, approved content, motion recipes, data contracts, accessibility rules and acceptance criteria. Ask the generator to explain changed files and validate build/type checks after each increment.
+
+1. Foundation: scaffold Next.js/TypeScript, semantic tokens, route layout, error/404 handling and a Cloud Run deployment proof. Do not generate all pages at once.
+2. Static experience: build header, mobile navigation, footer, homepage layout and one service page using the supplied copy. No decorative motion yet. Verify mobile reading order and SEO HTML.
+3. Motion prototype: add only the three approved signature interactions, then reduced-motion and touch alternatives. Check lifecycle cleanup and performance.
+4. Content system: implement CMS schemas, drafts, preview and publishing; connect the reusable page templates and full route inventory. Keep missing proof sections unpublished.
+5. Conversion: implement validated lead/quote/RFQ endpoints, durable storage, uploads, outbox retries, CRM and email delivery. Test success and failure before adding conversion tags.
+6. Measurement and consent: add consent-aware tags, event deduplication and attribution. Validate network behavior after rejection and acceptance.
+7. Completion: add remaining templates, approved assets and subtle motion, then device/accessibility/performance testing and production handover.
+
+First implementation milestone: one polished homepage slice plus one Digital Marketing page and a working staging enquiry journey. It should demonstrate the brand, responsive design, one signature animation and reliable lead capture before the rest of the website is populated.
+
+## 9. Inputs to settle during kickoff
+
+- Brand: SVG logo, colors, fonts/licenses, photography and showreel ownership.
+- Proof: portfolio assets, verified case-study metrics, client permissions, testimonials, team information and genuine credentials.
+- Business: confirmed office addresses/hours/phones, WhatsApp and social links, supported markets, manufacturing/supply capacity, procurement registrations and architecture qualifications.
+- Operations: CRM, email provider, routing owner, response commitments, newsletter preference, upload retention and escalation process.
+- Product: confirm whether “platform” includes a client portal/native app now or describes the marketing website; this plan assumes website first.
+- Infrastructure: domain ownership, Google Cloud project/account, region, billing expectations, deployment permissions and analytics ownership.
+- Editorial: procurement copy, standardized service counts, Reddit naming, product catalog, language support, delivery/MOQ/return terms and legal review of the supplied drafts.
+
+None of these prevents the initial technical proof or draft design. Missing factual evidence does prevent publishing the corresponding claim or section.
+
+## 10. Evidence register
+
+Primary content source: Vision Thrive – Website Content Brief.pdf, 73 pages, supplied by the user. Key references: pages 1–7 sitemap/global forms; 8–14 homepage; 16–27 marketing and development; 52 catalog; 58–61 portfolio/case studies/blog; 64–65 location pages; 66–69 legal drafts; 69–73 technical requirements and missing assets.
+
+Reference implementation: [Buzz homepage](https://www.buzzinteractive.co/), [public stylesheet](https://cdn.prod.website-files.com/669e3c3f4fc4539c5469bdda/css/buzz-interactive.webflow.shared.9454aeb5f.min.css) and [public Webflow configuration](https://cdn.prod.website-files.com/669e3c3f4fc4539c5469bdda/js/webflow.schunk.dab4a85f59c84b39.js), retrieved 9 November 2026. Motion audit findings are derived from source; proposed Vision Thrive settings are labeled separately. No competitor media was copied into a deliverable.
+
+Technical guidance is linked beside the relevant decisions. Timeline, staffing, service grouping, budgets and implementation choices are engineering recommendations subject to the kickoff decisions, not claims made by those sources.

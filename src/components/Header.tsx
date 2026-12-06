@@ -1,0 +1,212 @@
+import React, { useState, useEffect } from 'react';
+import { Menu, X, ArrowUpRight, Sun, Moon, FileText } from 'lucide-react';
+import { TextRollLink } from './TextRollLink';
+import { ASSETS } from '../assets';
+
+interface HeaderProps {
+  onOpenQuote: () => void;
+  onOpenBlueprint: () => void;
+  isDark: boolean;
+  onToggleTheme: () => void;
+}
+
+export const Header: React.FC<HeaderProps> = ({
+  onOpenQuote,
+  onOpenBlueprint,
+  isDark,
+  onToggleTheme
+}) => {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <header 
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled 
+          ? 'bg-[#032A33]/95 border-b border-white/10 shadow-xl backdrop-blur-md' 
+          : 'bg-transparent border-b border-transparent'
+      }`}
+    >
+      {/* Strict 3-Zone Top Bar Contract with Official Logo */}
+      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-8">
+        
+        {/* Zone 1: Single brand wordmark element lockup with Official Logo */}
+        <a 
+          href="#" 
+          className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5CA12] shrink-0"
+        >
+          {/* Official Vision Thrive Emblem */}
+          <img 
+            src={ASSETS.officialLogo} 
+            alt="Vision Thrive Official Logo" 
+            className="h-10 w-10 sm:h-11 sm:w-11 object-cover rounded border border-[#F5CA12]/30 shadow-md group-hover:scale-105 transition-transform"
+          />
+          <span className="text-xl sm:text-2xl font-black tracking-tight text-white uppercase whitespace-nowrap">
+            VISION THRIVE
+          </span>
+        </a>
+
+        {/* Zone 2: Clean single-line text navigation links */}
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium text-slate-200" aria-label="Main Navigation">
+          <TextRollLink href="#flagship" className="tracking-wide whitespace-nowrap shrink-0">
+            PCB Trophies
+          </TextRollLink>
+          <TextRollLink href="#tenders" className="tracking-wide text-[#F5CA12] font-semibold whitespace-nowrap shrink-0">
+            Gov Tenders
+          </TextRollLink>
+          <TextRollLink href="#work" className="tracking-wide whitespace-nowrap shrink-0">
+            Work
+          </TextRollLink>
+          <TextRollLink href="#paid-media" className="tracking-wide whitespace-nowrap shrink-0">
+            Paid Media
+          </TextRollLink>
+          <TextRollLink href="#services" className="tracking-wide whitespace-nowrap shrink-0">
+            Services
+          </TextRollLink>
+          <TextRollLink href="#catalog" className="tracking-wide">
+            Awards
+          </TextRollLink>
+          <TextRollLink href="#offices" className="tracking-wide">
+            Hubs
+          </TextRollLink>
+          <button 
+            type="button"
+            onClick={onOpenBlueprint}
+            className="hover:text-[#F5CA12] transition-colors whitespace-nowrap shrink-0 tracking-wide flex items-center gap-1.5 text-slate-300 cursor-pointer focus-visible:ring-1 focus-visible:ring-[#F5CA12]"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span>Blueprint</span>
+          </button>
+        </nav>
+
+        {/* Zone 3: 1 primary action button with Star Gold Fill + utility controls */}
+        <div className="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+            className="w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#F5CA12]"
+          >
+            {isDark ? <Sun className="w-4 h-4 text-[#F5CA12]" /> : <Moon className="w-4 h-4 text-slate-200" />}
+          </button>
+
+          {/* Layered Star Gold CTA Button matching Logo */}
+          <button
+            type="button"
+            onClick={onOpenQuote}
+            className="relative hidden sm:inline-flex items-center gap-2 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#053E4A] bg-[#F5CA12] hover:bg-[#FFD738] rounded-none overflow-hidden group transition-all duration-300 active:scale-95 whitespace-nowrap shrink-0 cursor-pointer shadow-md shadow-[#F5CA12]/20 focus-visible:ring-2 focus-visible:ring-[#F5CA12]"
+          >
+            <span className="relative z-10 transition-colors">Request Proposal</span>
+            <ArrowUpRight className="relative z-10 w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </button>
+
+          {/* Mobile hamburger */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            className="lg:hidden p-2 text-slate-200 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5CA12] cursor-pointer"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden bg-[#032A33] border-b border-white/15 px-6 py-6 space-y-4 shadow-2xl">
+          <div className="flex items-center gap-3 pb-3 border-b border-white/10">
+            <img 
+              src={ASSETS.officialLogo} 
+              alt="Vision Thrive Official Logo" 
+              className="h-9 w-9 object-cover rounded border border-[#F5CA12]/30"
+            />
+            <span className="text-lg font-bold text-white uppercase tracking-tight">VISION THRIVE</span>
+          </div>
+          <nav className="flex flex-col space-y-4 text-base font-medium text-slate-200" aria-label="Mobile Navigation">
+            <a 
+              href="#flagship" 
+              onClick={() => setMobileMenuOpen(false)}
+              className="hover:text-[#F5CA12] transition-colors py-1 text-[#F5CA12] font-semibold"
+            >
+              PCB Flagship Trophies
+            </a>
+            <a 
+              href="#tenders" 
+              onClick={() => setMobileMenuOpen(false)}
+              className="hover:text-[#F5CA12] transition-colors py-1 text-[#F5CA12] font-semibold"
+            >
+              Government Tenders & Stadiums (28 Venues)
+            </a>
+            <a 
+              href="#work" 
+              onClick={() => setMobileMenuOpen(false)}
+              className="hover:text-[#F5CA12] transition-colors py-1"
+            >
+              Selected Digital Work
+            </a>
+            <a 
+              href="#paid-media" 
+              onClick={() => setMobileMenuOpen(false)}
+              className="hover:text-[#F5CA12] transition-colors py-1"
+            >
+              Google Ads Evidence
+            </a>
+            <a 
+              href="#services" 
+              onClick={() => setMobileMenuOpen(false)}
+              className="hover:text-[#F5CA12] transition-colors py-1"
+            >
+              Capabilities & Divisions
+            </a>
+            <a 
+              href="#catalog" 
+              onClick={() => setMobileMenuOpen(false)}
+              className="hover:text-[#F5CA12] transition-colors py-1"
+            >
+              Awards Collection & Protocols
+            </a>
+            <a 
+              href="#offices" 
+              onClick={() => setMobileMenuOpen(false)}
+              className="hover:text-[#F5CA12] transition-colors py-1"
+            >
+              Global Hubs (USA · UAE · PK)
+            </a>
+            <button 
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenBlueprint();
+              }}
+              className="text-left hover:text-[#F5CA12] transition-colors py-1 flex items-center gap-2 text-[#F5CA12] cursor-pointer"
+            >
+              <FileText className="w-4 h-4" />
+              <span>Execution Blueprint</span>
+            </button>
+          </nav>
+          <div className="pt-4 border-t border-white/10 flex justify-between items-center">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenQuote();
+              }}
+              className="w-full text-center py-3 text-xs font-bold uppercase tracking-wider text-[#053E4A] bg-[#F5CA12] hover:bg-[#FFD738] cursor-pointer shadow-lg"
+            >
+              Request Proposal
+            </button>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+};
