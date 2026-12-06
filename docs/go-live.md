@@ -150,6 +150,44 @@ Finally set the **primary domain** to either `visionthrive.co` or
 `www.visionthrive.co` so the other redirects and the site has one canonical
 host.
 
+### If the custom domain returns 403 while netlify.app works
+
+Symptom: `visionthrive.co` shows **403 Forbidden — Request forbidden by
+administrative rules**, marked "Not Secure", while `vision-thrive.netlify.app`
+loads perfectly.
+
+That error string is tinyproxy's, which is what GoDaddy's parking and
+forwarding service runs. It is not a Netlify error, and the site is not
+broken. Proof — send the apex Host header straight to Netlify's edge,
+bypassing DNS entirely:
+
+    curl -s -o /dev/null -w "%{http_code}\n" \
+      -H "Host: visionthrive.co" http://98.84.224.111/
+
+A **200** means Netlify has the domain attached and is serving the site
+correctly, and the 403 is coming from something in front of it — stale DNS
+pointing at GoDaddy's old parking IPs.
+
+Confirm which IPs you are actually getting:
+
+    dig visionthrive.co +short
+
+- `98.84.224.111` / `18.208.88.157` — Netlify. Correct.
+- `15.197.148.33` / `3.33.130.190` — GoDaddy parking. Stale cache; that is
+  what is serving the 403.
+
+Public resolvers (1.1.1.1, 8.8.8.8, 9.9.9.9) picked up the change quickly;
+local and ISP caches lag. To clear it:
+
+    sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder   # macOS
+
+Then try a private window, or a phone on cellular data, which uses a different
+resolver entirely. That is the quickest way to tell a real fault from a cached
+one.
+
+The certificate cannot issue until Netlify consistently sees the domain
+resolving to it, so HTTPS and the 403 clear up together.
+
 ### If the site returns 401
 
 A fresh Netlify project can be created with visitor access restricted. The
