@@ -179,22 +179,58 @@ certificate for the custom domain has not been issued yet. It usually follows
 within the hour; **Domain management → HTTPS → Verify DNS configuration**
 nudges it.
 
-## Step 4 — Keep AI Studio in sync
+## Step 4 — Pull the repo into AI Studio
 
-AI Studio and this repo diverged once already, which is what forced the
-hand-carrying of files. Point AI Studio at the same GitHub repo so there is a
-single source of truth.
+### What AI Studio is holding
 
-1. In the AI Studio app, connect it to **EnigmaCOO/vision-thrive**, branch
-   `main`.
-2. Pull first, so AI Studio takes the current state rather than overwriting it.
-   Its last known state is two commits that are already merged into this
-   history.
-3. From then on: AI Studio pushes to `main`, Netlify builds on that push.
+Its last two commits are `5842f26` and `c0d6089`, and `main` is **22 commits
+ahead** of that — 34 files, roughly 2,300 lines added and 2,700 removed, which
+is everything from the light theme onwards.
 
-**One rule once this is wired:** AI Studio and local edits must not both change
-the same files between pushes. Pull before editing in either place. That is the
-whole discipline — the earlier mess came from both sides editing in parallel.
+The useful part: `c0d6089` is an **ancestor** of the current `main`. Its work
+is already merged into this history, so AI Studio has nothing of its own left
+to lose and can take the current state cleanly.
+
+### The one rule
+
+**AI Studio must PULL, not push.** It is 22 commits behind. If it pushes its
+own state first, it overwrites the live site's source. Connect it and let it
+take `main` as it stands.
+
+### Doing it
+
+1. In the AI Studio app, open its GitHub / source control panel.
+2. Connect it to **EnigmaCOO/vision-thrive**, branch `main`.
+3. Choose the option that brings the repository *in* — import, pull, or sync
+   from GitHub — not "push to GitHub" or "publish".
+4. If it only offers to overwrite the remote, stop. Re-import the app from the
+   repository instead, so GitHub stays the source of truth.
+
+### Confirm it landed
+
+AI Studio should end up on `71910a5` or later. Easier to check by content —
+after a successful pull its workspace will have:
+
+    src/components/ServiceViz.tsx       the ten card diagrams
+    src/components/CinematicBand.tsx    the showreel band
+    src/components/ServiceHero.tsx      the light hero
+    public/brand/logo-on-light.png      the official wordmark
+    netlify.toml
+
+and will **not** have `src/components/CreativePhysicsPlayground.tsx` or
+`src/components/EditorialHeroStage.tsx`, both deleted.
+
+If `src/index.css` still defines `--brand-teal`, the pull did not take.
+
+### After this
+
+Netlify builds from `main`. So anything AI Studio pushes to `main` deploys to
+visionthrive.co automatically, with no further steps.
+
+That makes the discipline matter: **pull before editing, in either place.**
+AI Studio and local edits must not both change the same files between pushes.
+Editing in parallel is what caused the earlier divergence and the file
+hand-carrying.
 
 ---
 
