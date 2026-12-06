@@ -229,14 +229,14 @@ export const GovernmentTenders3DSection: React.FC<GovernmentTenders3DSectionProp
                   transformStyle: 'preserve-3d',
                   transition: 'transform 0.15s cubic-bezier(0.16, 1, 0.3, 1)'
                 }}
-                className="relative bg-gradient-to-br from-[var(--paper)] via-[#04333D] to-[#022027] border border-[var(--line-strong)] p-6 sm:p-8 shadow-2xl shadow-black/60 rounded-none overflow-hidden select-none"
+                className="on-ink relative bg-gradient-to-br from-[#15181A] via-[#0E1113] to-[#060708] border border-[var(--line-strong)] p-6 sm:p-8 shadow-2xl shadow-black/40 rounded-none overflow-hidden select-none"
               >
                 {/* Dynamic Specular Glare Layer */}
                 <div 
                   className="pointer-events-none absolute inset-0 z-30 transition-opacity duration-300"
                   style={{
                     opacity: glarePosition.opacity,
-                    background: `radial-gradient(circle 420px at ${glarePosition.x}% ${glarePosition.y}%, rgba(245, 202, 18, 0.28), transparent 70%)`
+                    background: `radial-gradient(circle 420px at ${glarePosition.x}% ${glarePosition.y}%, rgba(206, 162, 90, 0.26), transparent 70%)`
                   }}
                 />
 
@@ -457,7 +457,7 @@ export const GovernmentTenders3DSection: React.FC<GovernmentTenders3DSectionProp
                           onClick={() => setInspectModalImage(doc)}
                           className="group relative border border-[var(--line-strong)] bg-black/40 p-2 text-left hover:border-[var(--gold)] transition-colors cursor-pointer"
                         >
-                          <div className="h-24 w-full bg-slate-900 overflow-hidden relative mb-2">
+                          <div className="h-24 w-full bg-[#15181A] overflow-hidden relative mb-2">
                             <img 
                               src={doc.src} 
                               alt={doc.title}
@@ -664,7 +664,7 @@ const Tender3DVisualizer: React.FC<Tender3DVisualizerProps> = ({ type, accentCol
             </linearGradient>
             <linearGradient id={`handleGrad-${compId}`} x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="#CEA25A" />
-              <stop offset="100%" stopColor="#FFE066" />
+              <stop offset="100%" stopColor="#E8CFA0" />
             </linearGradient>
           </defs>
 
@@ -742,15 +742,15 @@ const Tender3DVisualizer: React.FC<Tender3DVisualizerProps> = ({ type, accentCol
           <path 
             d="M 60 160 L 220 160 L 240 185 L 50 185 Z" 
             fill="#15181A" 
-            stroke="#38BDF8" 
+            stroke="#CEA25A" 
             strokeWidth="2.5" 
           />
 
           {/* 2 HP Electric Motor Housing */}
-          <rect x="90" y="110" width="70" height="50" rx="6" fill="#0A0C0C" stroke="#38BDF8" strokeWidth="2.5" />
-          <line x1="98" y1="120" x2="152" y2="120" stroke="#38BDF8" strokeWidth="2" strokeOpacity="0.6" />
-          <line x1="98" y1="130" x2="152" y2="130" stroke="#38BDF8" strokeWidth="2" strokeOpacity="0.6" />
-          <line x1="98" y1="140" x2="152" y2="140" stroke="#38BDF8" strokeWidth="2" strokeOpacity="0.6" />
+          <rect x="90" y="110" width="70" height="50" rx="6" fill="#0A0C0C" stroke="#CEA25A" strokeWidth="2.5" />
+          <line x1="98" y1="120" x2="152" y2="120" stroke="#CEA25A" strokeWidth="2" strokeOpacity="0.6" />
+          <line x1="98" y1="130" x2="152" y2="130" stroke="#CEA25A" strokeWidth="2" strokeOpacity="0.6" />
+          <line x1="98" y1="140" x2="152" y2="140" stroke="#CEA25A" strokeWidth="2" strokeOpacity="0.6" />
 
           {/* 6-Blade Cutter Reel Cylinder (Rotating Wireframe) */}
           <circle cx="210" cy="175" r="24" fill="#15181A" stroke="#CEA25A" strokeWidth="2.5" />
@@ -760,28 +760,28 @@ const Tender3DVisualizer: React.FC<Tender3DVisualizerProps> = ({ type, accentCol
           <circle cx="210" cy="175" r="6" fill="#CEA25A" />
 
           {/* Dual 9" Rear Aluminium Rollers */}
-          <circle cx="70" cy="175" r="18" fill="#334155" stroke="#38BDF8" strokeWidth="2.5" />
-          <circle cx="70" cy="175" r="6" fill="#38BDF8" />
+          <circle cx="70" cy="175" r="18" fill="#2A2E31" stroke="#CEA25A" strokeWidth="2.5" />
+          <circle cx="70" cy="175" r="6" fill="#CEA25A" />
 
           {/* Adjustable Operator Handle System */}
           <path 
             d="M 75 160 L 130 60 L 150 40" 
-            stroke="#38BDF8" 
+            stroke="#CEA25A" 
             strokeWidth="4" 
             strokeLinecap="round" 
           />
-          <line x1="140" y1="35" x2="170" y2="45" stroke="#38BDF8" strokeWidth="5" strokeLinecap="round" />
+          <line x1="140" y1="35" x2="170" y2="45" stroke="#CEA25A" strokeWidth="5" strokeLinecap="round" />
 
           {/* Grass Catcher Collector Box (Wireframe) */}
           <path 
             d="M 215 155 L 270 145 L 285 185 L 230 185 Z" 
             fill="#0A0C0C" 
-            stroke="#38BDF8" 
+            stroke="#CEA25A" 
             strokeWidth="1.5" 
             strokeDasharray="4 2" 
           />
 
-          <text x="160" y="228" fill="#38BDF8" fontSize="10" fontFamily="monospace" textAnchor="middle" fontWeight="bold">
+          <text x="160" y="228" fill="#CEA25A" fontSize="10" fontFamily="monospace" textAnchor="middle" fontWeight="bold">
             24" REEL CUTTER · 2 HP MOTOR · 6 SPIRAL BLADES
           </text>
         </svg>
@@ -801,9 +801,9 @@ const Tender3DVisualizer: React.FC<Tender3DVisualizerProps> = ({ type, accentCol
         >
           <defs>
             <linearGradient id={`peGrad-${compId}`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#10B981" stopOpacity="0.8" />
+              <stop offset="0%" stopColor="#CEA25A" stopOpacity="0.8" />
               <stop offset="50%" stopColor="#15181A" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#047857" stopOpacity="0.8" />
+              <stop offset="100%" stopColor="#8A6726" stopOpacity="0.8" />
             </linearGradient>
           </defs>
 
@@ -811,17 +811,17 @@ const Tender3DVisualizer: React.FC<Tender3DVisualizerProps> = ({ type, accentCol
           <path 
             d="M 60 70 L 260 50 L 290 175 L 30 185 Z" 
             fill={`url(#peGrad-${compId})`}
-            stroke="#10B981" 
+            stroke="#CEA25A" 
             strokeWidth="2.5" 
           />
 
           {/* Heat-Welded Longitudinal Seams */}
-          <line x1="110" y1="65" x2="95" y2="182" stroke="#10B981" strokeWidth="1.5" strokeDasharray="4 4" />
-          <line x1="160" y1="60" x2="160" y2="180" stroke="#10B981" strokeWidth="1.5" strokeDasharray="4 4" />
-          <line x1="210" y1="55" x2="225" y2="178" stroke="#10B981" strokeWidth="1.5" strokeDasharray="4 4" />
+          <line x1="110" y1="65" x2="95" y2="182" stroke="#CEA25A" strokeWidth="1.5" strokeDasharray="4 4" />
+          <line x1="160" y1="60" x2="160" y2="180" stroke="#CEA25A" strokeWidth="1.5" strokeDasharray="4 4" />
+          <line x1="210" y1="55" x2="225" y2="178" stroke="#CEA25A" strokeWidth="1.5" strokeDasharray="4 4" />
 
           {/* Transverse Cross Lines */}
-          <line x1="45" y1="128" x2="275" y2="112" stroke="#10B981" strokeWidth="1.5" strokeDasharray="4 4" />
+          <line x1="45" y1="128" x2="275" y2="112" stroke="#CEA25A" strokeWidth="1.5" strokeDasharray="4 4" />
 
           {/* Perimeter Reinforced Eyelets */}
           {[
@@ -838,7 +838,7 @@ const Tender3DVisualizer: React.FC<Tender3DVisualizerProps> = ({ type, accentCol
             100 ft × 120 ft
           </text>
 
-          <text x="160" y="225" fill="#10B981" fontSize="10" fontFamily="monospace" textAnchor="middle" fontWeight="bold">
+          <text x="160" y="225" fill="#CEA25A" fontSize="10" fontFamily="monospace" textAnchor="middle" fontWeight="bold">
             12,000 SQ FT · 180 GSM HDPE · UV-PROOF
           </text>
         </svg>
@@ -859,22 +859,22 @@ const Tender3DVisualizer: React.FC<Tender3DVisualizerProps> = ({ type, accentCol
           {/* Extended Rectangular Wicket Canvas */}
           <path 
             d="M 40 85 L 280 65 L 270 170 L 50 185 Z" 
-            fill="#C2410C" 
+            fill="#8A6726" 
             fillOpacity="0.8"
-            stroke="#FB923C" 
+            stroke="#CEA25A" 
             strokeWidth="2.5" 
           />
 
           {/* Canvas Fabric Weave Texture Simulation */}
           <path 
             d="M 50 110 L 277 90 M 50 135 L 275 115 M 50 160 L 272 140" 
-            stroke="#FED7AA" 
+            stroke="#E8CFA0" 
             strokeOpacity="0.3" 
             strokeWidth="1.5" 
           />
           <path 
             d="M 100 80 L 105 180 M 160 75 L 160 177 M 220 70 L 215 174" 
-            stroke="#FED7AA" 
+            stroke="#E8CFA0" 
             strokeOpacity="0.3" 
             strokeWidth="1.5" 
           />
@@ -884,13 +884,13 @@ const Tender3DVisualizer: React.FC<Tender3DVisualizerProps> = ({ type, accentCol
             [40, 85], [100, 80], [160, 75], [220, 70], [280, 65],
             [270, 170], [215, 174], [160, 177], [105, 180], [50, 185]
           ].map(([x, y], idx) => (
-            <circle key={idx} cx={x} cy={y} r="3" fill="#CEA25A" stroke="#431407" strokeWidth="1" />
+            <circle key={idx} cx={x} cy={y} r="3" fill="#CEA25A" stroke="#1F2426" strokeWidth="1" />
           ))}
 
           <text x="160" y="130" fill="#FFFFFF" fontSize="11" fontFamily="monospace" textAnchor="middle" fontWeight="bold">
             20 ft × 80 ft (300 GSM)
           </text>
-          <text x="160" y="225" fill="#FB923C" fontSize="10" fontFamily="monospace" textAnchor="middle" fontWeight="bold">
+          <text x="160" y="225" fill="#CEA25A" fontSize="10" fontFamily="monospace" textAnchor="middle" fontWeight="bold">
             104 UNITS DELIVERED · NATIONWIDE FIRST-CLASS
           </text>
         </svg>
@@ -909,38 +909,38 @@ const Tender3DVisualizer: React.FC<Tender3DVisualizerProps> = ({ type, accentCol
           xmlns="http://www.w3.org/2000/svg"
         >
           {/* Base Frame M.S. Angle Truss */}
-          <rect x="40" y="50" width="240" height="120" fill="#0A0C0C" stroke="#A855F7" strokeWidth="3" />
+          <rect x="40" y="50" width="240" height="120" fill="#0A0C0C" stroke="#CEA25A" strokeWidth="3" />
 
           {/* 3 Modular Screen Panels */}
-          <line x1="120" y1="50" x2="120" y2="170" stroke="#A855F7" strokeWidth="2.5" />
-          <line x1="200" y1="50" x2="200" y2="170" stroke="#A855F7" strokeWidth="2.5" />
+          <line x1="120" y1="50" x2="120" y2="170" stroke="#CEA25A" strokeWidth="2.5" />
+          <line x1="200" y1="50" x2="200" y2="170" stroke="#CEA25A" strokeWidth="2.5" />
 
           {/* Dual Black & White Reversible Canvas Panels */}
           <rect x="45" y="55" width="70" height="110" fill="#FFFFFF" fillOpacity="0.95" />
-          <rect x="125" y="55" width="70" height="110" fill="#0F172A" />
+          <rect x="125" y="55" width="70" height="110" fill="#15181A" />
           <rect x="205" y="55" width="70" height="110" fill="#FFFFFF" fillOpacity="0.95" />
 
           {/* Mild Steel Round Pipe Truss Bracing */}
-          <line x1="40" y1="50" x2="120" y2="170" stroke="#A855F7" strokeWidth="1" strokeOpacity="0.4" />
-          <line x1="120" y1="50" x2="200" y2="170" stroke="#A855F7" strokeWidth="1" strokeOpacity="0.4" />
-          <line x1="200" y1="50" x2="280" y2="170" stroke="#A855F7" strokeWidth="1" strokeOpacity="0.4" />
+          <line x1="40" y1="50" x2="120" y2="170" stroke="#CEA25A" strokeWidth="1" strokeOpacity="0.4" />
+          <line x1="120" y1="50" x2="200" y2="170" stroke="#CEA25A" strokeWidth="1" strokeOpacity="0.4" />
+          <line x1="200" y1="50" x2="280" y2="170" stroke="#CEA25A" strokeWidth="1" strokeOpacity="0.4" />
 
           {/* Heavy Base Chassis & 4 Pneumatic Wheels */}
-          <line x1="30" y1="170" x2="290" y2="170" stroke="#A855F7" strokeWidth="4" />
-          <circle cx="60" cy="188" r="14" fill="#0F172A" stroke="#CEA25A" strokeWidth="2.5" />
+          <line x1="30" y1="170" x2="290" y2="170" stroke="#CEA25A" strokeWidth="4" />
+          <circle cx="60" cy="188" r="14" fill="#15181A" stroke="#CEA25A" strokeWidth="2.5" />
           <circle cx="60" cy="188" r="5" fill="#CEA25A" />
-          <circle cx="100" cy="188" r="14" fill="#0F172A" stroke="#CEA25A" strokeWidth="2.5" />
+          <circle cx="100" cy="188" r="14" fill="#15181A" stroke="#CEA25A" strokeWidth="2.5" />
           <circle cx="100" cy="188" r="5" fill="#CEA25A" />
-          <circle cx="220" cy="188" r="14" fill="#0F172A" stroke="#CEA25A" strokeWidth="2.5" />
+          <circle cx="220" cy="188" r="14" fill="#15181A" stroke="#CEA25A" strokeWidth="2.5" />
           <circle cx="220" cy="188" r="5" fill="#CEA25A" />
-          <circle cx="260" cy="188" r="14" fill="#0F172A" stroke="#CEA25A" strokeWidth="2.5" />
+          <circle cx="260" cy="188" r="14" fill="#15181A" stroke="#CEA25A" strokeWidth="2.5" />
           <circle cx="260" cy="188" r="5" fill="#CEA25A" />
 
           {/* Steering Handlebar */}
           <line x1="35" y1="170" x2="15" y2="140" stroke="#CEA25A" strokeWidth="3" strokeLinecap="round" />
           <line x1="8" y1="140" x2="22" y2="140" stroke="#CEA25A" strokeWidth="4" strokeLinecap="round" />
 
-          <text x="160" y="225" fill="#C084FC" fontSize="10" fontFamily="monospace" textAnchor="middle" fontWeight="bold">
+          <text x="160" y="225" fill="#D9B678" fontSize="10" fontFamily="monospace" textAnchor="middle" fontWeight="bold">
             25 ft × 13 ft · 4 AIR-TUBE TYRES · B&W CANVASES
           </text>
         </svg>
@@ -968,7 +968,7 @@ const Tender3DVisualizer: React.FC<Tender3DVisualizerProps> = ({ type, accentCol
         <line x1="40" y1="180" x2="280" y2="180" stroke="#CEA25A" strokeWidth="3" />
 
         {/* 3-Way Knitted Polyamide Mesh Pattern */}
-        <g stroke="#EAB308" strokeWidth="1" strokeOpacity="0.6">
+        <g stroke="#CEA25A" strokeWidth="1" strokeOpacity="0.6">
           {Array.from({ length: 12 }).map((_, i) => (
             <line key={`h-${i}`} x1="40" y1={45 + i * 11} x2="280" y2={45 + i * 11} />
           ))}
@@ -982,9 +982,9 @@ const Tender3DVisualizer: React.FC<Tender3DVisualizerProps> = ({ type, accentCol
 
         {/* Ballistic Impact Graphic Test Symbol */}
         <circle cx="160" cy="110" r="16" fill="rgba(245, 202, 18, 0.15)" stroke="#CEA25A" strokeWidth="2" strokeDasharray="3 3" />
-        <circle cx="160" cy="110" r="6" fill="#DC2626" />
+        <circle cx="160" cy="110" r="6" fill="#8A6726" />
 
-        <text x="160" y="225" fill="#EAB308" fontSize="10" fontFamily="monospace" textAnchor="middle" fontWeight="bold">
+        <text x="160" y="225" fill="#CEA25A" fontSize="10" fontFamily="monospace" textAnchor="middle" fontWeight="bold">
           100 ft × 10 ft · 5mm 3-WAY KNITTED POLYAMIDE
         </text>
       </svg>

@@ -164,7 +164,7 @@ export const GOVERNMENT_TENDERS: GovernmentTender[] = [
       { sr: 12, region: 'Peshawar', city: 'Peshawar', ground: 'Mir Wais Cricket Ground', units: 1 }
     ],
     visual3dType: 'mower',
-    accentColor: '#38BDF8'
+    accentColor: '#CEA25A'
   },
   {
     id: 'pe-covers-100x120',
@@ -227,7 +227,7 @@ export const GOVERNMENT_TENDERS: GovernmentTender[] = [
       { sr: 15, region: 'Lahore', city: 'Lahore', ground: 'LCCA Cricket Ground', units: 2 }
     ],
     visual3dType: 'peCover',
-    accentColor: '#10B981'
+    accentColor: '#CEA25A'
   },
   {
     id: 'canvas-covers-20x80',
@@ -302,7 +302,7 @@ export const GOVERNMENT_TENDERS: GovernmentTender[] = [
       { sr: 28, region: 'Lahore', city: 'Lahore', ground: 'LCCA Cricket Ground', units: 4 }
     ],
     visual3dType: 'canvasCover',
-    accentColor: '#F97316'
+    accentColor: '#CEA25A'
   },
   {
     id: 'sight-screens-25x13',
@@ -360,7 +360,7 @@ export const GOVERNMENT_TENDERS: GovernmentTender[] = [
       { sr: 11, region: 'Lahore', city: 'Lahore', ground: 'Aashiana Cricket Ground', units: 1 }
     ],
     visual3dType: 'sightScreen',
-    accentColor: '#A855F7'
+    accentColor: '#CEA25A'
   },
   {
     id: 'fielding-nets-100x10',
@@ -440,7 +440,7 @@ export const GOVERNMENT_TENDERS: GovernmentTender[] = [
       { sr: 28, region: 'Lahore', city: 'Lahore', ground: 'LCCA Cricket Ground', units: 2 }
     ],
     visual3dType: 'fieldingNets',
-    accentColor: '#EAB308'
+    accentColor: '#CEA25A'
   }
 ];
 
