@@ -17,7 +17,7 @@ import { useHasFinePointer, useReducedMotion } from './index';
  * can scroll itself (modals, the transcribed report table, long viewers).
  */
 
-const LERP = 0.1;
+const LERP = 0.14;
 const SETTLE_PX = 0.4;
 
 /** Does this element scroll in the wheel's direction, with room left to move? */
@@ -54,8 +54,7 @@ export const SmoothScroll = (): null => {
     let current = window.scrollY;
     let frame = 0;
     let animating = false;
-    // Set while we drive window.scrollTo, so our own scroll events are ignored.
-    let selfScrolling = false;
+
 
     const maxScroll = () =>
       Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -74,17 +73,13 @@ export const SmoothScroll = (): null => {
 
       if (Math.abs(distance) < SETTLE_PX) {
         current = target;
-        selfScrolling = true;
         window.scrollTo(0, Math.round(current));
-        selfScrolling = false;
         animating = false;
         return;
       }
 
       current += distance * LERP;
-      selfScrolling = true;
       window.scrollTo(0, Math.round(current));
-      selfScrolling = false;
       frame = requestAnimationFrame(tick);
     };
 
@@ -115,8 +110,13 @@ export const SmoothScroll = (): null => {
 
     /** Keyboard, anchor jumps, scrollbar drags and programmatic scrolls. */
     const onScroll = () => {
-      if (selfScrolling) return;
-      stop();
+      // While the loop is running it owns the scroll position. Comparing
+      // against the last written value is not reliable: fractional device
+      // pixel ratios make window.scrollY drift from what we wrote, every
+      // frame looks like a user scroll, and the target gets reset mid-flight.
+      // The loop settles in a few hundred ms, so anything the user does with
+      // the scrollbar or keyboard is picked up on the next idle event.
+      if (animating) return;
       current = window.scrollY;
       target = window.scrollY;
     };

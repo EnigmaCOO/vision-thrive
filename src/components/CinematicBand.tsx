@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Play, X } from 'lucide-react';
 import {
   useBodyScrollLock,
   useIsCompact,
   useReducedMotion,
-  useScrollProgress
+  useScrollScrub
 } from '../motion';
 
 /**
@@ -51,9 +51,10 @@ const polygonAt = (t: number) =>
   ).join(', ')})`;
 
 export const CinematicBand: React.FC = () => {
-  const { ref: trackRef, progress } = useScrollProgress<HTMLElement>();
   const videoRef = useRef<HTMLVideoElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const reduced = useReducedMotion();
@@ -62,7 +63,32 @@ export const CinematicBand: React.FC = () => {
   // The sticky unfold is desktop-only: on a phone it costs a lot of compositing
   // for an effect nobody can see much of, so the band renders at rest instead.
   const scrub = !reduced && !compact;
-  const t = scrub ? ease(progress) : 1;
+
+  // Styles are written straight to the nodes. Routing this through state would
+  // re-render the band — video included — on every scroll frame.
+  const paint = useCallback((raw: number) => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    const t = ease(raw);
+
+    panel.style.width = `${lerp(74, 100, t)}%`;
+    panel.style.height = `${lerp(66, 100, t)}%`;
+    panel.style.clipPath = polygonAt(t);
+    panel.style.borderRadius = `${lerp(20, 0, t)}px`;
+    panel.style.boxShadow =
+      t >= 0.999
+        ? 'none'
+        : `0 ${lerp(50, 0, t)}px ${lerp(90, 0, t)}px -30px rgba(10,12,12,${lerp(0.55, 0, t)})`;
+
+    const copy = copyRef.current;
+    if (copy) {
+      const copyIn = Math.max(0, Math.min(1, (t - 0.55) / 0.35));
+      copy.style.opacity = String(copyIn);
+      copy.style.transform = `translateY(${lerp(22, 0, copyIn)}px)`;
+    }
+  }, []);
+
+  const trackRef = useScrollScrub<HTMLElement>(paint, scrub);
 
   useBodyScrollLock(expanded);
 
@@ -109,14 +135,11 @@ export const CinematicBand: React.FC = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, [expanded]);
 
-  // Copy arrives once the panel is most of the way open.
-  const copyIn = Math.max(0, Math.min(1, (t - 0.55) / 0.35));
-
   return (
     <section
       ref={trackRef}
       id="showreel"
-      className={`relative bg-[var(--paper)] ${scrub ? 'h-[230vh]' : ''}`}
+      className={`relative bg-[var(--paper)] ${scrub ? 'h-[165vh]' : ''}`}
       aria-label="Vision Thrive showreel"
     >
       <div
@@ -125,16 +148,22 @@ export const CinematicBand: React.FC = () => {
         } w-full overflow-hidden flex items-center justify-center`}
       >
         <div
-          ref={stageRef}
-          className="on-ink relative overflow-hidden bg-[var(--paper)]"
-          style={{
-            width: scrub ? `${lerp(74, 100, t)}%` : '100%',
-            height: scrub ? `${lerp(66, 100, t)}%` : '100%',
-            clipPath: polygonAt(t),
-            borderRadius: scrub ? `${lerp(20, 0, t)}px` : 0,
-            boxShadow: scrub ? `0 ${lerp(50, 0, t)}px ${lerp(90, 0, t)}px -30px rgba(10,12,12,${lerp(0.55, 0, t)})` : 'none',
-            willChange: scrub ? 'clip-path, width, height' : undefined
+          ref={(node) => {
+            stageRef.current = node;
+            panelRef.current = node;
           }}
+          className="on-ink relative overflow-hidden bg-[var(--paper)]"
+          style={
+            scrub
+              ? {
+                  width: '74%',
+                  height: '66%',
+                  clipPath: polygonAt(0),
+                  borderRadius: '20px',
+                  willChange: 'clip-path, width, height'
+                }
+              : { width: '100%', height: '100%', clipPath: polygonAt(1) }
+          }
         >
           {inView ? (
             <video
@@ -164,11 +193,9 @@ export const CinematicBand: React.FC = () => {
           />
 
           <div
+            ref={copyRef}
             className="absolute inset-x-0 bottom-0 px-6 sm:px-10 pb-8 sm:pb-12"
-            style={{
-              opacity: copyIn,
-              transform: `translateY(${lerp(22, 0, copyIn)}px)`
-            }}
+            style={scrub ? { opacity: 0, transform: 'translateY(22px)' } : undefined}
           >
             <div className="max-w-3xl space-y-4 mx-auto sm:mx-0 sm:ml-[max(0px,calc((100vw-80rem)/2))]">
               <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[var(--gold-deep)]">

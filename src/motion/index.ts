@@ -268,3 +268,69 @@ export const useScrollProgress = <T extends HTMLElement>() => {
 
   return { ref, progress };
 };
+
+/**
+ * Like useScrollProgress, but hands progress to a callback instead of React
+ * state, so a scrubbed animation can write styles straight to the DOM.
+ *
+ * Driving a scrub through setState re-renders the whole subtree on every
+ * scroll frame — for a section containing a playing <video> that is real work
+ * sixty times a second, for an effect that only touches inline styles.
+ */
+export const useScrollScrub = <T extends HTMLElement>(
+  onProgress: (progress: number) => void,
+  active = true
+) => {
+  const ref = useRef<T>(null);
+  const reduced = useReducedMotion();
+  const cb = useRef(onProgress);
+  cb.current = onProgress;
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+
+    if (reduced || !active) {
+      cb.current(1);
+      return;
+    }
+
+    let frame = 0;
+    let visible = true;
+
+    const measure = () => {
+      frame = 0;
+      if (!visible) return;
+      const rect = node.getBoundingClientRect();
+      const travel = node.offsetHeight - window.innerHeight;
+      cb.current(travel <= 0 ? 0 : Math.max(0, Math.min(1, -rect.top / travel)));
+    };
+
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(measure);
+    };
+
+    const io =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(([e]) => {
+            visible = e.isIntersecting;
+            if (visible) onScroll();
+          })
+        : null;
+    io?.observe(node);
+
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      io?.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [reduced, active]);
+
+  return ref;
+};
