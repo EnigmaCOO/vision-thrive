@@ -45,21 +45,23 @@ you already own**, then either
 Set the primary domain to one of `visionthrive.co` or `www.visionthrive.co` and
 let Netlify redirect the other, so the site has a single canonical host.
 
-## The 36 MB showreel master
+## The showreel
 
-`public/media/hero/hero-source.mp4` is **gitignored** and will not deploy. The
-band plays `hero-loop.webm` (1.7 MB), which is committed, but "Watch the full
-reel" points at the master.
+`public/media/hero/hero-stream.mp4` ships: the full 93-second reel, uncut, at
+1280x720 / 30fps / ~300 kb/s H.264, **3.6 MB**, encoded with `-movflags
++faststart` so the `moov` atom sits ahead of the media and playback begins on
+the first chunk rather than after the whole file.
 
-Before launch, either compress the master and commit it, or host it off-site
-(Netlify Large Media, Cloudflare Stream, Mux, YouTube) and point the modal at
-that URL. A reasonable local compress, once ffmpeg is installed:
+The band uses `preload="none"`, starts fetching only when it scrolls near, and
+pauses when it leaves. "Watch with sound" reuses the same file and resumes at
+the band's current timestamp, so nothing downloads twice.
 
-    ffmpeg -i hero-source.mp4 -vf scale=1280:-2 -c:v libx264 -crf 24 \
-      -preset slow -movflags +faststart -an hero-full.mp4
+`hero-source.mp4` is the 36 MB master. It stays **gitignored** and is not
+needed at runtime; keep it for re-encodes. The command used was:
 
-That should land near 6–9 MB. Shipping the 36 MB original would make the
-modal unusable on mobile data.
+    ffmpeg -i hero-source.mp4 -vf "scale=1280:-2,fps=30" -c:v libx264 \
+      -crf 31 -preset slow -profile:v main -pix_fmt yuv420p -g 60 \
+      -movflags +faststart -an hero-stream.mp4
 
 ## Pushing to GitHub
 

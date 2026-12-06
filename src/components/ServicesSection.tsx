@@ -93,7 +93,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
               01 · Integrated Disciplines
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--ink)] mt-1">
-              Four Core Families. Nine Specialized Divisions.
+              {SERVICE_FAMILIES.length} Core Families. {SERVICES.length} Specialized Divisions.
             </h2>
           </div>
 
@@ -206,7 +206,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                         <div className="space-y-4">
                           <div className="flex items-center justify-between text-xs font-mono text-[var(--muted)]">
                             <span className="text-[var(--gold-deep)] uppercase tracking-widest font-semibold">Division Spec</span>
-                            <span className="tabular-nums">0{SERVICES.findIndex((s) => s.id === service.id) + 1} / 09</span>
+                            <span className="tabular-nums">{String(SERVICES.findIndex((s) => s.id === service.id) + 1).padStart(2, '0')} / {String(SERVICES.length).padStart(2, '0')}</span>
                           </div>
 
                           <h4 className="text-2xl font-bold text-[var(--ink)] tracking-tight">
