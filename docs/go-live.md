@@ -99,6 +99,24 @@ page, which is the point.
 (The studio's published address is `contact@visionthrive.com` — a different
 domain, untouched by any of this.)
 
+### Before you start: the domain is locked
+
+`whois` reports the registrar lock GoDaddy applies by default:
+
+    Registrar:     GoDaddy.com, LLC
+    Creation Date: 2026-12-06            (registered the day before this)
+    Status:        clientUpdateProhibited, clientTransferProhibited,
+                   clientDeleteProhibited, clientRenewProhibited, addPeriod
+
+`clientUpdateProhibited` is the one to know about. Nameserver changes made
+through GoDaddy's own dashboard normally still go through — GoDaddy lifts and
+reapplies the status itself. But if the **Change** button is greyed out, or the
+save is rejected, that lock is why: turn off Domain Protection / registrar lock
+for the domain, or complete GoDaddy's identity verification, then change the
+nameservers and switch the lock back on.
+
+`addPeriod` simply means the registration is less than five days old.
+
 ### At GoDaddy
 
 1. Sign in → **My Products** → find `visionthrive.co` → **DNS**.
