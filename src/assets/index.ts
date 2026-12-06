@@ -1,6 +1,12 @@
 // Bundled and public asset resolver for production build reliability
 export const ASSETS = {
-  officialLogo: '/assets/aistudio/image_25192644.png',
+  /** Official wordmark. The supplied artwork is white-on-black, so it ships
+   *  as two keyed derivatives: ink text for light grounds, white for dark. */
+  logoOnLight: '/brand/logo-on-light.png',
+  logoOnDark: '/brand/logo-on-dark.png',
+  /** Square star mark, cut from the wordmark, for favicons and tight slots. */
+  brandMark: '/brand/mark-512.png',
+  officialLogo: '/brand/logo-on-light.png',
   heroStudio: '/assets/images/hero_cinematic_studio_1794217291465.jpg',
   projectArchViz: '/assets/images/project_arch_viz_1794217291428.jpg',
   projectCommerce: '/assets/images/project_digital_commerce_1794217291679.jpg',

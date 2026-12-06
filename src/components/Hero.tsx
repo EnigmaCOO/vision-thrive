@@ -67,7 +67,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteWithDraft }) => {
         {/* Kicker with Official Logo icon */}
         <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-[var(--gold-deep)] font-mono font-semibold">
           <img 
-            src={ASSETS.officialLogo} 
+            src={ASSETS.logoOnLight} 
             alt="" 
             aria-hidden="true" 
             className="w-5 h-5 rounded object-cover border border-[var(--gold)]/40" 

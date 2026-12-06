@@ -40,13 +40,22 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote, onOpenBlueprint }) 
           
           {/* Col 1: Brand & Overview */}
           <div className="space-y-4 col-span-2 md:col-span-1">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center">
               <img
-                src={ASSETS.officialLogo}
-                alt="Vision Thrive Official Logo"
-                className="w-10 h-10 object-contain rounded-md bg-[var(--paper)] p-1 border border-[var(--line-strong)]"
+                src={ASSETS.logoOnLight}
+                alt="Vision Thrive"
+                width={1406}
+                height={650}
+                className="h-12 w-auto dark:hidden"
               />
-              <span className="text-lg font-black text-[var(--ink)] tracking-wider uppercase">Vision Thrive</span>
+              <img
+                src={ASSETS.logoOnDark}
+                alt=""
+                aria-hidden="true"
+                width={1406}
+                height={650}
+                className="h-12 w-auto hidden dark:block"
+              />
             </div>
             <p className="text-[var(--muted)] leading-relaxed text-xs">
               A cinematic, multi-disciplinary growth and production engine uniting advertising, web engineering, 3D architectural CGI, and technical procurement.

@@ -43,15 +43,22 @@ export const Header: React.FC<HeaderProps> = ({
           href="#" 
           className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] shrink-0"
         >
-          {/* Official Vision Thrive Emblem */}
-          <img 
-            src={ASSETS.officialLogo} 
-            alt="Vision Thrive Official Logo" 
-            className="h-10 w-10 sm:h-11 sm:w-11 object-cover rounded border border-[var(--gold)]/30 shadow-md group-hover:scale-105 transition-transform"
+          {/* Official wordmark. Two keyed files so it reads on either ground. */}
+          <img
+            src={ASSETS.logoOnLight}
+            alt="Vision Thrive"
+            width={1406}
+            height={650}
+            className="h-11 sm:h-12 w-auto transition-transform group-hover:scale-[1.03] dark:hidden"
           />
-          <span className="text-xl sm:text-2xl font-black tracking-tight text-[var(--ink)] uppercase whitespace-nowrap">
-            VISION THRIVE
-          </span>
+          <img
+            src={ASSETS.logoOnDark}
+            alt=""
+            aria-hidden="true"
+            width={1406}
+            height={650}
+            className="h-11 sm:h-12 w-auto transition-transform group-hover:scale-[1.03] hidden dark:block"
+          />
         </a>
 
         {/* Zone 2: 4–5 clean single-line text navigation links with TextRollLink */}
@@ -124,12 +131,21 @@ export const Header: React.FC<HeaderProps> = ({
       {mobileMenuOpen && (
         <div className="lg:hidden bg-[var(--bone)] border-b border-[var(--line-strong)] px-6 py-6 space-y-4 shadow-2xl">
           <div className="flex items-center gap-3 pb-3 border-b border-[var(--line)]">
-            <img 
-              src={ASSETS.officialLogo} 
-              alt="Vision Thrive Official Logo" 
-              className="h-9 w-9 object-cover rounded border border-[var(--gold)]/30"
+            <img
+              src={ASSETS.logoOnLight}
+              alt="Vision Thrive"
+              width={1406}
+              height={650}
+              className="h-10 w-auto dark:hidden"
             />
-            <span className="text-lg font-bold text-[var(--ink)] uppercase tracking-tight">VISION THRIVE</span>
+            <img
+              src={ASSETS.logoOnDark}
+              alt=""
+              aria-hidden="true"
+              width={1406}
+              height={650}
+              className="h-10 w-auto hidden dark:block"
+            />
           </div>
           <nav className="flex flex-col space-y-4 text-base font-medium text-[var(--body)]" aria-label="Mobile Navigation">
             <a 
