@@ -81,21 +81,56 @@ On the generated `*.netlify.app` URL:
 If the build fails, the log almost always names a missing dependency; nothing
 in this project needs native modules.
 
-## Step 3 — Point the domain
+## Step 3 — Point the domain (GoDaddy → Netlify DNS)
 
-1. Netlify → **Domain management → Add a domain you already own** →
-   `visionthrive.co`.
-2. Choose one:
-   - **Netlify DNS (simplest).** Netlify gives four nameservers; set them at
-     your registrar. Certificates, redirects and the apex record are handled.
-     Propagation is usually under an hour, occasionally up to 24.
-   - **Keep your DNS where it is.** Add Netlify's `A` record for the apex and
-     a `CNAME` for `www` as shown in the panel.
-3. Set the **primary domain** to either `visionthrive.co` or
-   `www.visionthrive.co`. Netlify redirects the other, so the site has a single
-   canonical host.
-4. Wait for **HTTPS** to show a provisioned Let's Encrypt certificate. Do not
-   announce the site before this; until then visitors get a warning.
+Checked before switching, so this is a clean move:
+
+    NS   ns23.domaincontrol.com, ns24.domaincontrol.com   (GoDaddy)
+    A    15.197.148.33, 3.33.130.190                      (GoDaddy parking)
+    www  CNAME -> visionthrive.co
+    MX   none
+    TXT  none
+
+**No MX and no TXT records.** Nothing is sending mail on this domain and there
+are no SPF, DKIM or site-verification records to preserve, so moving the
+nameservers cannot break email. The only thing lost is the GoDaddy parking
+page, which is the point.
+
+(The studio's published address is `contact@visionthrive.com` — a different
+domain, untouched by any of this.)
+
+### At GoDaddy
+
+1. Sign in → **My Products** → find `visionthrive.co` → **DNS**.
+2. Scroll to **Nameservers** → **Change** → **I'll use my own nameservers**.
+3. Replace the two `domaincontrol.com` entries with all four:
+
+       dns1.p05.nsone.net
+       dns2.p05.nsone.net
+       dns3.p05.nsone.net
+       dns4.p05.nsone.net
+
+4. Save. Accept GoDaddy's warning that its own DNS management will be disabled
+   — that is expected, and from this point every DNS record for the domain
+   lives in Netlify, not GoDaddy.
+5. Back in Netlify, press **Done**.
+
+### Confirm it took
+
+    dig NS visionthrive.co +short
+
+Still `domaincontrol.com` means it has not propagated yet. GoDaddy is usually
+under an hour; allow up to 48. When it flips you will see the four
+`nsone.net` servers.
+
+Then **Domain management → HTTPS**: Netlify provisions a Let's Encrypt
+certificate automatically once the nameservers resolve. **Do not announce the
+site until that certificate shows as provisioned** — before then visitors get
+a browser security warning.
+
+Finally set the **primary domain** to either `visionthrive.co` or
+`www.visionthrive.co` so the other redirects and the site has one canonical
+host.
 
 ## Step 4 — Keep AI Studio in sync
 
