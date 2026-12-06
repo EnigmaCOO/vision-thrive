@@ -77,26 +77,26 @@ export const PcbFlagshipSection: React.FC<PcbFlagshipSectionProps> = ({ onOpenQu
   };
 
   return (
-    <section id="flagship" className="py-24 sm:py-32 bg-[#053E4A] border-t border-white/10 relative">
+    <section id="flagship" className="py-24 sm:py-32 bg-[var(--paper)] border-t border-[var(--line)] relative">
       <div className="max-w-7xl mx-auto px-6 space-y-16">
         
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[var(--line)]">
           <div className="space-y-4 max-w-3xl">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#F5CA12]">
-              <ShieldCheck className="w-4 h-4 text-[#F5CA12]" />
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[var(--gold-deep)]">
+              <ShieldCheck className="w-4 h-4 text-[var(--gold-deep)]" />
               <span>Flagship Delivery Proof · Scope Verified</span>
             </div>
             
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white uppercase">
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[var(--ink)] uppercase">
               Trophies for Pakistan Cricket Board
             </h2>
             
-            <p className="text-xl sm:text-2xl text-[#F5CA12] font-semibold">
+            <p className="text-xl sm:text-2xl text-[var(--gold-deep)] font-semibold">
               Designed, manufactured and delivered by Vision Thrive.
             </p>
 
-            <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+            <p className="text-sm sm:text-base text-[var(--body)] leading-relaxed">
               From initial architectural silhouette concepts and 5-axis metal fabrication to hand-cut optical crystal polishing and white-glove stadium delivery. Every trophy is engineered to command international broadcast presence.
             </p>
           </div>
@@ -105,26 +105,26 @@ export const PcbFlagshipSection: React.FC<PcbFlagshipSectionProps> = ({ onOpenQu
             <button
               type="button"
               onClick={handleDiscussBespokeAward}
-              className="w-full sm:w-auto px-6 py-3.5 bg-[#F5CA12] hover:bg-[#FFD738] text-[#053E4A] font-extrabold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 shadow-lg shadow-black/20 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#F5CA12] active:scale-95"
+              className="w-full sm:w-auto px-6 py-3.5 bg-[var(--gold)] hover:bg-[var(--gold-hover)] text-[var(--on-gold)] font-extrabold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 shadow-lg shadow-black/20 cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--gold)] active:scale-95"
             >
               <span>Discuss a Bespoke Award</span>
               <ArrowUpRight className="w-4 h-4" />
             </button>
-            <div className="text-[11px] font-mono text-slate-300">
+            <div className="text-[11px] font-mono text-[var(--muted)]">
               Turnkey fabrication · Master 1:1 prototype included
             </div>
           </div>
         </div>
 
         {/* Verification & Event Mapping Disclosure Banner */}
-        <div className="p-4 bg-[#032A33] border border-white/10 text-xs text-slate-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="p-4 bg-[var(--bone)] border border-[var(--line)] text-xs text-[var(--muted)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-2 h-2 bg-[#F5CA12] shrink-0" />
+            <div className="w-2 h-2 bg-[var(--gold)] shrink-0" />
             <span>
-              <strong className="text-white">Evidence Register:</strong> Owner confirms Vision Thrive designed, manufactured and delivered PCB trophies. Exact tournament titles and years are pending event mapping; photographs shown are authentic specimens.
+              <strong className="text-[var(--ink)]">Evidence Register:</strong> Owner confirms Vision Thrive designed, manufactured and delivered PCB trophies. Exact tournament titles and years are pending event mapping; photographs shown are authentic specimens.
             </span>
           </div>
-          <span className="text-[11px] font-mono text-[#F5CA12] uppercase tracking-wider shrink-0">
+          <span className="text-[11px] font-mono text-[var(--gold-deep)] uppercase tracking-wider shrink-0">
             Preserving Source Integrity
           </span>
         </div>
@@ -144,19 +144,19 @@ export const PcbFlagshipSection: React.FC<PcbFlagshipSectionProps> = ({ onOpenQu
                   aria-selected={isActive}
                   className={`p-4 text-left border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
                     isActive
-                      ? 'bg-[#032A33] border-[#F5CA12] shadow-lg shadow-black/30'
-                      : 'bg-[#032A33]/50 border-white/10 hover:border-white/20 hover:bg-[#032A33]/80'
+                      ? 'bg-[var(--bone)] border-[var(--gold)] shadow-lg shadow-black/30'
+                      : 'bg-[var(--bone)]/50 border-[var(--line)] hover:border-[var(--line-strong)] hover:bg-[var(--bone)]/80'
                   }`}
                 >
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className={isActive ? 'text-[#F5CA12] font-bold' : 'text-slate-400'}>
+                    <span className={isActive ? 'text-[var(--gold-deep)] font-bold' : 'text-[var(--muted)]'}>
                       Phase {step.stepNumber}
                     </span>
-                    <span className="text-slate-400 uppercase tracking-widest text-[10px]">
+                    <span className="text-[var(--muted)] uppercase tracking-widest text-[10px]">
                       {step.phase}
                     </span>
                   </div>
-                  <div className="text-sm font-bold text-white leading-snug">
+                  <div className="text-sm font-bold text-[var(--ink)] leading-snug">
                     {step.title}
                   </div>
                 </button>
@@ -165,11 +165,11 @@ export const PcbFlagshipSection: React.FC<PcbFlagshipSectionProps> = ({ onOpenQu
           </div>
 
           {/* Active Step Feature Display */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#032A33]/80 border border-white/15 p-6 sm:p-10 shadow-2xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[var(--bone)]/80 border border-[var(--line-strong)] p-6 sm:p-10 shadow-2xl">
             
             {/* Visual Media Pane (Crop intact, unclipped human and trophy elements) */}
-            <div className="lg:col-span-7 relative bg-[#021F26] overflow-hidden border border-white/10 group">
-              <div className="w-full max-h-[580px] flex items-center justify-center p-2 bg-[#021F26]">
+            <div className="lg:col-span-7 relative bg-[var(--ink)] overflow-hidden border border-[var(--line)] group">
+              <div className="w-full max-h-[580px] flex items-center justify-center p-2 bg-[var(--ink)]">
                 <img
                   src={currentStep.image}
                   alt={currentStep.observedCaption}
@@ -179,42 +179,42 @@ export const PcbFlagshipSection: React.FC<PcbFlagshipSectionProps> = ({ onOpenQu
               </div>
 
               {/* Observed Caption Stamp */}
-              <div className="p-3 bg-[#032A33]/90 border-t border-white/10 text-xs font-mono text-slate-300 flex items-center justify-between gap-2">
+              <div className="p-3 bg-[var(--bone)]/90 border-t border-[var(--line)] text-xs font-mono text-[var(--muted)] flex items-center justify-between gap-2">
                 <span className="truncate">{currentStep.observedCaption}</span>
-                <span className="text-[10px] text-[#F5CA12] shrink-0 font-bold uppercase">Specimen {currentStep.stepNumber}</span>
+                <span className="text-[10px] text-[var(--gold-deep)] shrink-0 font-bold uppercase">Specimen {currentStep.stepNumber}</span>
               </div>
             </div>
 
             {/* Narrative & Technical Discipline Specs */}
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-2">
-                <div className="text-xs font-mono uppercase tracking-widest text-[#F5CA12]">
+                <div className="text-xs font-mono uppercase tracking-widest text-[var(--gold-deep)]">
                   {currentStep.phase} Analysis
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tracking-tight">
                   {currentStep.title}
                 </h3>
-                <p className="text-sm text-slate-200 leading-relaxed pt-2">
+                <p className="text-sm text-[var(--body)] leading-relaxed pt-2">
                   {currentStep.observedCaption}
                 </p>
               </div>
 
-              <div className="space-y-3 pt-4 border-t border-white/10">
-                <div className="text-xs font-mono uppercase tracking-wider text-slate-300 font-bold">
+              <div className="space-y-3 pt-4 border-t border-[var(--line)]">
+                <div className="text-xs font-mono uppercase tracking-wider text-[var(--muted)] font-bold">
                   Verified Manufacturing Standards
                 </div>
                 <ul className="space-y-2.5">
                   {currentStep.specNotes.map((note, i) => (
-                    <li key={i} className="flex items-start gap-2.5 text-xs text-slate-200">
-                      <CheckCircle2 className="w-4 h-4 text-[#F5CA12] shrink-0 mt-0.5" />
+                    <li key={i} className="flex items-start gap-2.5 text-xs text-[var(--body)]">
+                      <CheckCircle2 className="w-4 h-4 text-[var(--gold-deep)] shrink-0 mt-0.5" />
                       <span>{note}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-4">
-                <div className="text-xs font-mono text-slate-400">
+              <div className="pt-4 border-t border-[var(--line)] flex items-center justify-between gap-4">
+                <div className="text-xs font-mono text-[var(--muted)]">
                   Step {activeStepIndex + 1} of {FLAGSHIP_STEPS.length}
                 </div>
                 <div className="flex items-center gap-2">
@@ -222,7 +222,7 @@ export const PcbFlagshipSection: React.FC<PcbFlagshipSectionProps> = ({ onOpenQu
                     type="button"
                     onClick={() => setActiveStepIndex((prev) => (prev > 0 ? prev - 1 : FLAGSHIP_STEPS.length - 1))}
                     aria-label="Previous trophy phase"
-                    className="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-mono cursor-pointer transition-colors"
+                    className="px-3 py-1.5 bg-[var(--bone)] hover:bg-[var(--line-strong)] text-[var(--ink)] text-xs font-mono cursor-pointer transition-colors"
                   >
                     ← Prev
                   </button>
@@ -230,7 +230,7 @@ export const PcbFlagshipSection: React.FC<PcbFlagshipSectionProps> = ({ onOpenQu
                     type="button"
                     onClick={() => setActiveStepIndex((prev) => (prev + 1) % FLAGSHIP_STEPS.length)}
                     aria-label="Next trophy phase"
-                    className="px-3 py-1.5 bg-[#F5CA12] text-[#053E4A] hover:bg-[#FFD738] text-xs font-mono font-bold cursor-pointer transition-colors"
+                    className="px-3 py-1.5 bg-[var(--gold)] text-[var(--on-gold)] hover:bg-[var(--gold-hover)] text-xs font-mono font-bold cursor-pointer transition-colors"
                   >
                     Next Phase →
                   </button>

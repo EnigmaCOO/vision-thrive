@@ -40,7 +40,7 @@ export const StageFrame: React.FC<StageFrameProps> = ({
   return (
     <div
       ref={ref}
-      className={`relative overflow-hidden bg-[#021F26] ${className}`}
+      className={`relative overflow-hidden bg-[var(--ink)] ${className}`}
       style={{ perspective: '1400px' }}
     >
       {/* Ground: a pool of light the device stands in */}
@@ -49,7 +49,7 @@ export const StageFrame: React.FC<StageFrameProps> = ({
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(120% 80% at 50% 8%, #0C5464 0%, #053E4A 42%, #021F26 100%)'
+            'radial-gradient(120% 80% at 50% 8%, #FFFFFF 0%, #F0EEEA 45%, #E2DFD9 100%)'
         }}
       />
       {/* Horizon line, so the device reads as standing rather than pasted */}
@@ -68,15 +68,15 @@ export const StageFrame: React.FC<StageFrameProps> = ({
           transitionTimingFunction: EASE_OUT_EXPO
         }}
       >
-        <div className="relative w-full h-full flex flex-col bg-[#0B2F38] border border-white/15 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] overflow-hidden">
+        <div className="relative w-full h-full flex flex-col bg-[var(--paper)] border border-[var(--line-strong)] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] overflow-hidden">
           {label !== undefined && (
-            <div className="flex items-center gap-2 px-2.5 py-1.5 bg-[#08252D] border-b border-white/10 shrink-0">
+            <div className="flex items-center gap-2 px-2.5 py-1.5 bg-[var(--bone)] border-b border-[var(--line)] shrink-0">
               <span className="flex gap-1 shrink-0" aria-hidden="true">
                 <span className="w-1.5 h-1.5 rounded-full bg-white/25" />
                 <span className="w-1.5 h-1.5 rounded-full bg-white/25" />
                 <span className="w-1.5 h-1.5 rounded-full bg-white/25" />
               </span>
-              <span className="flex-1 min-w-0 px-2 py-0.5 bg-[#031E25] text-[8px] sm:text-[9px] font-mono text-slate-400 truncate rounded-sm">
+              <span className="flex-1 min-w-0 px-2 py-0.5 bg-[var(--bone)] text-[8px] sm:text-[9px] font-mono text-[var(--muted)] truncate rounded-sm">
                 {label}
               </span>
             </div>

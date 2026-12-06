@@ -53,7 +53,7 @@ const ArchiveTileCard: React.FC<{
         type="button"
         onClick={onOpen}
         aria-label={`Open ${capture.title}`}
-        className="group relative block w-full h-full text-left bg-[#053E4A] border border-white/10 hover:border-[#F5CA12]/60 transition-colors duration-500 cursor-zoom-in overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5CA12]"
+        className="group relative block w-full h-full text-left bg-[var(--paper)] border border-[var(--line)] hover:border-[var(--gold)]/60 transition-colors duration-500 cursor-zoom-in overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]"
       >
         {/* Staged capture */}
         <div className={`relative ${TILE_FRAME[capture.tile]} overflow-hidden`}>
@@ -67,49 +67,49 @@ const ArchiveTileCard: React.FC<{
           />
 
           {/* Badges */}
-          <span className="absolute top-3 left-3 px-2 py-0.5 bg-[#032A33]/90 border border-white/20 text-[9px] font-mono uppercase tracking-wider text-[#F5CA12]">
+          <span className="absolute top-3 left-3 px-2 py-0.5 bg-[var(--bone)]/90 border border-[var(--line-strong)] text-[9px] font-mono uppercase tracking-wider text-[var(--gold-deep)]">
             {CATEGORY_LABEL[capture.category]}
           </span>
           {capture.derivative === 'redacted' && (
-            <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2 py-0.5 bg-[#032A33]/90 border border-[#F5CA12]/40 text-[9px] font-mono uppercase tracking-wider text-[#F5CA12]">
+            <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2 py-0.5 bg-[var(--bone)]/90 border border-[var(--gold)]/40 text-[9px] font-mono uppercase tracking-wider text-[var(--gold-deep)]">
               <ShieldAlert className="w-2.5 h-2.5" />
               Redacted
             </span>
           )}
           {capture.featured && capture.derivative !== 'redacted' && (
-            <span className="absolute top-3 right-3 px-2 py-0.5 bg-[#F5CA12] text-[9px] font-mono uppercase tracking-wider text-[#053E4A] font-bold">
+            <span className="absolute top-3 right-3 px-2 py-0.5 bg-[var(--gold)] text-[9px] font-mono uppercase tracking-wider text-[var(--on-gold)] font-bold">
               Featured
             </span>
           )}
 
-          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2 py-1 bg-[#032A33]/90 text-[10px] font-mono uppercase tracking-wider text-[#F5CA12] border border-white/15 opacity-100 md:opacity-0 md:group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2 py-1 bg-[var(--bone)]/90 text-[10px] font-mono uppercase tracking-wider text-[var(--gold-deep)] border border-[var(--line-strong)] opacity-100 md:opacity-0 md:group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
             <Maximize2 className="w-3 h-3" />
             Open
           </span>
         </div>
 
         {/* Caption rail */}
-        <div className="p-4 sm:p-5 space-y-2 border-t border-white/10">
-          <h4 className="text-sm sm:text-base font-bold text-white group-hover:text-[#F5CA12] transition-colors leading-snug">
+        <div className="p-4 sm:p-5 space-y-2 border-t border-[var(--line)]">
+          <h4 className="text-sm sm:text-base font-bold text-[var(--ink)] group-hover:text-[var(--gold-deep)] transition-colors leading-snug">
             {capture.title}
           </h4>
           {headline && (
             <div className="flex items-baseline gap-2 font-mono">
-              <span className="text-[9px] uppercase tracking-wider text-slate-400 shrink-0">
+              <span className="text-[9px] uppercase tracking-wider text-[var(--muted)] shrink-0">
                 {headline.label}
               </span>
-              <span className="text-xs font-bold text-[#F5CA12] tabular-nums truncate">
+              <span className="text-xs font-bold text-[var(--gold-deep)] tabular-nums truncate">
                 {headline.value}
               </span>
             </div>
           )}
-          <p className="text-[11px] text-slate-300 leading-relaxed line-clamp-2">
+          <p className="text-[11px] text-[var(--muted)] leading-relaxed line-clamp-2">
             {capture.caption}
           </p>
         </div>
 
         {/* Hairline sweep */}
-        <span className="absolute left-0 bottom-0 h-px w-0 bg-[#F5CA12] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full" />
+        <span className="absolute left-0 bottom-0 h-px w-0 bg-[var(--gold)] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full" />
       </button>
     </div>
   );
@@ -163,20 +163,20 @@ export const PaidMediaArchive: React.FC = () => {
       {/* Archive header + filter rail */}
       <div className="space-y-6">
         <div className="space-y-2 max-w-3xl">
-          <div className="text-xs font-mono uppercase tracking-widest text-[#F5CA12]">
+          <div className="text-xs font-mono uppercase tracking-widest text-[var(--gold-deep)]">
             The Full Archive · {PAID_MEDIA_ARCHIVE.length} Captures
           </div>
-          <h3 className="text-2xl sm:text-4xl font-black tracking-tight text-white uppercase">
+          <h3 className="text-2xl sm:text-4xl font-black tracking-tight text-[var(--ink)] uppercase">
             Every screen we can show you
           </h3>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+          <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
             Dashboards, exported reports and live ads, each opened on its own stage with the
             figures legible in that one capture. Nothing here is added to anything else: the set
             carries no confirmed, non-overlapping reporting periods.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-white/10 py-4">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-[var(--line)] py-4">
           {ARCHIVE_FILTERS.map((f) => {
             const isActive = filter === f.id;
             return (
@@ -188,16 +188,16 @@ export const PaidMediaArchive: React.FC = () => {
                   setActiveIndex(null);
                 }}
                 aria-pressed={isActive}
-                className={`group/filter relative flex items-baseline gap-2 text-lg sm:text-2xl font-black uppercase tracking-tight transition-colors duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5CA12] ${
-                  isActive ? 'text-[#F5CA12]' : 'text-slate-500 hover:text-white'
+                className={`group/filter relative flex items-baseline gap-2 text-lg sm:text-2xl font-black uppercase tracking-tight transition-colors duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] ${
+                  isActive ? 'text-[var(--gold-deep)]' : 'text-[var(--muted)] hover:text-[var(--ink)]'
                 }`}
               >
                 <span>{f.label}</span>
-                <span className="text-[10px] font-mono tabular-nums text-slate-500">
+                <span className="text-[10px] font-mono tabular-nums text-[var(--muted)]">
                   {counts[f.id] ?? 0}
                 </span>
                 <span
-                  className={`absolute -bottom-1.5 left-0 h-px bg-[#F5CA12] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  className={`absolute -bottom-1.5 left-0 h-px bg-[var(--gold)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     isActive ? 'w-full' : 'w-0 group-hover/filter:w-full'
                   }`}
                 />
@@ -206,7 +206,7 @@ export const PaidMediaArchive: React.FC = () => {
           })}
         </div>
 
-        <p className="text-[11px] font-mono text-slate-400">
+        <p className="text-[11px] font-mono text-[var(--muted)]">
           {ARCHIVE_FILTERS.find((f) => f.id === filter)?.blurb}
         </p>
       </div>
@@ -224,14 +224,14 @@ export const PaidMediaArchive: React.FC = () => {
       </div>
 
       {/* Exclusions */}
-      <div className="border-t border-white/10 pt-5 space-y-2">
-        <div className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
+      <div className="border-t border-[var(--line)] pt-5 space-y-2">
+        <div className="text-[10px] font-mono uppercase tracking-widest text-[var(--muted)]">
           Held back from the archive
         </div>
         <ul className="space-y-1">
           {ARCHIVE_EXCLUSIONS.map((x) => (
-            <li key={x.file} className="text-[11px] font-mono text-slate-500 leading-relaxed">
-              <span className="text-slate-400">{x.file}</span> — {x.reason}
+            <li key={x.file} className="text-[11px] font-mono text-[var(--muted)] leading-relaxed">
+              <span className="text-[var(--muted)]">{x.file}</span> — {x.reason}
             </li>
           ))}
         </ul>
@@ -240,18 +240,18 @@ export const PaidMediaArchive: React.FC = () => {
       {/* Immersive viewer */}
       {active && (
         <div
-          className="fixed inset-0 z-[60] bg-[#021F26]/97 backdrop-blur-xl animate-[fadeIn_0.2s_ease-out] flex flex-col"
+          className="fixed inset-0 z-[60] bg-[var(--ink)]/97 backdrop-blur-xl animate-[fadeIn_0.2s_ease-out] flex flex-col"
           role="dialog"
           aria-modal="true"
           aria-label={`${active.title} — evidence capture`}
         >
           {/* Viewer chrome */}
-          <div className="flex items-center justify-between gap-4 px-4 sm:px-8 py-3 border-b border-white/10 shrink-0">
+          <div className="flex items-center justify-between gap-4 px-4 sm:px-8 py-3 border-b border-[var(--line)] shrink-0">
             <div className="flex items-center gap-3 min-w-0">
-              <span className="px-2 py-0.5 bg-[#F5CA12] text-[9px] font-mono uppercase tracking-wider text-[#053E4A] font-bold shrink-0">
+              <span className="px-2 py-0.5 bg-[var(--gold)] text-[9px] font-mono uppercase tracking-wider text-[var(--on-gold)] font-bold shrink-0">
                 {CATEGORY_LABEL[active.category]}
               </span>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400 truncate">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--muted)] truncate">
                 {active.platform} · {activeIndex! + 1} / {visible.length}
               </span>
             </div>
@@ -261,7 +261,7 @@ export const PaidMediaArchive: React.FC = () => {
                 type="button"
                 onClick={() => step(-1)}
                 aria-label="Previous capture"
-                className="p-2 text-slate-300 hover:text-[#053E4A] hover:bg-[#F5CA12] border border-white/15 transition-colors cursor-pointer"
+                className="p-2 text-[var(--muted)] hover:text-[var(--on-gold)] hover:bg-[var(--gold)] border border-[var(--line-strong)] transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
@@ -269,7 +269,7 @@ export const PaidMediaArchive: React.FC = () => {
                 type="button"
                 onClick={() => step(1)}
                 aria-label="Next capture"
-                className="p-2 text-slate-300 hover:text-[#053E4A] hover:bg-[#F5CA12] border border-white/15 transition-colors cursor-pointer"
+                className="p-2 text-[var(--muted)] hover:text-[var(--on-gold)] hover:bg-[var(--gold)] border border-[var(--line-strong)] transition-colors cursor-pointer"
               >
                 <ArrowRight className="w-4 h-4" />
               </button>
@@ -277,7 +277,7 @@ export const PaidMediaArchive: React.FC = () => {
                 type="button"
                 onClick={() => setActiveIndex(null)}
                 aria-label="Close viewer"
-                className="p-2 text-slate-300 hover:text-white bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
+                className="p-2 text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--bone)] hover:bg-[var(--line-strong)] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -289,7 +289,7 @@ export const PaidMediaArchive: React.FC = () => {
             <div className="max-w-7xl mx-auto px-4 sm:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
               {/* Stage */}
               <div className="lg:col-span-8">
-                <div className="bg-white p-3 sm:p-6 flex items-center justify-center border border-white/15">
+                <div className="bg-white p-3 sm:p-6 flex items-center justify-center border border-[var(--line-strong)]">
                   <img
                     key={active.id}
                     src={active.src}
@@ -299,28 +299,28 @@ export const PaidMediaArchive: React.FC = () => {
                     className="max-w-full h-auto animate-[fadeIn_0.35s_ease-out]"
                   />
                 </div>
-                <p className="mt-3 text-xs text-slate-300 leading-relaxed">{active.caption}</p>
+                <p className="mt-3 text-xs text-[var(--muted)] leading-relaxed">{active.caption}</p>
               </div>
 
               {/* Read-out */}
               <div className="lg:col-span-4 space-y-6">
                 <div>
-                  <h4 className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-tight">
+                  <h4 className="text-xl sm:text-2xl font-black text-[var(--ink)] uppercase tracking-tight leading-tight">
                     {active.title}
                   </h4>
                 </div>
 
-                <div className="border border-white/10">
-                  <div className="px-3 py-2 border-b border-white/10 text-[10px] font-mono uppercase tracking-widest text-slate-400">
+                <div className="border border-[var(--line)]">
+                  <div className="px-3 py-2 border-b border-[var(--line)] text-[10px] font-mono uppercase tracking-widest text-[var(--muted)]">
                     Legible in this capture
                   </div>
-                  <dl className="divide-y divide-white/5">
+                  <dl className="divide-y divide-[var(--line)]">
                     {active.figures.map((f) => (
                       <div key={f.label} className="px-3 py-2.5 flex items-baseline justify-between gap-4">
-                        <dt className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                        <dt className="text-[10px] font-mono uppercase tracking-wider text-[var(--muted)]">
                           {f.label}
                         </dt>
-                        <dd className="text-xs font-bold text-[#F5CA12] tabular-nums text-right">
+                        <dd className="text-xs font-bold text-[var(--gold-deep)] tabular-nums text-right">
                           {f.value}
                         </dd>
                       </div>
@@ -331,16 +331,16 @@ export const PaidMediaArchive: React.FC = () => {
                 {active.caveats.length > 0 && (
                   <ul className="space-y-2">
                     {active.caveats.map((c) => (
-                      <li key={c} className="flex items-start gap-2.5 text-[11px] text-slate-300 leading-relaxed">
-                        <Info className="w-3.5 h-3.5 text-[#F5CA12] shrink-0 mt-0.5" />
+                      <li key={c} className="flex items-start gap-2.5 text-[11px] text-[var(--muted)] leading-relaxed">
+                        <Info className="w-3.5 h-3.5 text-[var(--gold-deep)] shrink-0 mt-0.5" />
                         <span>{c}</span>
                       </li>
                     ))}
                   </ul>
                 )}
 
-                <div className="p-3 bg-[#053E4A] border border-white/10 space-y-1.5 text-[10px] font-mono text-slate-400 leading-relaxed">
-                  <div className="flex items-center gap-1.5 text-[#F5CA12]">
+                <div className="p-3 bg-[var(--paper)] border border-[var(--line)] space-y-1.5 text-[10px] font-mono text-[var(--muted)] leading-relaxed">
+                  <div className="flex items-center gap-1.5 text-[var(--gold-deep)]">
                     <Layers className="w-3 h-3" />
                     <span className="uppercase tracking-wider">Provenance</span>
                   </div>

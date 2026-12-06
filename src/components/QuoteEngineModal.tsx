@@ -284,7 +284,7 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
         particleCount: 90,
         spread: 65,
         origin: { y: 0.6 },
-        colors: ['#F5CA12', '#FFD738', '#053E4A', '#FFFFFF']
+        colors: ['#CEA25A', '#D9B678', '#15181A', '#FFFFFF']
       });
     } catch (err: any) {
       console.error('Submission failed:', err);
@@ -302,22 +302,22 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
       ref={modalRef}
       tabIndex={-1}
     >
-      <div className="relative w-full max-w-2xl bg-[#053E4A] border border-white/20 shadow-2xl p-6 sm:p-10 flex flex-col max-h-[90vh] overflow-y-auto focus:outline-none">
+      <div className="relative w-full max-w-2xl bg-[var(--paper)] border border-[var(--line-strong)] shadow-2xl p-6 sm:p-10 flex flex-col max-h-[90vh] overflow-y-auto focus:outline-none">
         
         {/* Top Header */}
-        <div className="flex items-center justify-between pb-6 border-b border-white/10">
+        <div className="flex items-center justify-between pb-6 border-b border-[var(--line)]">
           <div>
-            <div className="text-xs font-mono uppercase tracking-widest text-[#F5CA12]">
+            <div className="text-xs font-mono uppercase tracking-widest text-[var(--gold-deep)]">
               Verified Intake Protocol
             </div>
-            <h3 id="quote-modal-title" className="text-xl sm:text-2xl font-bold text-white mt-1">
+            <h3 id="quote-modal-title" className="text-xl sm:text-2xl font-bold text-[var(--ink)] mt-1">
               Initiate Engagement with Vision Thrive
             </h3>
           </div>
           <button
             onClick={onClose}
             aria-label="Close quote modal"
-            className="p-1.5 text-slate-300 hover:text-white bg-white/10 hover:bg-white/20 rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-[#F5CA12] cursor-pointer"
+            className="p-1.5 text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--bone)] hover:bg-[var(--line-strong)] rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-[var(--gold)] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -330,20 +330,20 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
               <Check className="w-8 h-8" />
             </div>
             <div className="space-y-2">
-              <h4 className="text-2xl font-bold text-white">Enquiry Persisted & Receipt Issued</h4>
-              <p className="text-sm text-slate-200 max-w-md mx-auto">
-                Your submission has been securely written to system storage and routed to the <span className="text-[#F5CA12] font-semibold">{formData.office}</span> strategic hub.
+              <h4 className="text-2xl font-bold text-[var(--ink)]">Enquiry Persisted & Receipt Issued</h4>
+              <p className="text-sm text-[var(--body)] max-w-md mx-auto">
+                Your submission has been securely written to system storage and routed to the <span className="text-[var(--gold-deep)] font-semibold">{formData.office}</span> strategic hub.
               </p>
             </div>
 
-            <div className="p-4 bg-[#032A33] border border-white/10 inline-block text-left font-mono text-xs text-slate-200 space-y-1">
-              <div><span className="text-slate-400">Durable Receipt Ref:</span> <span className="text-[#F5CA12] font-bold">{submittedReceipt}</span></div>
-              <div><span className="text-slate-400">Server Timestamp:</span> {serverTimestamp || new Date().toISOString()}</div>
-              <div><span className="text-slate-400">Service Division:</span> {formData.serviceName}</div>
-              <div><span className="text-slate-400">Assigned Hub:</span> Vision Thrive {formData.office}</div>
-              <div><span className="text-slate-400">Contact Email:</span> {formData.email}</div>
+            <div className="p-4 bg-[var(--bone)] border border-[var(--line)] inline-block text-left font-mono text-xs text-[var(--body)] space-y-1">
+              <div><span className="text-[var(--muted)]">Durable Receipt Ref:</span> <span className="text-[var(--gold-deep)] font-bold">{submittedReceipt}</span></div>
+              <div><span className="text-[var(--muted)]">Server Timestamp:</span> {serverTimestamp || new Date().toISOString()}</div>
+              <div><span className="text-[var(--muted)]">Service Division:</span> {formData.serviceName}</div>
+              <div><span className="text-[var(--muted)]">Assigned Hub:</span> Vision Thrive {formData.office}</div>
+              <div><span className="text-[var(--muted)]">Contact Email:</span> {formData.email}</div>
               {attachments.filter(a => a.status === 'uploaded').length > 0 && (
-                <div><span className="text-slate-400">Attachments Stored:</span> {attachments.filter(a => a.status === 'uploaded').length} File(s)</div>
+                <div><span className="text-[var(--muted)]">Attachments Stored:</span> {attachments.filter(a => a.status === 'uploaded').length} File(s)</div>
               )}
             </div>
 
@@ -351,7 +351,7 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-8 py-3 bg-[#F5CA12] text-[#053E4A] text-xs font-bold uppercase tracking-wider hover:bg-[#FFD738] transition-colors cursor-pointer"
+                className="px-8 py-3 bg-[var(--gold)] text-[var(--on-gold)] text-xs font-bold uppercase tracking-wider hover:bg-[var(--gold-hover)] transition-colors cursor-pointer"
               >
                 Close Intake
               </button>
@@ -362,12 +362,12 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
           <form onSubmit={handleSubmit} className="py-6 space-y-6">
             
             {/* Step Indicators */}
-            <div className="flex items-center justify-between text-xs font-mono text-slate-300 pb-2">
-              <span className={step >= 1 ? 'text-[#F5CA12] font-semibold' : ''}>01. Discipline</span>
-              <span className="text-slate-500">———</span>
-              <span className={step >= 2 ? 'text-[#F5CA12] font-semibold' : ''}>02. Contact</span>
-              <span className="text-slate-500">———</span>
-              <span className={step >= 3 ? 'text-[#F5CA12] font-semibold' : ''}>03. Scope & Files</span>
+            <div className="flex items-center justify-between text-xs font-mono text-[var(--muted)] pb-2">
+              <span className={step >= 1 ? 'text-[var(--gold-deep)] font-semibold' : ''}>01. Discipline</span>
+              <span className="text-[var(--muted)]">———</span>
+              <span className={step >= 2 ? 'text-[var(--gold-deep)] font-semibold' : ''}>02. Contact</span>
+              <span className="text-[var(--muted)]">———</span>
+              <span className={step >= 3 ? 'text-[var(--gold-deep)] font-semibold' : ''}>03. Scope & Files</span>
             </div>
 
             {formError && (
@@ -380,7 +380,7 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
             {/* Step 1: Discipline & Hub */}
             {step === 1 && (
               <div className="space-y-4 animate-[fadeIn_0.2s_ease-out]">
-                <label className="block text-xs font-mono uppercase tracking-wider text-slate-200">
+                <label className="block text-xs font-mono uppercase tracking-wider text-[var(--body)]">
                   Select Primary Service Focus
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -389,20 +389,20 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
                       key={srv.id}
                       type="button"
                       onClick={() => handleServiceSelect(srv.name)}
-                      className={`p-3 text-left text-xs font-medium border transition-colors flex items-center justify-between cursor-pointer focus-visible:ring-2 focus-visible:ring-[#F5CA12] ${
+                      className={`p-3 text-left text-xs font-medium border transition-colors flex items-center justify-between cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--gold)] ${
                         formData.serviceName === srv.name
-                          ? 'border-[#F5CA12] bg-[#F5CA12]/20 text-white font-bold'
-                          : 'border-white/10 bg-[#032A33]/70 text-slate-200 hover:border-white/30'
+                          ? 'border-[var(--gold)] bg-[var(--gold)]/20 text-[var(--ink)] font-bold'
+                          : 'border-[var(--line)] bg-[var(--bone)]/70 text-[var(--body)] hover:border-white/30'
                       }`}
                     >
                       <span>{srv.name}</span>
-                      {formData.serviceName === srv.name && <Check className="w-3.5 h-3.5 text-[#F5CA12] shrink-0" />}
+                      {formData.serviceName === srv.name && <Check className="w-3.5 h-3.5 text-[var(--gold-deep)] shrink-0" />}
                     </button>
                   ))}
                 </div>
 
                 <div className="pt-2">
-                  <label className="block text-xs font-mono uppercase tracking-wider text-slate-200 mb-2">
+                  <label className="block text-xs font-mono uppercase tracking-wider text-[var(--body)] mb-2">
                     Designated Coordination Hub
                   </label>
                   <div className="grid grid-cols-3 gap-2">
@@ -411,10 +411,10 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
                         key={hub}
                         type="button"
                         onClick={() => setFormData({ ...formData, office: hub })}
-                        className={`p-2.5 text-center text-xs font-medium border transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#F5CA12] ${
+                        className={`p-2.5 text-center text-xs font-medium border transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--gold)] ${
                           formData.office === hub
-                            ? 'border-[#F5CA12] bg-[#F5CA12] text-[#053E4A] font-bold'
-                            : 'border-white/10 bg-[#032A33]/70 text-slate-200 hover:border-white/30'
+                            ? 'border-[var(--gold)] bg-[var(--gold)] text-[var(--on-gold)] font-bold'
+                            : 'border-[var(--line)] bg-[var(--bone)]/70 text-[var(--body)] hover:border-white/30'
                         }`}
                       >
                         {hub}
@@ -430,7 +430,7 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
               <div className="space-y-4 animate-[fadeIn_0.2s_ease-out]">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="quote-fullname" className="block text-xs font-mono uppercase tracking-wider text-slate-200 mb-1.5">
+                    <label htmlFor="quote-fullname" className="block text-xs font-mono uppercase tracking-wider text-[var(--body)] mb-1.5">
                       Full Name *
                     </label>
                     <input
@@ -440,11 +440,11 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
                       value={formData.fullName}
                       onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                       placeholder="Jane Doe"
-                      className="w-full bg-[#032A33] border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#F5CA12]"
+                      className="w-full bg-[var(--bone)] border border-[var(--line-strong)] px-4 py-2.5 text-sm text-[var(--ink)] placeholder-slate-400 focus:outline-none focus:border-[var(--gold)]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="quote-email" className="block text-xs font-mono uppercase tracking-wider text-slate-200 mb-1.5">
+                    <label htmlFor="quote-email" className="block text-xs font-mono uppercase tracking-wider text-[var(--body)] mb-1.5">
                       Corporate / Direct Email *
                     </label>
                     <input
@@ -454,14 +454,14 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="jane@company.com"
-                      className="w-full bg-[#032A33] border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#F5CA12]"
+                      className="w-full bg-[var(--bone)] border border-[var(--line-strong)] px-4 py-2.5 text-sm text-[var(--ink)] placeholder-slate-400 focus:outline-none focus:border-[var(--gold)]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="quote-phone" className="block text-xs font-mono uppercase tracking-wider text-slate-200 mb-1.5">
+                    <label htmlFor="quote-phone" className="block text-xs font-mono uppercase tracking-wider text-[var(--body)] mb-1.5">
                       Phone / Direct WhatsApp *
                     </label>
                     <input
@@ -471,11 +471,11 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="+1 (555) 000-0000"
-                      className="w-full bg-[#032A33] border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#F5CA12]"
+                      className="w-full bg-[var(--bone)] border border-[var(--line-strong)] px-4 py-2.5 text-sm text-[var(--ink)] placeholder-slate-400 focus:outline-none focus:border-[var(--gold)]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="quote-org" className="block text-xs font-mono uppercase tracking-wider text-slate-200 mb-1.5">
+                    <label htmlFor="quote-org" className="block text-xs font-mono uppercase tracking-wider text-[var(--body)] mb-1.5">
                       Organization / Company (Optional)
                     </label>
                     <input
@@ -484,7 +484,7 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
                       value={formData.organization}
                       onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
                       placeholder="e.g. Apex Global Corp"
-                      className="w-full bg-[#032A33] border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#F5CA12]"
+                      className="w-full bg-[var(--bone)] border border-[var(--line-strong)] px-4 py-2.5 text-sm text-[var(--ink)] placeholder-slate-400 focus:outline-none focus:border-[var(--gold)]"
                     />
                   </div>
                 </div>
@@ -496,14 +496,14 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
               <div className="space-y-4 animate-[fadeIn_0.2s_ease-out]">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="quote-budget" className="block text-xs font-mono uppercase tracking-wider text-slate-200 mb-1.5">
+                    <label htmlFor="quote-budget" className="block text-xs font-mono uppercase tracking-wider text-[var(--body)] mb-1.5">
                       Budget Parameters
                     </label>
                     <select
                       id="quote-budget"
                       value={formData.budgetRange}
                       onChange={(e) => setFormData({ ...formData, budgetRange: e.target.value })}
-                      className="w-full bg-[#032A33] border border-white/15 px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#F5CA12] cursor-pointer"
+                      className="w-full bg-[var(--bone)] border border-[var(--line-strong)] px-3 py-2.5 text-xs text-[var(--ink)] focus:outline-none focus:border-[var(--gold)] cursor-pointer"
                     >
                       {BUDGET_OPTIONS.map((b) => (
                         <option key={b} value={b}>{b}</option>
@@ -511,14 +511,14 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="quote-timeline" className="block text-xs font-mono uppercase tracking-wider text-slate-200 mb-1.5">
+                    <label htmlFor="quote-timeline" className="block text-xs font-mono uppercase tracking-wider text-[var(--body)] mb-1.5">
                       Timeline Target
                     </label>
                     <select
                       id="quote-timeline"
                       value={formData.timeline}
                       onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                      className="w-full bg-[#032A33] border border-white/15 px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#F5CA12] cursor-pointer"
+                      className="w-full bg-[var(--bone)] border border-[var(--line-strong)] px-3 py-2.5 text-xs text-[var(--ink)] focus:outline-none focus:border-[var(--gold)] cursor-pointer"
                     >
                       {TIMELINE_OPTIONS.map((t) => (
                         <option key={t} value={t}>{t}</option>
@@ -528,7 +528,7 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
                 </div>
 
                 <div>
-                  <label htmlFor="quote-brief" className="block text-xs font-mono uppercase tracking-wider text-slate-200 mb-1.5">
+                  <label htmlFor="quote-brief" className="block text-xs font-mono uppercase tracking-wider text-[var(--body)] mb-1.5">
                     Project Requirements / Tender Brief *
                   </label>
                   <textarea
@@ -538,16 +538,16 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
                     value={formData.projectBrief}
                     onChange={(e) => setFormData({ ...formData, projectBrief: e.target.value })}
                     placeholder="Provide scope overview, quantities, or technical requirements..."
-                    className="w-full bg-[#032A33] border border-white/15 p-3 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#F5CA12]"
+                    className="w-full bg-[var(--bone)] border border-[var(--line-strong)] p-3 text-xs sm:text-sm text-[var(--ink)] placeholder-slate-400 focus:outline-none focus:border-[var(--gold)]"
                   />
                 </div>
 
                 {/* Real Server Attachment Upload Component */}
                 <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-slate-200 mb-1.5">
+                  <label className="block text-xs font-mono uppercase tracking-wider text-[var(--body)] mb-1.5">
                     Specification Documents (PDF, DWG, ZIP, JPG, PNG up to 20MB)
                   </label>
-                  <div className="border border-dashed border-white/20 p-4 text-center bg-[#032A33]/50 hover:bg-[#032A33]/80 transition-colors relative">
+                  <div className="border border-dashed border-[var(--line-strong)] p-4 text-center bg-[var(--bone)]/50 hover:bg-[var(--bone)]/80 transition-colors relative">
                     <input
                       type="file"
                       id="quote-file-input"
@@ -555,23 +555,23 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
                       className="absolute inset-0 opacity-0 cursor-pointer"
                       aria-label="Upload specification file"
                     />
-                    <Upload className="w-5 h-5 text-[#F5CA12] mx-auto mb-1.5" />
-                    <span className="text-xs text-slate-200">Click to choose attachment for server storage</span>
-                    <span className="block text-[10px] text-slate-400 mt-0.5">Dispatched to backend disk persistence upon selection</span>
+                    <Upload className="w-5 h-5 text-[var(--gold-deep)] mx-auto mb-1.5" />
+                    <span className="text-xs text-[var(--body)]">Click to choose attachment for server storage</span>
+                    <span className="block text-[10px] text-[var(--muted)] mt-0.5">Dispatched to backend disk persistence upon selection</span>
                   </div>
 
                   {attachments.length > 0 && (
                     <div className="mt-2.5 space-y-1.5">
                       {attachments.map((att, i) => (
-                        <div key={i} className="text-xs font-mono p-2 bg-[#032A33] border border-white/10 flex items-center justify-between">
+                        <div key={i} className="text-xs font-mono p-2 bg-[var(--bone)] border border-[var(--line)] flex items-center justify-between">
                           <div className="flex items-center gap-2 truncate">
-                            <Paperclip className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                            <span className="text-slate-200 truncate">{att.name}</span>
-                            <span className="text-slate-400 text-[10px]">({Math.round(att.size / 1024)} KB)</span>
+                            <Paperclip className="w-3.5 h-3.5 text-[var(--muted)] shrink-0" />
+                            <span className="text-[var(--body)] truncate">{att.name}</span>
+                            <span className="text-[var(--muted)] text-[10px]">({Math.round(att.size / 1024)} KB)</span>
                           </div>
                           <div>
                             {att.status === 'uploading' && (
-                              <span className="text-[#F5CA12] flex items-center gap-1 text-[11px]">
+                              <span className="text-[var(--gold-deep)] flex items-center gap-1 text-[11px]">
                                 <RefreshCw className="w-3 h-3 animate-spin" /> Uploading...
                               </span>
                             )}
@@ -591,7 +591,7 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
                 </div>
 
                 {/* Consent & Privacy per Approved Brief */}
-                <div className="pt-2 space-y-2 border-t border-white/10">
+                <div className="pt-2 space-y-2 border-t border-[var(--line)]">
                   <div className="flex items-start gap-2.5">
                     <input
                       type="checkbox"
@@ -599,9 +599,9 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
                       required
                       checked={formData.privacyConsent}
                       onChange={(e) => setFormData({ ...formData, privacyConsent: e.target.checked })}
-                      className="w-4 h-4 mt-0.5 text-[#F5CA12] accent-[#F5CA12] bg-[#032A33] border-white/20 cursor-pointer"
+                      className="w-4 h-4 mt-0.5 text-[var(--gold-deep)] accent-[var(--gold)] bg-[var(--bone)] border-[var(--line-strong)] cursor-pointer"
                     />
-                    <label htmlFor="privacy-consent" className="text-xs text-slate-200 select-none leading-relaxed">
+                    <label htmlFor="privacy-consent" className="text-xs text-[var(--body)] select-none leading-relaxed">
                       I consent to the collection and processing of my enquiry information in accordance with Vision Thrive privacy terms. *
                     </label>
                   </div>
@@ -611,13 +611,13 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
                       id="marketing-consent"
                       checked={formData.marketingConsent}
                       onChange={(e) => setFormData({ ...formData, marketingConsent: e.target.checked })}
-                      className="w-4 h-4 mt-0.5 text-[#F5CA12] accent-[#F5CA12] bg-[#032A33] border-white/20 cursor-pointer"
+                      className="w-4 h-4 mt-0.5 text-[var(--gold-deep)] accent-[var(--gold)] bg-[var(--bone)] border-[var(--line-strong)] cursor-pointer"
                     />
-                    <label htmlFor="marketing-consent" className="text-xs text-slate-300 select-none leading-relaxed">
+                    <label htmlFor="marketing-consent" className="text-xs text-[var(--muted)] select-none leading-relaxed">
                       Optional: Receive periodic market briefings and technical capability releases.
                     </label>
                   </div>
-                  <div className="text-[11px] text-slate-400 font-mono pt-1">
+                  <div className="text-[11px] text-[var(--muted)] font-mono pt-1">
                     Confidential scoping protocol. Mutual NDA agreement available upon request.
                   </div>
                 </div>
@@ -625,12 +625,12 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
             )}
 
             {/* Actions */}
-            <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+            <div className="pt-4 border-t border-[var(--line)] flex items-center justify-between">
               {step > 1 ? (
                 <button
                   type="button"
                   onClick={() => setStep((prev) => (prev - 1) as any)}
-                  className="px-4 py-2 text-xs font-mono text-slate-300 hover:text-white cursor-pointer"
+                  className="px-4 py-2 text-xs font-mono text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer"
                 >
                   ← Back
                 </button>
@@ -642,7 +642,7 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="px-6 py-2.5 bg-[#F5CA12] text-[#053E4A] text-xs font-bold uppercase tracking-wider hover:bg-[#FFD738] transition-colors flex items-center gap-2 active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#F5CA12]"
+                  className="px-6 py-2.5 bg-[var(--gold)] text-[var(--on-gold)] text-xs font-bold uppercase tracking-wider hover:bg-[var(--gold-hover)] transition-colors flex items-center gap-2 active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--gold)]"
                 >
                   <span>Continue</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -651,7 +651,7 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-6 py-2.5 bg-[#F5CA12] text-[#053E4A] text-xs font-bold uppercase tracking-wider hover:bg-[#FFD738] transition-colors flex items-center gap-2 active:scale-95 disabled:opacity-50 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#F5CA12]"
+                  className="px-6 py-2.5 bg-[var(--gold)] text-[var(--on-gold)] text-xs font-bold uppercase tracking-wider hover:bg-[var(--gold-hover)] transition-colors flex items-center gap-2 active:scale-95 disabled:opacity-50 cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--gold)]"
                 >
                   <span>{isSubmitting ? 'Transmitting to Server...' : 'Submit Request'}</span>
                   <Sparkles className="w-3.5 h-3.5" />

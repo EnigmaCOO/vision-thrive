@@ -77,7 +77,7 @@ export const PolygonHeroShowreel: React.FC<PolygonHeroShowreelProps> = ({ onOpen
   return (
     <section 
       ref={trackRef} 
-      className={`relative w-full bg-[#053E4A] ${isReducedMotion ? 'py-16' : 'h-[200vh]'}`}
+      className={`relative w-full bg-[var(--paper)] ${isReducedMotion ? 'py-16' : 'h-[200vh]'}`}
     >
       <div 
         ref={stageRef} 
@@ -88,7 +88,7 @@ export const PolygonHeroShowreel: React.FC<PolygonHeroShowreelProps> = ({ onOpen
         <div
           ref={videoWrapperRef}
           style={isReducedMotion ? { width: '100%', height: '70vh', borderRadius: '16px' } : undefined}
-          className="relative bg-[#032A33] overflow-hidden shadow-2xl transition-shadow duration-500 will-change-[clip-path,width,height]"
+          className="relative bg-[var(--bone)] overflow-hidden shadow-2xl transition-shadow duration-500 will-change-[clip-path,width,height]"
         >
           <div 
             ref={tiltInnerRef}
@@ -101,28 +101,28 @@ export const PolygonHeroShowreel: React.FC<PolygonHeroShowreelProps> = ({ onOpen
               referrerPolicy="no-referrer"
             />
 
-            <div className="absolute inset-0 bg-gradient-to-t from-[#032A33]/90 via-[#053E4A]/30 to-[#032A33]/50 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[var(--bone)]/90 via-[var(--paper)]/30 to-[var(--bone)]/50 pointer-events-none" />
 
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
               <button
                 type="button"
                 onClick={onOpenShowreelModal}
                 aria-label="Launch Fullscreen 8K Showreel"
-                className="group w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white/10 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:bg-[#F5CA12] hover:text-[#053E4A] hover:scale-110 transition-all duration-300 shadow-2xl cursor-pointer focus-visible:ring-2 focus-visible:ring-[#F5CA12]"
+                className="group w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[var(--bone)] backdrop-blur-md border border-white/30 flex items-center justify-center text-[var(--ink)] hover:bg-[var(--gold)] hover:text-[var(--on-gold)] hover:scale-110 transition-all duration-300 shadow-2xl cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--gold)]"
               >
                 <Play className="w-8 h-8 sm:w-10 sm:h-10 ml-1 fill-current transition-transform group-hover:scale-110" />
               </button>
               
-              <div className="mt-4 text-xs font-mono uppercase tracking-widest text-[#F5CA12] font-semibold">
+              <div className="mt-4 text-xs font-mono uppercase tracking-widest text-[var(--gold-deep)] font-semibold">
                 Click to Launch 2026 Showcase Reel
               </div>
             </div>
 
-            <div className="absolute bottom-6 left-8 right-8 flex items-center justify-between text-xs text-white font-mono">
+            <div className="absolute bottom-6 left-8 right-8 flex items-center justify-between text-xs text-[var(--ink)] font-mono">
               <div className="flex items-center gap-3">
-                <span className="w-2.5 h-2.5 bg-[#F5CA12] rounded-none animate-pulse" />
+                <span className="w-2.5 h-2.5 bg-[var(--gold)] rounded-none animate-pulse" />
                 <span className="font-bold tracking-wider">VISION THRIVE · 8K CINE REEL</span>
-                <span className="text-slate-300 hidden sm:inline">| TRI-CONTINENTAL PRODUCTION</span>
+                <span className="text-[var(--muted)] hidden sm:inline">| TRI-CONTINENTAL PRODUCTION</span>
               </div>
 
               <div className="flex items-center gap-4">
@@ -130,7 +130,7 @@ export const PolygonHeroShowreel: React.FC<PolygonHeroShowreelProps> = ({ onOpen
                   type="button"
                   onClick={() => setIsMuted(!isMuted)}
                   aria-label={isMuted ? 'Unmute preview' : 'Mute preview'}
-                  className="p-1.5 hover:text-[#F5CA12] transition-colors cursor-pointer"
+                  className="p-1.5 hover:text-[var(--gold-deep)] transition-colors cursor-pointer"
                 >
                   {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                 </button>
@@ -138,14 +138,14 @@ export const PolygonHeroShowreel: React.FC<PolygonHeroShowreelProps> = ({ onOpen
                   type="button"
                   onClick={onOpenShowreelModal}
                   aria-label="Maximize showcase"
-                  className="p-1.5 hover:text-[#F5CA12] transition-colors cursor-pointer"
+                  className="p-1.5 hover:text-[var(--gold-deep)] transition-colors cursor-pointer"
                 >
                   <Maximize2 className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
-            <div className="absolute top-6 left-8 text-xs font-mono text-[#F5CA12] uppercase tracking-widest bg-[#032A33]/80 px-3 py-1 border border-white/15 backdrop-blur-md">
+            <div className="absolute top-6 left-8 text-xs font-mono text-[var(--gold-deep)] uppercase tracking-widest bg-[var(--bone)]/80 px-3 py-1 border border-[var(--line-strong)] backdrop-blur-md">
               Scroll To Expand Viewport
             </div>
 

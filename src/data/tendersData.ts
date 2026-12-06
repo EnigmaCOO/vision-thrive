@@ -95,7 +95,7 @@ export const GOVERNMENT_TENDERS: GovernmentTender[] = [
       { sr: 8, region: 'Lahore', city: 'Lahore', ground: 'Aashiana Cricket Ground', units: 1 }
     ],
     visual3dType: 'roller',
-    accentColor: '#F5CA12'
+    accentColor: '#CEA25A'
   },
   {
     id: 'electric-mower-24in',

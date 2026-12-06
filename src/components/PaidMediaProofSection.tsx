@@ -87,34 +87,34 @@ const MetricReadout: React.FC<{ metric: PaidMediaMetric; active: boolean; index:
 
   return (
     <div
-      className="group/metric relative border-t border-white/10 pt-5 transition-colors duration-500 hover:border-[#F5CA12]/50"
+      className="group/metric relative border-t border-[var(--line)] pt-5 transition-colors duration-500 hover:border-[var(--gold)]/50"
       style={{ transitionDelay: `${index * 60}ms` }}
     >
       <div className="flex items-baseline justify-between gap-3">
         <div
-          className="text-xs font-mono uppercase tracking-widest text-[#F5CA12]"
+          className="text-xs font-mono uppercase tracking-widest text-[var(--gold-deep)]"
           title="Column label as printed in the source report"
         >
           {metric.sourceLabel}
         </div>
-        <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500">
+        <div className="text-[10px] font-mono uppercase tracking-widest text-[var(--muted)]">
           Total row
         </div>
       </div>
 
       <div
-        className="mt-1 font-black tracking-tighter text-white tabular-nums leading-none text-[clamp(2.75rem,7vw,4.75rem)]"
+        className="mt-1 font-black tracking-tighter text-[var(--ink)] tabular-nums leading-none text-[clamp(2.75rem,7vw,4.75rem)]"
         aria-label={`${metric.sourceLabel}: ${metric.value}`}
       >
         <span aria-hidden="true">{display}</span>
       </div>
 
-      <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md">
+      <p className="mt-2 text-xs sm:text-sm text-[var(--muted)] leading-relaxed max-w-md">
         {metric.readAs}
       </p>
 
       {/* Hairline sweep on hover */}
-      <span className="absolute left-0 -top-px h-px w-0 bg-[#F5CA12] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/metric:w-full" />
+      <span className="absolute left-0 -top-px h-px w-0 bg-[var(--gold)] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/metric:w-full" />
     </div>
   );
 };
@@ -170,37 +170,37 @@ export const PaidMediaProofSection: React.FC<PaidMediaProofSectionProps> = ({
   return (
     <section
       id="paid-media"
-      className="relative py-24 sm:py-32 bg-[#032A33] border-t border-white/10 overflow-hidden"
+      className="relative py-24 sm:py-32 bg-[var(--bone)] border-t border-[var(--line)] overflow-hidden"
     >
       {/* Ambient depth — pure CSS, no synthetic data implied */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 right-[-10%] h-[28rem] w-[28rem] rounded-full bg-[#F5CA12]/5 blur-3xl"
+        className="pointer-events-none absolute -top-40 right-[-10%] h-[28rem] w-[28rem] rounded-full bg-[var(--gold)]/5 blur-3xl"
       />
 
       <div className="relative max-w-7xl mx-auto px-6 space-y-16">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-white/10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-[var(--line)]">
           <div className="space-y-4 max-w-3xl">
-            <div className="text-xs font-mono uppercase tracking-widest text-[#F5CA12]">
+            <div className="text-xs font-mono uppercase tracking-widest text-[var(--gold-deep)]">
               {PAID_MEDIA_EVIDENCE_NOTE.eyebrow}
             </div>
             <MaskedHeading
               text={PAID_MEDIA_EVIDENCE_NOTE.heading}
               as="h2"
-              className="text-3xl sm:text-5xl font-black tracking-tight text-white uppercase"
+              className="text-3xl sm:text-5xl font-black tracking-tight text-[var(--ink)] uppercase"
             />
-            <p className="text-base text-slate-200 leading-relaxed">
+            <p className="text-base text-[var(--body)] leading-relaxed">
               {PAID_MEDIA_EVIDENCE_NOTE.standfirst}
             </p>
           </div>
 
-          <div className="p-3 bg-[#053E4A] border border-white/10 text-xs font-mono text-slate-300 max-w-sm shrink-0">
-            <div className="flex items-center gap-2 text-[#F5CA12] font-bold">
-              <ShieldCheck className="w-4 h-4 text-[#F5CA12]" />
+          <div className="p-3 bg-[var(--paper)] border border-[var(--line)] text-xs font-mono text-[var(--muted)] max-w-sm shrink-0">
+            <div className="flex items-center gap-2 text-[var(--gold-deep)] font-bold">
+              <ShieldCheck className="w-4 h-4 text-[var(--gold-deep)]" />
               <span>Figure Integrity</span>
             </div>
-            <p className="text-[11px] text-slate-300 mt-1">
+            <p className="text-[11px] text-[var(--muted)] mt-1">
               {PAID_MEDIA_EVIDENCE_NOTE.summingRule}
             </p>
           </div>
@@ -222,7 +222,7 @@ export const PaidMediaProofSection: React.FC<PaidMediaProofSectionProps> = ({
             <button
               type="button"
               onClick={handleRequestPaidMedia}
-              className="group inline-flex items-center gap-2 px-6 py-3 bg-[#F5CA12] text-[#053E4A] hover:bg-[#FFD738] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5CA12] focus-visible:ring-offset-2 focus-visible:ring-offset-[#032A33]"
+              className="group inline-flex items-center gap-2 px-6 py-3 bg-[var(--gold)] text-[var(--on-gold)] hover:bg-[var(--gold-hover)] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper)]"
             >
               <span>Brief Us On Paid Search</span>
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -231,13 +231,13 @@ export const PaidMediaProofSection: React.FC<PaidMediaProofSectionProps> = ({
 
           {/* Right: the source report itself */}
           <div className="lg:col-span-7 space-y-5">
-            <figure className="bg-[#053E4A] border border-white/10 shadow-2xl">
-              <figcaption className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-white/10 text-[10px] font-mono uppercase tracking-widest text-slate-300">
-                <span className="flex items-center gap-2 text-[#F5CA12]">
+            <figure className="bg-[var(--paper)] border border-[var(--line)] shadow-2xl">
+              <figcaption className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-[var(--line)] text-[10px] font-mono uppercase tracking-widest text-[var(--muted)]">
+                <span className="flex items-center gap-2 text-[var(--gold-deep)]">
                   <FileSearch className="w-3.5 h-3.5" />
                   Source Report · Column Labels + Total Row
                 </span>
-                <span className="hidden sm:inline text-slate-500">
+                <span className="hidden sm:inline text-[var(--muted)]">
                   {report.rowCount} rows + total
                 </span>
               </figcaption>
@@ -246,7 +246,7 @@ export const PaidMediaProofSection: React.FC<PaidMediaProofSectionProps> = ({
                 type="button"
                 onClick={() => setLightbox(report)}
                 aria-label="Enlarge the source Google Ads report"
-                className="group relative block w-full bg-white cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F5CA12]"
+                className="group relative block w-full bg-white cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--gold)]"
               >
                 <img
                   src={report.src}
@@ -257,22 +257,22 @@ export const PaidMediaProofSection: React.FC<PaidMediaProofSectionProps> = ({
                   decoding="async"
                   className="w-full h-auto transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015]"
                 />
-                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#032A33]/90 text-[10px] font-mono uppercase tracking-wider text-[#F5CA12] border border-white/15 opacity-100 md:opacity-0 md:group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 bg-[var(--bone)]/90 text-[10px] font-mono uppercase tracking-wider text-[var(--gold-deep)] border border-[var(--line-strong)] opacity-100 md:opacity-0 md:group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
                   <Maximize2 className="w-3 h-3" />
                   Enlarge
                 </span>
               </button>
 
-              <p className="px-4 py-3 text-[11px] font-mono text-slate-400 border-t border-white/10">
+              <p className="px-4 py-3 text-[11px] font-mono text-[var(--muted)] border-t border-[var(--line)]">
                 {report.caption}
               </p>
             </figure>
 
             {/* The total row, transcribed with its own column labels */}
-            <div className="border border-white/10 bg-[#053E4A]">
-              <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-white/10 text-[10px] font-mono uppercase tracking-widest text-slate-400">
+            <div className="border border-[var(--line)] bg-[var(--paper)]">
+              <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-[var(--line)] text-[10px] font-mono uppercase tracking-widest text-[var(--muted)]">
                 <span>Total row, transcribed</span>
-                <span className="sm:hidden text-slate-500">Scroll →</span>
+                <span className="sm:hidden text-[var(--muted)]">Scroll →</span>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
@@ -286,7 +286,7 @@ export const PaidMediaProofSection: React.FC<PaidMediaProofSectionProps> = ({
                         <th
                           key={label}
                           scope="col"
-                          className="px-2 py-2 text-[9px] sm:text-[10px] font-mono uppercase tracking-wide text-slate-400 align-bottom border-b border-white/10"
+                          className="px-2 py-2 text-[9px] sm:text-[10px] font-mono uppercase tracking-wide text-[var(--muted)] align-bottom border-b border-[var(--line)]"
                         >
                           {label}
                         </th>
@@ -299,7 +299,7 @@ export const PaidMediaProofSection: React.FC<PaidMediaProofSectionProps> = ({
                         <td
                           key={report.columnLabels[i]}
                           className={`px-2 py-3 text-[13px] font-semibold tabular-nums whitespace-nowrap ${
-                            i < 3 ? 'text-[#F5CA12]' : 'text-slate-200'
+                            i < 3 ? 'text-[var(--gold-deep)]' : 'text-[var(--body)]'
                           }`}
                         >
                           {value}
@@ -315,12 +315,12 @@ export const PaidMediaProofSection: React.FC<PaidMediaProofSectionProps> = ({
                 type="button"
                 onClick={() => setDetailOpen((v) => !v)}
                 aria-expanded={detailOpen}
-                className="w-full flex items-center justify-between gap-3 px-4 py-3 border-t border-white/10 text-[11px] font-mono uppercase tracking-wider text-slate-300 hover:text-[#F5CA12] transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between gap-3 px-4 py-3 border-t border-[var(--line)] text-[11px] font-mono uppercase tracking-wider text-[var(--muted)] hover:text-[var(--gold-deep)] transition-colors cursor-pointer"
               >
                 <span>What this report does and does not establish</span>
                 <ChevronDown
                   className={`w-4 h-4 shrink-0 transition-transform duration-300 ${
-                    detailOpen ? 'rotate-180 text-[#F5CA12]' : ''
+                    detailOpen ? 'rotate-180 text-[var(--gold-deep)]' : ''
                   }`}
                 />
               </button>
@@ -331,21 +331,21 @@ export const PaidMediaProofSection: React.FC<PaidMediaProofSectionProps> = ({
                 }`}
               >
                 <div className="overflow-hidden">
-                  <div className="px-4 pb-4 space-y-4 border-t border-white/5 pt-4">
+                  <div className="px-4 pb-4 space-y-4 border-t border-[var(--line)] pt-4">
                     {report.withheldFromHeadline.map((item) => (
                       <div
                         key={item.sourceLabel}
-                        className="p-3 bg-[#032A33] border border-white/10 space-y-1"
+                        className="p-3 bg-[var(--bone)] border border-[var(--line)] space-y-1"
                       >
                         <div className="flex items-baseline gap-2 font-mono">
-                          <span className="text-[10px] uppercase tracking-wider text-slate-400">
+                          <span className="text-[10px] uppercase tracking-wider text-[var(--muted)]">
                             {item.sourceLabel}
                           </span>
-                          <span className="text-sm font-bold text-white tabular-nums">
+                          <span className="text-sm font-bold text-[var(--ink)] tabular-nums">
                             {item.value}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-300 leading-relaxed">
+                        <p className="text-[11px] text-[var(--muted)] leading-relaxed">
                           {item.qualifier}
                         </p>
                       </div>
@@ -355,9 +355,9 @@ export const PaidMediaProofSection: React.FC<PaidMediaProofSectionProps> = ({
                       {report.unresolvedAttribution.map((note) => (
                         <li
                           key={note}
-                          className="flex items-start gap-2.5 text-[11px] text-slate-300 leading-relaxed"
+                          className="flex items-start gap-2.5 text-[11px] text-[var(--muted)] leading-relaxed"
                         >
-                          <Info className="w-3.5 h-3.5 text-[#F5CA12] shrink-0 mt-0.5" />
+                          <Info className="w-3.5 h-3.5 text-[var(--gold-deep)] shrink-0 mt-0.5" />
                           <span>{note}</span>
                         </li>
                       ))}
@@ -370,7 +370,7 @@ export const PaidMediaProofSection: React.FC<PaidMediaProofSectionProps> = ({
         </div>
 
         {/* The full capture archive, on its own stage */}
-        <div className="pt-8 border-t border-white/10">
+        <div className="pt-8 border-t border-[var(--line)]">
           <PaidMediaArchive />
         </div>
       </div>
@@ -385,18 +385,18 @@ export const PaidMediaProofSection: React.FC<PaidMediaProofSectionProps> = ({
           onClick={() => setLightbox(null)}
         >
           <div
-            className="relative w-full max-w-5xl bg-[#053E4A] border border-white/20 shadow-2xl max-h-[90vh] overflow-y-auto"
+            className="relative w-full max-w-5xl bg-[var(--paper)] border border-[var(--line-strong)] shadow-2xl max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 px-5 py-3 border-b border-white/10">
-              <div className="text-[10px] font-mono uppercase tracking-widest text-[#F5CA12]">
+            <div className="flex items-start justify-between gap-4 px-5 py-3 border-b border-[var(--line)]">
+              <div className="text-[10px] font-mono uppercase tracking-widest text-[var(--gold-deep)]">
                 Evidence Capture · Cropped Derivative
               </div>
               <button
                 type="button"
                 onClick={() => setLightbox(null)}
                 aria-label="Close enlarged capture"
-                className="p-1.5 text-slate-300 hover:text-white bg-white/10 hover:bg-white/20 rounded-full transition-colors cursor-pointer"
+                className="p-1.5 text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--bone)] hover:bg-[var(--line-strong)] rounded-full transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -412,7 +412,7 @@ export const PaidMediaProofSection: React.FC<PaidMediaProofSectionProps> = ({
               />
             </div>
 
-            <p className="px-5 py-4 text-xs text-slate-300 leading-relaxed">
+            <p className="px-5 py-4 text-xs text-[var(--muted)] leading-relaxed">
               {lightbox.caption}
             </p>
           </div>

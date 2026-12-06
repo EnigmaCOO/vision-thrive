@@ -122,19 +122,19 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onSelectCatalogI
   };
 
   return (
-    <section id="catalog" className="py-24 sm:py-32 bg-[#053E4A] border-t border-white/10 relative">
+    <section id="catalog" className="py-24 sm:py-32 bg-[var(--paper)] border-t border-[var(--line)] relative">
       <div className="max-w-7xl mx-auto px-6 space-y-16">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[var(--line)]">
           <div className="space-y-3 max-w-2xl">
-            <div className="text-xs font-mono uppercase tracking-widest text-[#F5CA12]">
+            <div className="text-xs font-mono uppercase tracking-widest text-[var(--gold-deep)]">
               03 · Curated Photographic Collection
             </div>
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white uppercase">
+            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[var(--ink)] uppercase">
               Bespoke Awards & Physical Monoliths
             </h2>
-            <p className="text-base text-slate-200">
+            <p className="text-base text-[var(--body)]">
               Authentic photographic specimens from past commissioned cricket tournaments and orderable bespoke prototyping protocols. We never invent stock counts or materials from appearance.
             </p>
           </div>
@@ -151,10 +151,10 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onSelectCatalogI
                 onClick={() => setActiveFilter(f.id as any)}
                 role="tab"
                 aria-selected={activeFilter === f.id}
-                className={`px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#F5CA12] ${
+                className={`px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--gold)] ${
                   activeFilter === f.id
-                    ? 'bg-[#F5CA12] text-[#053E4A] font-bold shadow-sm'
-                    : 'bg-[#032A33] text-slate-300 hover:text-white hover:bg-[#084957] border border-white/10'
+                    ? 'bg-[var(--gold)] text-[var(--on-gold)] font-bold shadow-sm'
+                    : 'bg-[var(--bone)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--bone)] border border-[var(--line)]'
                 }`}
               >
                 {f.label}
@@ -168,24 +168,24 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onSelectCatalogI
           {filteredItems.map((item) => (
             <div
               key={item.id}
-              className="bg-[#032A33]/80 border border-white/10 flex flex-col justify-between group hover:border-[#F5CA12]/60 hover:shadow-xl hover:shadow-black/25 transition-all duration-300"
+              className="bg-[var(--bone)]/80 border border-[var(--line)] flex flex-col justify-between group hover:border-[var(--gold)]/60 hover:shadow-xl hover:shadow-black/25 transition-all duration-300"
             >
               <div>
                 {/* Image Frame */}
-                <div className="relative aspect-[4/3] bg-[#021F26] overflow-hidden">
+                <div className="relative aspect-[4/3] bg-[var(--ink)] overflow-hidden">
                   <img
                     src={item.image}
                     alt={item.name}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-104"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#032A33]/90 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--bone)]/90 via-transparent to-transparent" />
                   
                   {/* Category Pill Tag */}
                   <div className={`absolute top-3 left-3 px-2.5 py-1 backdrop-blur-md text-[10px] font-mono uppercase tracking-wider border ${
                     item.type === 'past-commission'
-                      ? 'bg-[#032A33]/90 text-[#F5CA12] border-white/20'
-                      : 'bg-[#053E4A]/90 text-white border-white/20'
+                      ? 'bg-[var(--bone)]/90 text-[var(--gold-deep)] border-[var(--line-strong)]'
+                      : 'bg-[var(--paper)]/90 text-[var(--ink)] border-[var(--line-strong)]'
                   }`}>
                     {item.badge}
                   </div>
@@ -193,15 +193,15 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onSelectCatalogI
 
                 {/* Details */}
                 <div className="p-6 space-y-3">
-                  <h3 className="text-lg font-bold text-white group-hover:text-[#F5CA12] transition-colors leading-snug">
+                  <h3 className="text-lg font-bold text-[var(--ink)] group-hover:text-[var(--gold-deep)] transition-colors leading-snug">
                     {item.name}
                   </h3>
                   
-                  <div className="text-xs text-[#F5CA12] font-mono">
+                  <div className="text-xs text-[var(--gold-deep)] font-mono">
                     {item.material}
                   </div>
                   
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs text-[var(--muted)] leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -209,14 +209,14 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onSelectCatalogI
 
               {/* Bottom Card Strip */}
               <div className="p-6 pt-0 space-y-3">
-                <div className="text-[11px] text-slate-400 font-mono pt-3 border-t border-white/10">
-                  <span className="text-white font-semibold">Standard:</span> {item.specDetails}
+                <div className="text-[11px] text-[var(--muted)] font-mono pt-3 border-t border-[var(--line)]">
+                  <span className="text-[var(--ink)] font-semibold">Standard:</span> {item.specDetails}
                 </div>
 
                 <button
                   type="button"
                   onClick={() => handleEnquire(item)}
-                  className="w-full py-2.5 bg-white/10 hover:bg-[#F5CA12] text-white hover:text-[#053E4A] text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#F5CA12] active:scale-95"
+                  className="w-full py-2.5 bg-[var(--bone)] hover:bg-[var(--gold)] text-[var(--ink)] hover:text-[var(--on-gold)] text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--gold)] active:scale-95"
                 >
                   <span>Inquire on this Award</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -227,14 +227,14 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onSelectCatalogI
         </div>
 
         {/* Master Sampling Protocol Notice */}
-        <div className="p-6 sm:p-8 bg-[#032A33]/90 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="p-6 sm:p-8 bg-[var(--bone)]/90 border border-[var(--line)] flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-[#F5CA12]/15 border border-[#F5CA12]/30 flex items-center justify-center text-[#F5CA12] shrink-0">
+            <div className="w-12 h-12 rounded-full bg-[var(--gold)]/15 border border-[var(--gold)]/30 flex items-center justify-center text-[var(--gold-deep)] shrink-0">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-base font-bold text-white">Physical Master Sampling Protocol</div>
-              <div className="text-xs sm:text-sm text-slate-300 mt-1">
+              <div className="text-base font-bold text-[var(--ink)]">Physical Master Sampling Protocol</div>
+              <div className="text-xs sm:text-sm text-[var(--muted)] mt-1">
                 For custom trophy orders and executive gifting runs exceeding 25 units, Vision Thrive crafts and couriers an exact 1:1 physical pre-production prototype for tactile sign-off before full-scale manufacturing.
               </div>
             </div>
@@ -248,7 +248,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onSelectCatalogI
               serviceFamily: 'creative-production',
               projectReference: 'Bespoke Physical 1:1 Master Prototype'
             })}
-            className="px-6 py-3.5 bg-[#F5CA12] text-[#053E4A] text-xs font-bold uppercase tracking-wider hover:bg-[#FFD738] transition-colors shrink-0 whitespace-nowrap cursor-pointer focus-visible:ring-2 focus-visible:ring-[#F5CA12] active:scale-95"
+            className="px-6 py-3.5 bg-[var(--gold)] text-[var(--on-gold)] text-xs font-bold uppercase tracking-wider hover:bg-[var(--gold-hover)] transition-colors shrink-0 whitespace-nowrap cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--gold)] active:scale-95"
           >
             Request Prototype Review
           </button>

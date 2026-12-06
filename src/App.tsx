@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Header } from './components/Header';
-import { EditorialHeroStage } from './components/EditorialHeroStage';
+import { ServiceHero } from './components/ServiceHero';
+import { CinematicBand } from './components/CinematicBand';
 import { ClientMarquee } from './components/ClientMarquee';
 import { PcbFlagshipSection } from './components/PcbFlagshipSection';
 import { GovernmentTenders3DSection } from './components/GovernmentTenders3DSection';
@@ -18,7 +19,7 @@ import { QuoteDraft } from './types';
 import { SmoothScroll } from './motion/SmoothScroll';
 
 export default function App() {
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(false);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [blueprintOpen, setBlueprintOpen] = useState(false);
   const [quoteDraft, setQuoteDraft] = useState<QuoteDraft | undefined>(undefined);
@@ -48,7 +49,7 @@ export default function App() {
   };
 
   return (
-    <div className={`min-h-screen bg-[#053E4A] text-slate-100 ${isDark ? 'dark' : ''} selection:bg-[#F5CA12] selection:text-[#053E4A]`}>
+    <div className={`min-h-screen bg-[var(--paper)] text-[var(--ink)] ${isDark ? 'dark' : ''} selection:bg-[var(--gold)] selection:text-[var(--on-gold)]`}>
       {/* Inertia scrolling (fine pointers only, off under reduced motion) */}
       <SmoothScroll />
 
@@ -62,60 +63,63 @@ export default function App() {
 
       {/* Main Experience Stream */}
       <main>
-        {/* 1. Opening: Oversized Editorial Typography, Proposition & Scroll-Linked Angular Trophy Mask */}
-        <EditorialHeroStage
+        {/* 1. Opening: the offer, stated first, with the eleven disciplines rotating */}
+        <ServiceHero
           onOpenQuote={handleGenericOpenQuote}
           onOpenQuoteWithDraft={handleOpenQuoteWithDraft}
         />
 
-        {/* 2. Client Recognition: Restrained Marquee of 15 Confirmed Client Names with Pause Control */}
+        {/* 2. Full-bleed showreel: the cut from white page to black film */}
+        <CinematicBand />
+
+        {/* 3. Client recognition */}
         <ClientMarquee />
 
-        {/* 3. Flagship Delivery Proof: Trophies for Pakistan Cricket Board (3-Part Sequence) */}
-        <PcbFlagshipSection
-          onOpenQuoteWithDraft={handleOpenQuoteWithDraft}
-        />
-
-        {/* 4. 3D Cinematic Showcase: Completed Government Tenders for First-Class Stadiums (28 Venues) */}
-        <GovernmentTenders3DSection
-          onOpenQuoteWithDraft={handleOpenQuoteWithDraft}
-        />
-
-        {/* 5. Selected Digital Work: ESS, HPL, Legend Labs, Rellio with Masked Reveals & Founder Attribution */}
-        <DigitalWorkSection
-          onSelectProjectForQuote={handleOpenQuoteWithDraft}
-        />
-
-        {/* 6. Google Ads Evidence: One Verified Source Report + Three Creative Examples */}
-        <PaidMediaProofSection
-          onOpenQuoteWithDraft={handleOpenQuoteWithDraft}
-        />
-
-        {/* 5. Editorial Strategic Thesis */}
-        <section className="py-24 sm:py-32 px-6 max-w-5xl mx-auto border-t border-white/10">
-          <div className="text-xs font-mono uppercase tracking-widest text-[#F5CA12] mb-4">
-            Strategic Operating Model
-          </div>
-          <ReadingReveal
-            text="We discard conventional agency silos to operate as an integrated technical powerhouse. By uniting precision performance marketing, bespoke React web systems, photorealistic architectural CGI, and certified enterprise hardware procurement across three continents, we deliver verified commercial outcomes without communication friction."
-            className="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-snug tracking-tight text-white"
-          />
-        </section>
-
-        {/* 6. Pinned Horizontal Services Scene across 4 Families & 9 Divisions */}
+        {/* 4. THE SPINE: all service families and divisions */}
         <ServicesSection
           onSelectServiceWithDraft={handleOpenQuoteWithDraft}
         />
 
-        {/* 7. Curated Photographic Awards Collection & Prototyping Protocols */}
+        {/* 5. Proof that the services ship: web systems and products */}
+        <DigitalWorkSection
+          onSelectProjectForQuote={handleOpenQuoteWithDraft}
+        />
+
+        {/* 6. Proof for paid media: one verified report plus the capture archive */}
+        <PaidMediaProofSection
+          onOpenQuoteWithDraft={handleOpenQuoteWithDraft}
+        />
+
+        {/* 7. Proof for manufacturing: awards collection and protocols */}
         <CatalogSection
           onSelectCatalogItemWithDraft={handleOpenQuoteWithDraft}
         />
 
-        {/* 8. Tangible Large-Sprite Brand Physics (Matter.js Style) */}
+        {/* 8. Flagship commission, now a proof point rather than the headline */}
+        <PcbFlagshipSection
+          onOpenQuoteWithDraft={handleOpenQuoteWithDraft}
+        />
+
+        {/* 9. Public-sector delivery record, likewise demoted to evidence */}
+        <GovernmentTenders3DSection
+          onOpenQuoteWithDraft={handleOpenQuoteWithDraft}
+        />
+
+        {/* 10. Editorial thesis */}
+        <section className="py-24 sm:py-32 px-6 max-w-5xl mx-auto border-t border-[var(--line)]">
+          <div className="text-xs font-mono uppercase tracking-widest text-[var(--gold-deep)] mb-4">
+            Strategic Operating Model
+          </div>
+          <ReadingReveal
+            text="We discard conventional agency silos to operate as an integrated technical powerhouse. By uniting precision performance marketing, bespoke React web systems, photorealistic architectural CGI, and certified enterprise hardware procurement across three continents, we deliver verified commercial outcomes without communication friction."
+            className="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-snug tracking-tight text-[var(--ink)]"
+          />
+        </section>
+
+        {/* 11. Brand physics */}
         <CreativePhysicsPlayground />
 
-        {/* 9. Global Tri-Continental Hubs (NY, DXB, LHE) with Real-Time Clocks & FAQs */}
+        {/* 12. Global hubs */}
         <OfficesSection />
       </main>
 

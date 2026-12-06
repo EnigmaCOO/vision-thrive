@@ -53,7 +53,7 @@ export const ReadingReveal: React.FC<ReadingRevealProps> = ({ text, className = 
             <span
               key={idx}
               className={`transition-colors duration-300 ${
-                isHighlighted ? 'text-white' : 'text-slate-600'
+                isHighlighted ? 'text-[var(--ink)]' : 'text-slate-600'
               }`}
             >
               {word}

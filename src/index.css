@@ -4,31 +4,47 @@
 @layer base {
   :root {
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --bg-main: #F2F7F8;
-    --bg-card: #FFFFFF;
-    --text-main: #053E4A;
-    --text-muted: #4B6E78;
-    --border-subtle: #D2E2E6;
-    --brand-teal: #053E4A;
-    --brand-teal-dark: #032A33;
-    --brand-teal-light: #0C5464;
-    --brand-gold: #F5CA12;
+
+    /* Palette sampled from the Vision Thrive showreel: its gold is #CEA25A
+       and its black is #0A0C0C. The site now shares that palette so the
+       cinematic band and the page around it read as one piece. */
+    --paper: #FFFFFF;        /* page ground */
+    --bone: #F5F4F1;         /* quiet panel */
+    --ink: #0A0C0C;          /* primary text, strong fills */
+    --body: #2A2E31;         /* long-form copy */
+    --muted: #5E6367;        /* secondary text, AA on paper */
+    --line: rgba(10, 12, 12, 0.12);
+    --line-strong: rgba(10, 12, 12, 0.22);
+    --gold: #CEA25A;         /* accent fills and marks */
+    --gold-hover: #D9B678;
+    --gold-deep: #8A6726;    /* accent TEXT on paper, AA at 4.6:1 */
+    --on-gold: #0A0C0C;      /* text that sits on a gold fill */
   }
-  
-  .dark {
-    --bg-main: #053E4A;
-    --bg-card: #084957;
-    --text-main: #FFFFFF;
-    --text-muted: #A3CCD6;
-    --border-subtle: rgba(255, 255, 255, 0.12);
-    --brand-teal: #053E4A;
-    --brand-teal-dark: #032A33;
-    --brand-teal-light: #0C5464;
-    --brand-gold: #F5CA12;
+
+  /* Dark surfaces reuse every utility unchanged: only the tokens flip.
+     `.on-ink` scopes one section; `.dark` flips the whole page. */
+  .dark,
+  .on-ink {
+    --paper: #0A0C0C;
+    --bone: #15181A;
+    --ink: #FFFFFF;
+    --body: #E7E8E9;
+    --muted: #A9AEB2;
+    --line: rgba(255, 255, 255, 0.14);
+    --line-strong: rgba(255, 255, 255, 0.24);
+    --gold: #CEA25A;
+    --gold-deep: #D9B678;
+    --on-gold: #0A0C0C;
   }
 
   html {
     font-family: var(--font-sans);
+    background: var(--paper);
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--body);
   }
 }
 
@@ -91,12 +107,18 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #032A33;
+  background: var(--bone);
 }
 ::-webkit-scrollbar-thumb {
-  background: #0C5464;
+  background: var(--line-strong);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #F5CA12;
+  background: var(--gold);
+}
+
+/* A dark band sitting inside a light page. */
+.on-ink {
+  background: var(--paper);
+  color: var(--body);
 }

@@ -93,6 +93,21 @@ export const SERVICES: ServiceItem[] = [
     metrics: 'Cohesive Design Tokens Across 14 Touchpoints'
   },
   {
+    id: 'graphic-design-video',
+    name: 'Graphic Design & Video Production',
+    family: 'creative-production',
+    tagline: 'Static and motion assets built to feed a paid plan, not to sit in a folder.',
+    description: 'Design and video production run against a written media plan: concepts, storyboards, edit, grade and sound, delivered in the cuts and ratios each placement actually needs.',
+    deliverables: [
+      'Campaign Art Direction & Key Visual Systems',
+      'Short-Form Video, Motion Graphics & Edit',
+      'Platform Cutdowns and Aspect-Ratio Variants',
+      'Written Paid Execution Plan & Creative Testing Matrix'
+    ],
+    channelsOrTech: ['After Effects', 'Premiere Pro', 'Illustrator', 'Figma', 'Blender', 'DaVinci Resolve'],
+    metrics: 'Creative refreshed on a fixed test cadence per campaign'
+  },
+  {
     id: 'printing-branding',
     name: 'Printing & Large-Format Branding',
     family: 'creative-production',

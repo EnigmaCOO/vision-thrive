@@ -26,8 +26,8 @@ const BRAND_SPRITES_DATA = [
     badge: 'HQ STRATEGY',
     title: 'VISION THRIVE',
     subtext: 'USA · UAE · PAKISTAN',
-    bgColor: '#032A33',
-    borderColor: '#F5CA12',
+    bgColor: '#0A0C0C',
+    borderColor: '#CEA25A',
     textColor: '#FFFFFF',
     initXRatio: 0.1,
     initY: 40
@@ -37,9 +37,9 @@ const BRAND_SPRITES_DATA = [
     badge: 'PERFORMANCE',
     title: 'DIGITAL GROWTH',
     subtext: 'PAID MEDIA & REACT 19',
-    bgColor: '#F5CA12',
-    borderColor: '#FFD738',
-    textColor: '#053E4A',
+    bgColor: '#CEA25A',
+    borderColor: '#D9B678',
+    textColor: '#15181A',
     initXRatio: 0.52,
     initY: 60
   },
@@ -48,7 +48,7 @@ const BRAND_SPRITES_DATA = [
     badge: 'SPATIAL CGI',
     title: '8K ARCHITECTURE',
     subtext: 'UNREAL ENGINE & BIM',
-    bgColor: '#0C5464',
+    bgColor: '#1F2426',
     borderColor: '#38BDF8',
     textColor: '#FFFFFF',
     initXRatio: 0.25,
@@ -59,9 +59,9 @@ const BRAND_SPRITES_DATA = [
     badge: 'SUPPLY CHAIN',
     title: 'TECH PROCUREMENT',
     subtext: 'RFQ / RFP CONTRACTING',
-    bgColor: '#084957',
-    borderColor: '#F5CA12',
-    textColor: '#F5CA12',
+    bgColor: '#15181A',
+    borderColor: '#CEA25A',
+    textColor: '#CEA25A',
     initXRatio: 0.68,
     initY: 180
   }
@@ -234,7 +234,7 @@ export const CreativePhysicsPlayground: React.FC = () => {
 
         // Badge Pill
         ctx.font = 'bold 9px monospace';
-        ctx.fillStyle = body.textColor === '#053E4A' ? 'rgba(5,62,74,0.7)' : '#F5CA12';
+        ctx.fillStyle = body.textColor === '#15181A' ? 'rgba(10,12,12,0.7)' : '#CEA25A';
         ctx.textAlign = 'left';
         ctx.fillText(body.badge, -w / 2 + 16, -h / 2 + 24);
 
@@ -245,7 +245,7 @@ export const CreativePhysicsPlayground: React.FC = () => {
 
         // Subtext
         ctx.font = '10px monospace';
-        ctx.fillStyle = body.textColor === '#053E4A' ? 'rgba(5,62,74,0.85)' : 'rgba(255,255,255,0.7)';
+        ctx.fillStyle = body.textColor === '#15181A' ? 'rgba(10,12,12,0.85)' : 'rgba(255,255,255,0.7)';
         ctx.fillText(body.subtext, -w / 2 + 16, -h / 2 + 68);
 
         ctx.restore();
@@ -302,19 +302,19 @@ export const CreativePhysicsPlayground: React.FC = () => {
   };
 
   return (
-    <div ref={containerRef} className="py-20 bg-[#053E4A] border-t border-white/10 relative">
+    <div ref={containerRef} className="py-20 bg-[var(--paper)] border-t border-[var(--line)] relative">
       <div className="max-w-7xl mx-auto px-6">
         
         {/* Editorial Masthead */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <div className="text-xs font-mono uppercase tracking-widest text-[#F5CA12]">
+            <div className="text-xs font-mono uppercase tracking-widest text-[var(--gold-deep)]">
               Interactive Physics Experience
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-1">
               Tangible Brand Physics
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1">
+            <p className="text-xs sm:text-sm text-[var(--muted)] mt-1">
               Drag, flick and toss large-scale corporate discipline monoliths inspired by Matter.js choreography.
             </p>
           </div>
@@ -323,7 +323,7 @@ export const CreativePhysicsPlayground: React.FC = () => {
             <button
               type="button"
               onClick={handleReset}
-              className="flex items-center gap-1.5 text-xs text-slate-300 hover:text-[#F5CA12] font-mono transition-colors cursor-pointer self-start sm:self-auto"
+              className="flex items-center gap-1.5 text-xs text-[var(--muted)] hover:text-[var(--gold-deep)] font-mono transition-colors cursor-pointer self-start sm:self-auto"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Positions</span>
@@ -333,7 +333,7 @@ export const CreativePhysicsPlayground: React.FC = () => {
 
         {/* Physics Canvas Stage */}
         {isReducedMotion ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 p-6 bg-[#032A33]/80 border border-white/10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 p-6 bg-[var(--bone)]/80 border border-[var(--line)]">
             {BRAND_SPRITES_DATA.map((item) => (
               <div 
                 key={item.id} 
@@ -347,7 +347,7 @@ export const CreativePhysicsPlayground: React.FC = () => {
             ))}
           </div>
         ) : (
-          <div className="relative w-full h-[420px] bg-[#032A33]/70 border border-white/10 overflow-hidden cursor-grab active:cursor-grabbing shadow-inner">
+          <div className="relative w-full h-[420px] bg-[var(--bone)]/70 border border-[var(--line)] overflow-hidden cursor-grab active:cursor-grabbing shadow-inner">
             <canvas
               ref={canvasRef}
               onPointerDown={handlePointerDown}
