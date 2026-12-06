@@ -203,3 +203,68 @@ export const useBodyScrollLock = (locked: boolean): void => {
     };
   }, [locked]);
 };
+
+/**
+ * Progress (0..1) of a tall "track" element scrolling past a sticky child.
+ *
+ * 0 is the moment the track's top reaches the top of the viewport; 1 is when
+ * its bottom does. Pair with a `sticky top-0 h-screen` child to scrub an
+ * animation across the track's extra height. Returns 0 under reduced motion,
+ * so callers can render the resting state without a branch of their own.
+ */
+export const useScrollProgress = <T extends HTMLElement>() => {
+  const ref = useRef<T>(null);
+  const reduced = useReducedMotion();
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    if (reduced) {
+      setProgress(0);
+      return;
+    }
+    const node = ref.current;
+    if (!node) return;
+
+    let frame = 0;
+    let visible = true;
+
+    const measure = () => {
+      frame = 0;
+      if (!visible) return;
+      const rect = node.getBoundingClientRect();
+      const travel = node.offsetHeight - window.innerHeight;
+      if (travel <= 0) {
+        setProgress(0);
+        return;
+      }
+      setProgress(Math.max(0, Math.min(1, -rect.top / travel)));
+    };
+
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(measure);
+    };
+
+    const io =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(([e]) => {
+            visible = e.isIntersecting;
+            if (visible) onScroll();
+          })
+        : null;
+    io?.observe(node);
+
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      io?.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [reduced]);
+
+  return { ref, progress };
+};
