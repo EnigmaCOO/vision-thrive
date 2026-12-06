@@ -1,0 +1,143 @@
+# Going live: visionthrive.co
+
+Written against commit `beac830`, verified by building and serving `dist/`
+rather than assuming.
+
+## Where things already stand
+
+| | |
+|---|---|
+| Code pushed | **Done.** `origin/main` = local = `beac830`, tree clean |
+| Repo | github.com/EnigmaCOO/vision-thrive |
+| Production build | **Passes.** 465 KB JS / 133 KB gzipped |
+| Built site verified | Served `dist/` statically: 11 sections, 10 card diagrams, video, logo, zero console errors |
+| `netlify.toml` | Committed: build command, publish dir, SPA fallback, asset caching, security headers |
+| Domain | `visionthrive.co` registered, not yet pointed anywhere |
+
+**There is nothing left to push.** Steps below are Netlify and AI Studio only.
+
+---
+
+## Step 0 — Decide what the enquiry form does. Do this first.
+
+This is the only thing that is actually broken in production.
+
+`server.ts` is a local dev server. Netlify never runs it. The form POSTs to
+`/api/enquiries` and `/api/attachments`, which on Netlify resolve to functions
+that do not exist, so **the quote form will fail for every visitor**.
+
+The failure is at least honest: the modal catches the error and shows it,
+rather than faking a success and dropping the enquiry. But it is still a dead
+contact form on a site whose main call to action is "Request Proposal".
+
+Pick one before launch:
+
+**A. Netlify Forms — recommended for launch.** No backend, submissions land in
+the Netlify UI with email notifications. Needs a hidden static form in
+`index.html` for Netlify's build-time scanner, and the modal switched to post
+form-encoded data. In-flight file attachments would not come across in the
+first pass; the brief field still carries the detail.
+
+**B. Netlify Blobs.** Keeps the current JSON shape and the `VT-YYYY-XXXXXX`
+receipt IDs, and can hold attachments. One function, one dependency
+(`@netlify/blobs`). More work than A, keeps the product as designed.
+
+**C. Straight to a CRM.** Post to HubSpot/Salesforce/Zapier. Best long-term if
+enquiries need to reach a pipeline anyway, and removes the storage question.
+
+**D. Launch with the form disabled.** Replace the modal's submit with a mailto
+to the Dubai or Lahore address. Ugly, but not broken.
+
+Until one of these is done, treat the site as a brochure and take enquiries by
+email.
+
+---
+
+## Step 1 — Create the Netlify site
+
+1. Netlify → **Add new site → Import an existing project → GitHub**.
+2. Authorise Netlify for the `EnigmaCOO` account if prompted.
+3. Pick **vision-thrive**, branch `main`.
+4. Leave the build settings alone. `netlify.toml` already supplies:
+   - build command `npm run build`
+   - publish directory `dist`
+   - Node 22
+5. **Deploy site.**
+
+The first build takes roughly two to four minutes, most of it `npm install`.
+
+## Step 2 — Check the first deploy before touching DNS
+
+On the generated `*.netlify.app` URL:
+
+1. The page loads, the hero shows, the showreel plays.
+2. Scroll to Capabilities: ten cards, each with its own moving diagram.
+3. Open Paid Media: the archive shows **29** captures and the filter counts
+   read 29 / 13 / 13 / 2 / 1.
+4. The two dashboard captures still show **REDACTED** blocks.
+5. Deep-link test: open `visionthrive.netlify.app/#services` directly, then
+   reload. It must not 404 — that proves the SPA fallback works.
+
+If the build fails, the log almost always names a missing dependency; nothing
+in this project needs native modules.
+
+## Step 3 — Point the domain
+
+1. Netlify → **Domain management → Add a domain you already own** →
+   `visionthrive.co`.
+2. Choose one:
+   - **Netlify DNS (simplest).** Netlify gives four nameservers; set them at
+     your registrar. Certificates, redirects and the apex record are handled.
+     Propagation is usually under an hour, occasionally up to 24.
+   - **Keep your DNS where it is.** Add Netlify's `A` record for the apex and
+     a `CNAME` for `www` as shown in the panel.
+3. Set the **primary domain** to either `visionthrive.co` or
+   `www.visionthrive.co`. Netlify redirects the other, so the site has a single
+   canonical host.
+4. Wait for **HTTPS** to show a provisioned Let's Encrypt certificate. Do not
+   announce the site before this; until then visitors get a warning.
+
+## Step 4 — Keep AI Studio in sync
+
+AI Studio and this repo diverged once already, which is what forced the
+hand-carrying of files. Point AI Studio at the same GitHub repo so there is a
+single source of truth.
+
+1. In the AI Studio app, connect it to **EnigmaCOO/vision-thrive**, branch
+   `main`.
+2. Pull first, so AI Studio takes the current state rather than overwriting it.
+   Its last known state is two commits that are already merged into this
+   history.
+3. From then on: AI Studio pushes to `main`, Netlify builds on that push.
+
+**One rule once this is wired:** AI Studio and local edits must not both change
+the same files between pushes. Pull before editing in either place. That is the
+whole discipline — the earlier mess came from both sides editing in parallel.
+
+---
+
+## After launch
+
+- **Watch the first real enquiry end to end** before relying on the form,
+  whichever option you chose in Step 0.
+- Netlify deploy previews are on by default: every branch and PR gets its own
+  URL, which is the safe way to review changes before they hit the domain.
+- Rollback is instant: **Deploys → pick an earlier deploy → Publish deploy.**
+
+## Known issues, in priority order
+
+1. **The enquiry form** — Step 0. Blocking.
+2. **The repo is public** and carries client names, ad spend and the capture
+   archive. Making it private does not retract what has already been cloned,
+   but it stops the exposure growing.
+3. **`data/enquiries.json` is tracked.** Once the form works, real customer
+   names and emails would be committed to a public repo. Untrack it before
+   enabling any backend that writes to it.
+4. **~16 MB of duplicated assets** came across in the merge: 29 unused `.webp`
+   copies of the captures alongside the `.jpg` set, plus `public/assets/aistudio/`
+   holding a third copy and an old sync zip. Netlify clones and deploys all of
+   it on every build.
+5. **`gsap` is in `package.json` and imported nowhere** since the services
+   section was rebuilt.
+6. **`hero-source.mp4`** (36 MB master) is gitignored, so it never reaches
+   Netlify. Keep it locally for re-encodes.
