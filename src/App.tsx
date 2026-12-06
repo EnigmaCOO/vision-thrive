@@ -10,7 +10,6 @@ import { PaidMediaProofSection } from './components/PaidMediaProofSection';
 import { ReadingReveal } from './components/ReadingReveal';
 import { ServicesSection } from './components/ServicesSection';
 import { CatalogSection } from './components/CatalogSection';
-import { CreativePhysicsPlayground } from './components/CreativePhysicsPlayground';
 import { OfficesSection } from './components/OfficesSection';
 import { Footer } from './components/Footer';
 import { QuoteEngineModal } from './components/QuoteEngineModal';
@@ -116,10 +115,7 @@ export default function App() {
           />
         </section>
 
-        {/* 11. Brand physics */}
-        <CreativePhysicsPlayground />
-
-        {/* 12. Global hubs */}
+        {/* 11. Global hubs */}
         <OfficesSection />
       </main>
 

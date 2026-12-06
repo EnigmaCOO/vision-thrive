@@ -21,7 +21,7 @@ The business objective is qualified enquiries across marketing, technology, crea
 • Continuous client strip marquee with pause-on-hover/focus.
 • Selected work cards with preview and layered labels.
 • Services: spatial sequencing and responsive simplification across 4 core families.
-• Footer: Matter.js-inspired physics playground with draggable discipline bodies.`
+• Showreel: full-bleed brand film that unfolds from a skewed clip-path on scroll.`
   },
   {
     title: '3. Service Architecture & 4 Families',
@@ -32,7 +32,7 @@ The business objective is qualified enquiries across marketing, technology, crea
   },
   {
     title: '4. Experience & Page System',
-    content: `• Homepage sequence: sticky header, static digital-marketing-led H1 with quick intake, client marquee, showcase reel, 4-family capabilities, verified case studies, awards catalog, interactive physics playground, global hubs, and quiet footer.
+    content: `• Homepage sequence: sticky header, static digital-marketing-led H1 with quick intake, client marquee, showcase reel, 4-family capabilities, verified case studies, awards catalog, global hubs, and quiet footer.
 • Strict Top Bar Contract: 1-line brand wordmark, 4–5 single-line navigation links, and 1 primary action button.
 • Responsive breakpoints: 320px–1920px with full 1440px desktop baseline presence.`
   },
