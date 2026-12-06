@@ -213,3 +213,134 @@
   }
   .vt-card { transform: none; transition: border-color 0.3s ease; }
 }
+
+/* ---------------------------------------------------------------------------
+   Card visualisations
+   Each division card carries a small looping diagram of its own discipline.
+   Technique borrowed from the cards at abdullahfaisal.com: elements carry
+   pathLength="1" and draw their own outline, fill, then clear, on a shared
+   loop with staggered delays.
+
+   Everything is gated on .is-live, which the component adds only while the
+   card is on screen. Ten simultaneous loops would otherwise keep compositing
+   for a page nobody is looking at.
+   --------------------------------------------------------------------------- */
+
+.vt-viz [class*="vt-a-"] { animation-play-state: paused; }
+.vt-viz.is-live [class*="vt-a-"] { animation-play-state: running; }
+
+/* Outline draws, fills faintly, then clears. The spine of every diagram. */
+@keyframes vt-draw {
+  0%        { stroke-dashoffset: 1; opacity: 1; fill-opacity: 0; }
+  18%       { stroke-dashoffset: 0; fill-opacity: 0; }
+  28%       { fill-opacity: 0.12; }
+  86%       { opacity: 1; }
+  96%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+.vt-a-draw {
+  stroke-dasharray: 1;
+  animation: vt-draw 6s linear infinite both;
+}
+
+/* A momentary press, for whatever the cursor lands on. */
+@keyframes vt-press {
+  0%, 52%, 62%, 100% { fill-opacity: 0.12; }
+  56%                { fill-opacity: 0.75; }
+}
+.vt-a-press { animation: vt-press 6s linear infinite both; }
+
+/* Dashed flow along a path: pipelines, conduits, supply lines. */
+@keyframes vt-flow { to { stroke-dashoffset: -60; } }
+.vt-a-flow {
+  stroke-dasharray: 5 7;
+  animation: vt-flow 2.6s linear infinite;
+}
+
+/* Left-to-right sweep: playheads, scanners, print passes. */
+@keyframes vt-sweep {
+  0%, 8%    { transform: translateX(0); }
+  92%, 100% { transform: translateX(var(--sweep, 150px)); }
+}
+.vt-a-sweep { animation: vt-sweep 6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+@keyframes vt-spin { to { transform: rotate(360deg); } }
+.vt-a-spin { animation: vt-spin 14s linear infinite; transform-origin: var(--ox, 50%) var(--oy, 50%); }
+
+@keyframes vt-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+.vt-a-float { animation: vt-float 3.4s ease-in-out infinite; }
+
+@keyframes vt-blink {
+  0%, 44%, 100% { opacity: 0.25; }
+  50%, 94%      { opacity: 1; }
+}
+.vt-a-blink { animation: vt-blink 6s steps(1, end) infinite; }
+
+/* Bars growing from their baseline. */
+@keyframes vt-grow {
+  0%        { transform: scaleY(0.08); }
+  34%, 88%  { transform: scaleY(1); }
+  100%      { transform: scaleY(0.08); }
+}
+.vt-a-grow {
+  transform-origin: 50% 100%;
+  animation: vt-grow 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Cursor journeys. Each viz that needs one picks a route. */
+@keyframes vt-cur-click {
+  0%        { transform: translate(14px, 70px); }
+  22%       { transform: translate(44px, 52px); }
+  46%       { transform: translate(126px, 58px); }
+  54%, 62%  { transform: translate(130px, 60px); }
+  80%       { transform: translate(176px, 86px); }
+  100%      { transform: translate(14px, 70px); }
+}
+.vt-a-cursor { animation: vt-cur-click 6s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+
+@keyframes vt-cur-shop {
+  0%       { transform: translate(30px, 92px); }
+  26%      { transform: translate(62px, 44px); }
+  40%      { transform: translate(66px, 48px); }
+  70%      { transform: translate(186px, 36px); }
+  86%      { transform: translate(190px, 40px); }
+  100%     { transform: translate(30px, 92px); }
+}
+.vt-a-cursor-shop { animation: vt-cur-shop 6s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+
+/* Items travelling to a basket. */
+@keyframes vt-toss {
+  0%, 30%  { transform: translate(0, 0) scale(1); opacity: 0; }
+  36%      { opacity: 1; }
+  74%      { transform: translate(112px, -18px) scale(0.4); opacity: 1; }
+  80%, 100%{ transform: translate(112px, -18px) scale(0.2); opacity: 0; }
+}
+.vt-a-toss { animation: vt-toss 6s cubic-bezier(0.4, 0, 0.3, 1) infinite; }
+
+/* CMYK registration drifting into alignment. */
+@keyframes vt-register {
+  0%       { transform: translate(var(--dx, 6px), var(--dy, 4px)); opacity: 0.55; }
+  58%, 92% { transform: translate(0, 0); opacity: 0.9; }
+  100%     { transform: translate(var(--dx, 6px), var(--dy, 4px)); opacity: 0.55; }
+}
+.vt-a-register { animation: vt-register 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+
+/* Wireframe resolving into a shaded render. */
+@keyframes vt-resolve {
+  0%, 24%   { fill-opacity: 0; }
+  58%, 88%  { fill-opacity: 0.9; }
+  100%      { fill-opacity: 0; }
+}
+.vt-a-resolve { animation: vt-resolve 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-viz [class*="vt-a-"] {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    fill-opacity: 0.12;
+    opacity: 1;
+    transform: none !important;
+  }
+}

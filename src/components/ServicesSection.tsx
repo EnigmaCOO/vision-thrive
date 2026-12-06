@@ -3,6 +3,7 @@ import { ArrowUpRight, Check, Plus } from 'lucide-react';
 import { SERVICES, SERVICE_FAMILIES } from '../data/content';
 import { ServiceItem, QuoteDraft } from '../types';
 import { useHasFinePointer, useReducedMotion } from '../motion';
+import { ServiceViz } from './ServiceViz';
 
 interface ServicesSectionProps {
   onSelectServiceWithDraft: (draft: QuoteDraft) => void;
@@ -91,8 +92,10 @@ const DivisionCard: React.FC<{
       <div
         onPointerMove={onPointerMove}
         onPointerLeave={onPointerLeave}
-        className="vt-card h-full flex flex-col rounded-2xl bg-[var(--paper)] border border-[var(--line)] hover:border-[var(--gold)]/60 p-5 sm:p-6"
+        className="vt-card h-full flex flex-col rounded-2xl bg-[var(--paper)] border border-[var(--line)] hover:border-[var(--gold)]/60 p-5 sm:p-6 overflow-hidden"
       >
+        <ServiceViz serviceId={service.id} />
+
         <div className="flex items-baseline justify-between gap-3">
           <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[var(--muted)]">
             Division
