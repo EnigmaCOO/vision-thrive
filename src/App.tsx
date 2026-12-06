@@ -103,7 +103,7 @@ export default function App() {
         {/* 10. Editorial thesis */}
         <section className="py-24 sm:py-32 px-6 max-w-5xl mx-auto border-t border-[var(--line)]">
           <div className="text-xs font-mono uppercase tracking-widest text-[var(--gold-deep)] mb-4">
-            Strategic Operating Model
+            07 · Strategic Operating Model
           </div>
           <ReadingReveal
             text="We discard conventional agency silos to operate as an integrated technical powerhouse. By uniting precision performance marketing, bespoke React web systems, photorealistic architectural CGI, and certified enterprise hardware procurement across three continents, we deliver verified commercial outcomes without communication friction."

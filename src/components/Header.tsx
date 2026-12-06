@@ -63,11 +63,8 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Zone 2: 4–5 clean single-line text navigation links with TextRollLink */}
         <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-[var(--body)]" aria-label="Main Navigation">
-          <TextRollLink href="#flagship" className="tracking-wide whitespace-nowrap shrink-0">
-            PCB Trophies
-          </TextRollLink>
-          <TextRollLink href="#tenders" className="tracking-wide whitespace-nowrap shrink-0 text-[var(--gold-deep)] font-semibold">
-            Tenders
+          <TextRollLink href="#services" className="tracking-wide whitespace-nowrap shrink-0">
+            Services
           </TextRollLink>
           <TextRollLink href="#work" className="tracking-wide whitespace-nowrap shrink-0">
             Work
@@ -75,11 +72,14 @@ export const Header: React.FC<HeaderProps> = ({
           <TextRollLink href="#paid-media" className="tracking-wide whitespace-nowrap shrink-0">
             Paid Media
           </TextRollLink>
-          <TextRollLink href="#services" className="tracking-wide whitespace-nowrap shrink-0">
-            Capabilities
-          </TextRollLink>
           <TextRollLink href="#catalog" className="tracking-wide whitespace-nowrap shrink-0">
             Awards
+          </TextRollLink>
+          <TextRollLink href="#flagship" className="tracking-wide whitespace-nowrap shrink-0">
+            PCB Trophies
+          </TextRollLink>
+          <TextRollLink href="#tenders" className="tracking-wide whitespace-nowrap shrink-0">
+            Tenders
           </TextRollLink>
           <TextRollLink href="#offices" className="tracking-wide whitespace-nowrap shrink-0">
             Hubs
@@ -149,18 +149,11 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
           <nav className="flex flex-col space-y-4 text-base font-medium text-[var(--body)]" aria-label="Mobile Navigation">
             <a 
-              href="#flagship" 
+              href="#services" 
               onClick={() => setMobileMenuOpen(false)}
-              className="hover:text-[var(--gold-deep)] transition-colors py-1 text-[var(--gold-deep)] font-semibold"
+              className="hover:text-[var(--gold-deep)] transition-colors py-1"
             >
-              PCB Flagship Trophies
-            </a>
-            <a 
-              href="#tenders" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="hover:text-[var(--gold-deep)] transition-colors py-1 text-[var(--gold-deep)] font-semibold"
-            >
-              Government Tenders & Stadiums (28 Venues)
+              Services & Divisions
             </a>
             <a 
               href="#work" 
@@ -177,18 +170,25 @@ export const Header: React.FC<HeaderProps> = ({
               Google Ads Evidence
             </a>
             <a 
-              href="#services" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="hover:text-[var(--gold-deep)] transition-colors py-1"
-            >
-              Capabilities & Divisions
-            </a>
-            <a 
               href="#catalog" 
               onClick={() => setMobileMenuOpen(false)}
               className="hover:text-[var(--gold-deep)] transition-colors py-1"
             >
               Awards Collection & Protocols
+            </a>
+            <a 
+              href="#flagship" 
+              onClick={() => setMobileMenuOpen(false)}
+              className="hover:text-[var(--gold-deep)] transition-colors py-1"
+            >
+              PCB Flagship Trophies
+            </a>
+            <a 
+              href="#tenders" 
+              onClick={() => setMobileMenuOpen(false)}
+              className="hover:text-[var(--gold-deep)] transition-colors py-1"
+            >
+              Government Tenders & Stadiums (28 Venues)
             </a>
             <a 
               href="#offices" 

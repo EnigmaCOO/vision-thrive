@@ -229,7 +229,7 @@ export const GOOGLE_ADS_CREATIVES: PaidMediaCreative[] = [
 // 3. Public Evidence Statement
 // ---------------------------------------------------------------------------
 export const PAID_MEDIA_EVIDENCE_NOTE = {
-  eyebrow: 'Google Ads Evidence · One Source Report',
+  eyebrow: '03 · Google Ads Evidence · One Source Report',
   heading: 'Paid Search Results, Read Straight Off The Report',
   standfirst:
     'Three figures, taken from one total row of one exported Google Ads report, reproduced with the report in view. The creative examples beside them are shown as examples of work only: no reporting period links them to these figures, so we present the two independently.',

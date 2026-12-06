@@ -129,7 +129,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onSelectCatalogI
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[var(--line)]">
           <div className="space-y-3 max-w-2xl">
             <div className="text-xs font-mono uppercase tracking-widest text-[var(--gold-deep)]">
-              03 · Curated Photographic Collection
+              04 · Curated Photographic Collection
             </div>
             <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[var(--ink)] uppercase">
               Bespoke Awards & Physical Monoliths

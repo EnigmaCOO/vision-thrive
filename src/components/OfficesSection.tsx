@@ -42,7 +42,7 @@ export const OfficesSection: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 pb-8 border-b border-[var(--line)]">
             <div className="space-y-3 max-w-2xl">
               <div className="text-xs font-mono uppercase tracking-widest text-[var(--gold-deep)]">
-                04 · Global Command
+                08 · Global Command
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--ink)]">
                 Three Strategic Hubs. Unbroken 24-Hour Execution.
@@ -114,7 +114,7 @@ export const OfficesSection: React.FC = () => {
           <div className="max-w-3xl mx-auto space-y-8">
             <div className="text-center space-y-2">
               <div className="text-xs font-mono uppercase tracking-widest text-[var(--gold-deep)]">
-                05 · Frequently Addressed Matters
+                09 · Frequently Addressed Matters
               </div>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--ink)]">
                 Execution, Governance & Engagement Standards

@@ -67,7 +67,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote, onOpenBlueprint }) 
 
           {/* Col 2: Four Families */}
           <div className="space-y-3">
-            <div className="font-mono uppercase tracking-wider text-[var(--body)]">Capabilities</div>
+            <div className="font-mono uppercase tracking-wider text-[var(--body)]">Services</div>
             <ul className="space-y-2">
               <li><a href="#services" className="hover:text-[var(--gold-deep)] transition-colors">Digital Growth & Paid Media</a></li>
               <li><a href="#services" className="hover:text-[var(--gold-deep)] transition-colors">Website & Mobile Systems</a></li>
@@ -84,10 +84,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote, onOpenBlueprint }) 
           <div className="space-y-3">
             <div className="font-mono uppercase tracking-wider text-[var(--body)]">Verified Work & Hubs</div>
             <ul className="space-y-2">
-              <li><a href="#flagship" className="hover:text-[var(--gold-deep)] transition-colors font-semibold text-[var(--gold-deep)]">PCB Flagship Trophies</a></li>
-              <li><a href="#tenders" className="hover:text-[var(--gold-deep)] transition-colors font-semibold text-[var(--gold-deep)]">Government Stadium Tenders (28 Venues)</a></li>
               <li><a href="#work" className="hover:text-[var(--gold-deep)] transition-colors">Digital Engineering & Portals</a></li>
               <li><a href="#paid-media" className="hover:text-[var(--gold-deep)] transition-colors">Google Ads Performance Evidence</a></li>
+              <li><a href="#flagship" className="hover:text-[var(--gold-deep)] transition-colors">PCB Flagship Trophies</a></li>
+              <li><a href="#tenders" className="hover:text-[var(--gold-deep)] transition-colors">Government Stadium Tenders (28 Venues)</a></li>
               <li><a href="#offices" className="hover:text-[var(--gold-deep)] transition-colors">New York (Americas HQ)</a></li>
               <li><a href="#offices" className="hover:text-[var(--gold-deep)] transition-colors">Dubai (MENA Operations)</a></li>
               <li><a href="#offices" className="hover:text-[var(--gold-deep)] transition-colors">Lahore (Engineering Labs)</a></li>

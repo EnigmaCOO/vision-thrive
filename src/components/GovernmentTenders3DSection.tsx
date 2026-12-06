@@ -123,7 +123,7 @@ export const GovernmentTenders3DSection: React.FC<GovernmentTenders3DSectionProp
         <div className="max-w-3xl mb-14 sm:mb-20">
           <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[var(--gold-deep)] mb-3">
             <Building2 className="w-3.5 h-3.5 text-[var(--gold-deep)]" />
-            <span>Government Infrastructure & First-Class Procurement</span>
+            <span>06 · Government Infrastructure & First-Class Procurement</span>
             <span aria-hidden="true">·</span>
             <span>Audited & Delivered</span>
           </div>

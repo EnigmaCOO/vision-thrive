@@ -85,7 +85,7 @@ export const PcbFlagshipSection: React.FC<PcbFlagshipSectionProps> = ({ onOpenQu
           <div className="space-y-4 max-w-3xl">
             <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[var(--gold-deep)]">
               <ShieldCheck className="w-4 h-4 text-[var(--gold-deep)]" />
-              <span>Flagship Delivery Proof · Scope Verified</span>
+              <span>05 · Flagship Delivery Proof · Scope Verified</span>
             </div>
             
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[var(--ink)] uppercase">

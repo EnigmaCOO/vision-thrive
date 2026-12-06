@@ -197,7 +197,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         {/* Header */}
         <div className="pb-10 border-b border-[var(--line)]">
           <div className="text-xs font-mono uppercase tracking-widest text-[var(--gold-deep)]">
-            01 · Integrated Disciplines
+            01 · Services · Integrated Disciplines
           </div>
           <h2 className="mt-3 text-3xl sm:text-5xl font-black tracking-tight text-[var(--ink)]">
             {SERVICE_FAMILIES.length} Core Families. {SERVICES.length} Specialized Divisions.
