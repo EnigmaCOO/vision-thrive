@@ -150,6 +150,35 @@ Finally set the **primary domain** to either `visionthrive.co` or
 `www.visionthrive.co` so the other redirects and the site has one canonical
 host.
 
+### If the site returns 401
+
+A fresh Netlify project can be created with visitor access restricted. The
+symptom is a **401** on both the `netlify.app` subdomain and the custom
+domain, with the body redirecting to `app.netlify.com/edge-access`. The site
+is deployed and healthy; it is simply private, and the public would be asked
+to sign in to Netlify to see it.
+
+Fix: **Site configuration → Access & security → Visitor access → Public**
+(in some UI versions this sits under Web security, or as "Password
+protection").
+
+Nothing in this repo causes it and no redeploy is needed — it is a project
+setting.
+
+### Certificate pending vs DNS pending
+
+These are separate, and Netlify's "Netlify DNS propagating…" label covers
+both, so it can lag reality. Check them independently:
+
+    dig NS visionthrive.co +short      # four nsone.net = DNS done
+    dig visionthrive.co +short         # Netlify IPs    = resolving
+    curl -sv https://visionthrive.co/ 2>&1 | grep subject
+
+If that last line still reports `CN=*.netlify.app`, the Let's Encrypt
+certificate for the custom domain has not been issued yet. It usually follows
+within the hour; **Domain management → HTTPS → Verify DNS configuration**
+nudges it.
+
 ## Step 4 — Keep AI Studio in sync
 
 AI Studio and this repo diverged once already, which is what forced the
