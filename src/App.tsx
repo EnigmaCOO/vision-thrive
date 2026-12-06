@@ -15,7 +15,6 @@ import { Footer } from './components/Footer';
 import { QuoteEngineModal } from './components/QuoteEngineModal';
 import { BlueprintDrawer } from './components/BlueprintDrawer';
 import { QuoteDraft } from './types';
-import { SmoothScroll } from './motion/SmoothScroll';
 
 export default function App() {
   const [isDark, setIsDark] = useState(false);
@@ -49,9 +48,6 @@ export default function App() {
 
   return (
     <div className={`min-h-screen bg-[var(--paper)] text-[var(--ink)] ${isDark ? 'dark' : ''} selection:bg-[var(--gold)] selection:text-[var(--on-gold)]`}>
-      {/* Inertia scrolling (fine pointers only, off under reduced motion) */}
-      <SmoothScroll />
-
       {/* 1. Global Navigation Top Bar */}
       <Header
         onOpenQuote={handleGenericOpenQuote}

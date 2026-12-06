@@ -139,7 +139,7 @@ export const CinematicBand: React.FC = () => {
     <section
       ref={trackRef}
       id="showreel"
-      className={`relative bg-[var(--paper)] ${scrub ? 'h-[165vh]' : ''}`}
+      className={`relative bg-[var(--paper)] ${scrub ? 'h-[140vh]' : ''}`}
       aria-label="Vision Thrive showreel"
     >
       <div
