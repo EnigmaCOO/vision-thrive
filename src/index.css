@@ -122,3 +122,94 @@
   background: var(--paper);
   color: var(--body);
 }
+
+/* ---------------------------------------------------------------------------
+   Service cards
+   Motion modelled on the "what I do" cards at abdullahfaisal.com: a staggered
+   rise on entry, a shallow pointer-tracked tilt, and a glow that follows the
+   cursor around the border and through the card. Adapted from that dark
+   treatment to this light ground, where the gold has to stay a tint rather
+   than a bloom.
+   --------------------------------------------------------------------------- */
+
+@keyframes vt-rise {
+  0%   { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: none; }
+}
+
+.vt-stagger .vt-rise { opacity: 0; transform: translateY(18px); }
+
+.vt-stagger.has-entered .vt-rise {
+  animation: vt-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.vt-card {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+/* Border ring that lights where the cursor is. */
+.vt-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 0%),
+    var(--gold),
+    transparent 65%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Interior wash, kept faint so body copy stays legible on paper. */
+.vt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(206, 162, 90, 0.1),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.vt-card:hover,
+.vt-card:focus-within {
+  box-shadow: 0 18px 40px -18px rgba(206, 162, 90, 0.55);
+}
+
+.vt-card:hover::before,
+.vt-card:hover::after,
+.vt-card:focus-within::before,
+.vt-card:focus-within::after {
+  opacity: 1;
+}
+
+/* Coarse pointers get no tilt and no cursor glow: there is no cursor to track. */
+@media (hover: none), (pointer: coarse) {
+  .vt-card { transform: none; }
+  .vt-card::before, .vt-card::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-stagger .vt-rise,
+  .vt-stagger.has-entered .vt-rise {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .vt-card { transform: none; transition: border-color 0.3s ease; }
+}
