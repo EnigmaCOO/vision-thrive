@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Play, X } from 'lucide-react';
+import { Play, Volume2, VolumeX, X } from 'lucide-react';
 import {
   useBodyScrollLock,
   useIsCompact,
@@ -57,6 +57,10 @@ export const CinematicBand: React.FC = () => {
   const copyRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  // Sound on by default. Browsers block audible autoplay until the visitor has
+  // interacted with the page, so this flips itself to muted if play() is
+  // rejected, and the control then invites a click to turn it back on.
+  const [muted, setMuted] = useState(false);
   const reduced = useReducedMotion();
   const compact = useIsCompact();
 
@@ -115,16 +119,42 @@ export const CinematicBand: React.FC = () => {
     const node = stageRef.current;
     const v = videoRef.current;
     if (!node || !v || typeof IntersectionObserver === 'undefined') return;
+
+    const start = () => {
+      v.muted = muted;
+      v.play().catch(() => {
+        // Audible autoplay refused: fall back to muted so the reel still runs.
+        if (!v.muted) {
+          v.muted = true;
+          setMuted(true);
+          v.play().catch(() => {});
+        }
+      });
+    };
+
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting && !reduced) v.play().catch(() => {});
+        if (e.isIntersecting && !reduced) start();
         else v.pause();
       },
       { threshold: 0.15 }
     );
     io.observe(node);
     return () => io.disconnect();
-  }, [inView, reduced]);
+  }, [inView, reduced, muted]);
+
+  const toggleMute = useCallback(() => {
+    const v = videoRef.current;
+    setMuted((prev) => {
+      const next = !prev;
+      if (v) {
+        v.muted = next;
+        // Unmuting is a user gesture, so this play() is always allowed.
+        if (!next) v.play().catch(() => {});
+      }
+      return next;
+    });
+  }, []);
 
   useEffect(() => {
     if (!expanded) return;
@@ -171,7 +201,7 @@ export const CinematicBand: React.FC = () => {
               className="absolute inset-0 w-full h-full object-cover"
               src={REEL_SRC}
               poster={POSTER_SRC}
-              muted
+              muted={muted}
               loop
               playsInline
               preload="none"
@@ -210,7 +240,21 @@ export const CinematicBand: React.FC = () => {
               </p>
               <button
                 type="button"
-                onClick={() => setExpanded(true)}
+                onClick={toggleMute}
+                aria-pressed={muted}
+                aria-label={muted ? 'Unmute the showreel' : 'Mute the showreel'}
+                className="mr-3 inline-flex items-center gap-2 px-4 py-3.5 border border-[var(--line-strong)] text-[var(--ink)] hover:border-[var(--gold)] text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer align-middle"
+              >
+                {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-[var(--gold-deep)]" />}
+                <span>{muted ? 'Sound off' : 'Sound on'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMuted(false);
+                  setExpanded(true);
+                }}
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[var(--gold)] text-[var(--on-gold)] hover:bg-[var(--gold-hover)] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper)]"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
@@ -244,8 +288,12 @@ export const CinematicBand: React.FC = () => {
             controls
             autoPlay
             playsInline
+            muted={muted}
             ref={(el) => {
-              if (el && videoRef.current) el.currentTime = videoRef.current.currentTime;
+              if (el && videoRef.current) {
+                el.currentTime = videoRef.current.currentTime;
+                el.muted = muted;
+              }
             }}
             onClick={(e) => e.stopPropagation()}
           />
