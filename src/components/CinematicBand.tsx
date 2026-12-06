@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Play, Volume2, VolumeX, X } from 'lucide-react';
+import { Maximize2, Volume2, VolumeX, X } from 'lucide-react';
 import {
   useBodyScrollLock,
   useIsCompact,
@@ -53,6 +53,7 @@ const polygonAt = (t: number) =>
 export const CinematicBand: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
@@ -115,33 +116,55 @@ export const CinematicBand: React.FC = () => {
     return () => io.disconnect();
   }, []);
 
+  // Playback is driven by a direct measurement on scroll rather than by
+  // IntersectionObserver thresholds. The band is taller than the viewport and
+  // its panel is sticky, so threshold crossings fired inconsistently and left
+  // the soundtrack playing over the rest of the page. Measuring how much of
+  // the band is actually on screen is unambiguous.
   useEffect(() => {
-    const node = stageRef.current;
     const v = videoRef.current;
-    if (!node || !v || typeof IntersectionObserver === 'undefined') return;
+    const section = trackRef.current;
+    if (!v || !section) return;
 
-    const start = () => {
-      v.muted = muted;
-      v.play().catch(() => {
-        // Audible autoplay refused: fall back to muted so the reel still runs.
-        if (!v.muted) {
-          v.muted = true;
-          setMuted(true);
-          v.play().catch(() => {});
-        }
-      });
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const r = section.getBoundingClientRect();
+      const visible = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+      const showing = visible > window.innerHeight * 0.35;
+
+      if (expanded || reduced || !showing) {
+        if (!v.paused) v.pause();
+        return;
+      }
+      if (v.paused) {
+        v.muted = muted;
+        v.play().catch(() => {
+          // Audible autoplay refused: fall back to muted so the reel still runs.
+          if (!v.muted) {
+            v.muted = true;
+            setMuted(true);
+            v.play().catch(() => {});
+          }
+        });
+      }
     };
 
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting && !reduced) start();
-        else v.pause();
-      },
-      { threshold: 0.15 }
-    );
-    io.observe(node);
-    return () => io.disconnect();
-  }, [inView, reduced, muted]);
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [inView, reduced, muted, expanded, trackRef]);
 
   const toggleMute = useCallback(() => {
     const v = videoRef.current;
@@ -156,14 +179,28 @@ export const CinematicBand: React.FC = () => {
     });
   }, []);
 
+  const closeExpanded = useCallback(() => {
+    if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+    setExpanded(false);
+  }, []);
+
   useEffect(() => {
     if (!expanded) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setExpanded(false);
+      if (e.key === 'Escape') closeExpanded();
+    };
+    // Leaving full screen by any route (Esc, the browser's own control)
+    // should close the viewer rather than leave it stranded as an overlay.
+    const onFsChange = () => {
+      if (!document.fullscreenElement) setExpanded(false);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [expanded]);
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('fullscreenchange', onFsChange);
+    };
+  }, [expanded, closeExpanded]);
 
   return (
     <section
@@ -254,11 +291,18 @@ export const CinematicBand: React.FC = () => {
                 onClick={() => {
                   setMuted(false);
                   setExpanded(true);
+                  // This click is the gesture the Fullscreen API requires.
+                  // If it is unavailable or refused, the overlay still covers
+                  // the viewport, so the control keeps its promise either way.
+                  window.requestAnimationFrame(() => {
+                    const el = dialogRef.current;
+                    el?.requestFullscreen?.().catch(() => {});
+                  });
                 }}
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[var(--gold)] text-[var(--on-gold)] hover:bg-[var(--gold-hover)] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper)]"
               >
-                <Play className="w-3.5 h-3.5 fill-current" />
-                <span>Watch with sound</span>
+                <Maximize2 className="w-3.5 h-3.5" />
+                <span>Watch full screen</span>
               </button>
             </div>
           </div>
@@ -267,15 +311,16 @@ export const CinematicBand: React.FC = () => {
 
       {expanded && (
         <div
+          ref={dialogRef}
           className="fixed inset-0 z-[70] bg-black/95 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 animate-[fadeIn_0.2s_ease-out]"
           role="dialog"
           aria-modal="true"
           aria-label="Full showreel"
-          onClick={() => setExpanded(false)}
+          onClick={() => closeExpanded()}
         >
           <button
             type="button"
-            onClick={() => setExpanded(false)}
+            onClick={() => closeExpanded()}
             aria-label="Close showreel"
             className="absolute top-5 right-5 p-2.5 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
           >
