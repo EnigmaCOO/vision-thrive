@@ -97,8 +97,11 @@ export const useReveal = <T extends HTMLElement>(options?: {
         }
       },
       {
-        threshold: options?.threshold ?? 0.12,
-        rootMargin: options?.rootMargin ?? '0px 0px -40px 0px'
+        // Buzz's trigger point: `top 85%`, i.e. fire when the element's top
+        // crosses 85% of the viewport. Expressed as a root shrunk 15% from
+        // the bottom.
+        threshold: options?.threshold ?? 0,
+        rootMargin: options?.rootMargin ?? '0px 0px -15% 0px'
       }
     );
     io.observe(node);

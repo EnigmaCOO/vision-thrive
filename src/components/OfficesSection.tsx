@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { GLOBAL_OFFICES, FAQS } from '../data/content';
 import { Clock, MapPin, Phone, Mail, ChevronDown, ChevronUp, Globe2, ShieldCheck } from 'lucide-react';
+import { RevealGroup } from '../motion/RevealGroup';
 
 export const OfficesSection: React.FC = () => {
   const [times, setTimes] = useState<{ [city: string]: string }>({});
@@ -53,7 +54,7 @@ export const OfficesSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <RevealGroup className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {GLOBAL_OFFICES.map((office) => (
               <div 
                 key={office.city}
@@ -106,7 +107,7 @@ export const OfficesSection: React.FC = () => {
                 </div>
               </div>
             ))}
-          </div>
+          </RevealGroup>
         </div>
 
         {/* FAQs Accordion */}

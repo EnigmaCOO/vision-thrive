@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { SERVICE_FAMILIES, SERVICES } from '../data/content';
 import { ASSETS } from '../assets';
+import { Reveal } from '../motion/Reveal';
 
 /**
  * The landing page's blocks, Phase B of docs/landing-redesign-plan.md.
@@ -27,15 +28,15 @@ const CREDENTIALS = [
 export const CredentialStrip: React.FC = () => (
   <section className="border-y border-[var(--line)] bg-[var(--bone)]">
     <div className="max-w-7xl mx-auto px-6 py-8 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
-      {CREDENTIALS.map((c) => (
-        <div key={c.label} className="flex items-baseline gap-3">
+      {CREDENTIALS.map((c, i) => (
+        <Reveal key={c.label} delay={i * 80} distance={18} className="flex items-baseline gap-3">
           <div className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--gold-deep)] shrink-0">
             {c.value}
           </div>
           <div className="text-[11px] sm:text-xs leading-snug text-[var(--muted)] uppercase tracking-wider font-mono">
             {c.label}
           </div>
-        </div>
+        </Reveal>
       ))}
     </div>
   </section>
@@ -71,7 +72,7 @@ const FAMILY_ROUTE: Record<string, string> = {
 export const ServiceFamilies: React.FC = () => (
   <section className="py-20 sm:py-28 bg-[var(--paper)]">
     <div className="max-w-7xl mx-auto px-6">
-      <div className="flex flex-wrap items-end justify-between gap-6 pb-10 border-b border-[var(--line)]">
+      <Reveal className="flex flex-wrap items-end justify-between gap-6 pb-10 border-b border-[var(--line)]">
         <div>
           <div className="text-xs font-mono uppercase tracking-widest text-[var(--gold-deep)]">
             What we do
@@ -87,16 +88,16 @@ export const ServiceFamilies: React.FC = () => (
           All services
           <ArrowUpRight className="w-3.5 h-3.5" />
         </Link>
-      </div>
+      </Reveal>
 
       <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-6">
-        {SERVICE_FAMILIES.map((family) => {
+        {SERVICE_FAMILIES.map((family, i) => {
           // Counted from the data rather than read off the stored label: the
           // stored counts add up to nine and there are ten divisions.
           const count = SERVICES.filter((s) => s.family === family.id).length;
           return (
+            <Reveal key={family.id} delay={i * 110} className="flex">
             <Link
-              key={family.id}
               to={FAMILY_ROUTE[family.id] ?? '/services'}
               className="group relative overflow-hidden rounded-2xl border border-[var(--line)] hover:border-[var(--gold)]/60 transition-colors min-h-[300px] sm:min-h-[340px] flex items-end on-ink"
             >
@@ -122,6 +123,7 @@ export const ServiceFamilies: React.FC = () => (
                 </p>
               </div>
             </Link>
+            </Reveal>
           );
         })}
       </div>
@@ -154,7 +156,7 @@ const WORK = [
 export const WorkTiles: React.FC = () => (
   <section className="py-20 sm:py-28 bg-[var(--bone)] border-y border-[var(--line)]">
     <div className="max-w-7xl mx-auto px-6">
-      <div className="flex flex-wrap items-end justify-between gap-6 pb-10 border-b border-[var(--line)]">
+      <Reveal className="flex flex-wrap items-end justify-between gap-6 pb-10 border-b border-[var(--line)]">
         <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[var(--ink)]">
           Recent work.
         </h2>
@@ -165,11 +167,12 @@ export const WorkTiles: React.FC = () => (
           All work
           <ArrowUpRight className="w-3.5 h-3.5" />
         </Link>
-      </div>
+      </Reveal>
 
       <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
-        {WORK.map((item) => (
-          <Link key={item.title} to="/work" className="group block">
+        {WORK.map((item, i) => (
+          <Reveal key={item.title} delay={i * 110}>
+          <Link to="/work" className="group block">
             <div className="relative overflow-hidden rounded-xl border border-[var(--line)] aspect-[4/3] bg-[var(--paper)]">
               <img
                 src={item.image}
@@ -188,6 +191,7 @@ export const WorkTiles: React.FC = () => (
               </h3>
             </div>
           </Link>
+          </Reveal>
         ))}
       </div>
     </div>
@@ -212,26 +216,29 @@ const PROOF = [
 export const ProofBand: React.FC = () => (
   <section className="on-ink bg-[var(--ink)] py-20 sm:py-28">
     <div className="max-w-7xl mx-auto px-6">
-      <div className="text-xs font-mono uppercase tracking-widest text-[var(--gold)]">
-        Verified performance
-      </div>
-      <h2 className="mt-3 text-3xl sm:text-5xl font-black tracking-tight text-white max-w-3xl">
-        One report. Three numbers. Read straight off the total row.
-      </h2>
+      <Reveal>
+        <div className="text-xs font-mono uppercase tracking-widest text-[var(--gold)]">
+          Verified performance
+        </div>
+        <h2 className="mt-3 text-3xl sm:text-5xl font-black tracking-tight text-white max-w-3xl">
+          One report. Three numbers. Read straight off the total row.
+        </h2>
+      </Reveal>
 
       <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-6 border-t border-white/15 pt-10">
-        {PROOF.map((stat) => (
-          <div key={stat.label}>
+        {PROOF.map((stat, i) => (
+          <Reveal key={stat.label} delay={i * 130}>
             <div className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[var(--gold)]">
               {stat.value}
             </div>
             <div className="mt-2 text-xs font-mono uppercase tracking-wider text-white/60">
               {stat.label}
             </div>
-          </div>
+          </Reveal>
         ))}
       </div>
 
+      <Reveal>
       <p className="mt-10 text-sm leading-relaxed text-white/60 max-w-2xl">
         A single Google Ads report, not a sum across screenshots. The full archive —
         29 captures with their reporting periods, caveats and provenance — is published
@@ -245,6 +252,7 @@ export const ProofBand: React.FC = () => (
         See the evidence
         <ArrowUpRight className="w-3.5 h-3.5" />
       </Link>
+      </Reveal>
     </div>
   </section>
 );
@@ -256,6 +264,7 @@ export const ProofBand: React.FC = () => (
 export const ContactCta: React.FC<{ onOpenQuote: () => void }> = ({ onOpenQuote }) => (
   <section className="py-20 sm:py-28 bg-[var(--paper)]">
     <div className="max-w-7xl mx-auto px-6">
+      <Reveal>
       <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[var(--ink)] max-w-3xl">
         Tell us what you need built.
       </h2>
@@ -279,6 +288,7 @@ export const ContactCta: React.FC<{ onOpenQuote: () => void }> = ({ onOpenQuote 
           Our hubs
         </Link>
       </div>
+      </Reveal>
     </div>
   </section>
 );

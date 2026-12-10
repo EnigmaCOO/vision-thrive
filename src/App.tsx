@@ -5,6 +5,7 @@ import { Footer } from './components/Footer';
 import { BlueprintDrawer } from './components/BlueprintDrawer';
 import { QuoteProvider, useQuote } from './app/quote';
 import { Navigation } from './app/Navigation';
+import { SmoothScroll } from './motion/SmoothScroll';
 import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
 import { WorkPage } from './pages/WorkPage';
@@ -28,6 +29,7 @@ const Shell: React.FC<{
 
   return (
     <>
+      <SmoothScroll />
       <Navigation />
 
       <Header

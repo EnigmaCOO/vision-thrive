@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { GOVERNMENT_TENDERS, GovernmentTender, TENDER_STATISTICS } from '../data/tendersData';
 import { QuoteDraft } from '../types';
+import { RevealGroup } from '../motion/RevealGroup';
 
 interface GovernmentTenders3DSectionProps {
   onOpenQuoteWithDraft: (draft: QuoteDraft) => void;
@@ -212,7 +213,7 @@ export const GovernmentTenders3DSection: React.FC<GovernmentTenders3DSectionProp
         </div>
 
         {/* 3D Cinematic Interactive Stage */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <RevealGroup className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left / Center Column: 3D Holographic Perspective Card with Depth Tilt */}
           <div className="lg:col-span-7">
@@ -568,7 +569,7 @@ export const GovernmentTenders3DSection: React.FC<GovernmentTenders3DSectionProp
               </div>
             )}
           </div>
-        </div>
+        </RevealGroup>
       </div>
 
       {/* High-Resolution Document Inspection Modal */}

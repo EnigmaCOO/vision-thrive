@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, Award, ShieldCheck, Check, Clock, Sparkles } from 'lucide-react';
 import { ASSETS } from '../assets';
 import { QuoteDraft } from '../types';
+import { RevealGroup } from '../motion/RevealGroup';
 
 interface CatalogSectionProps {
   onSelectCatalogItemWithDraft: (draft: QuoteDraft) => void;
@@ -164,7 +165,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onSelectCatalogI
         </div>
 
         {/* Collection Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <RevealGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredItems.map((item) => (
             <div
               key={item.id}
@@ -224,7 +225,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onSelectCatalogI
               </div>
             </div>
           ))}
-        </div>
+        </RevealGroup>
 
         {/* Master Sampling Protocol Notice */}
         <div className="p-6 sm:p-8 bg-[var(--bone)]/90 border border-[var(--line)] flex flex-col sm:flex-row items-center justify-between gap-6">

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, ShieldCheck, CheckCircle2, ChevronRight, Layers, Eye } from 'lucide-react';
 import { ASSETS } from '../assets';
 import { QuoteDraft } from '../types';
+import { RevealGroup } from '../motion/RevealGroup';
 
 interface PcbFlagshipSectionProps {
   onOpenQuoteWithDraft: (draft: QuoteDraft) => void;
@@ -165,7 +166,7 @@ export const PcbFlagshipSection: React.FC<PcbFlagshipSectionProps> = ({ onOpenQu
           </div>
 
           {/* Active Step Feature Display */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[var(--bone)]/80 border border-[var(--line-strong)] p-6 sm:p-10 shadow-2xl">
+          <RevealGroup className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[var(--bone)]/80 border border-[var(--line-strong)] p-6 sm:p-10 shadow-2xl">
             
             {/* Visual Media Pane (Crop intact, unclipped human and trophy elements) */}
             <div className="lg:col-span-7 relative bg-[var(--ink)] overflow-hidden border border-[var(--line)] group">
@@ -239,7 +240,7 @@ export const PcbFlagshipSection: React.FC<PcbFlagshipSectionProps> = ({ onOpenQu
 
             </div>
 
-          </div>
+          </RevealGroup>
 
         </div>
 

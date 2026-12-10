@@ -344,3 +344,51 @@
     transform: none !important;
   }
 }
+
+
+/* Lenis. Required by the library: it drives the real document scroll, so the
+   document must not also be scrolling itself. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+
+/* Staggered entrance for a grid's children, applied by RevealGroup.
+   Distinct from .vt-stagger above, which expects .vt-rise children.
+   .is-live is added at Buzz's `top 85%` trigger point. */
+.vt-enter > * {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.vt-enter.is-live > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.vt-enter.is-live > *:nth-child(1) { transition-delay: 0ms; }
+.vt-enter.is-live > *:nth-child(2) { transition-delay: 80ms; }
+.vt-enter.is-live > *:nth-child(3) { transition-delay: 160ms; }
+.vt-enter.is-live > *:nth-child(4) { transition-delay: 240ms; }
+.vt-enter.is-live > *:nth-child(5) { transition-delay: 300ms; }
+.vt-enter.is-live > *:nth-child(6) { transition-delay: 350ms; }
+.vt-enter.is-live > *:nth-child(n + 7) { transition-delay: 400ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-enter > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

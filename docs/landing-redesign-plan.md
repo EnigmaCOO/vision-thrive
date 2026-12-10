@@ -65,12 +65,13 @@ rank in search, be linked, and be sent to a client on its own.
 
 Six blocks, image-led, in the order a stranger needs them:
 
-1. **Hero** — the showreel, full-bleed, muted autoplay loop with the sound
-   control in the corner, dark scrim, one line: *"Work you can hold. Work you
-   can measure."* That sentence is the business: physical manufacturing on one
-   side, verifiable performance on the other. The reel moves up out of its own
-   band and becomes the hero, so the page opens on motion instead of reaching
-   it one screen later.
+1. **Hero** — the showreel, unfolding out of Buzz's skewed clip-path to full
+   bleed, with the sound control in the corner and one line over it: *"Work
+   you can hold. Work you can measure."* That sentence is the business:
+   physical manufacturing on one side, verifiable performance on the other.
+   The reel moves up out of its own band and becomes the hero, so the page
+   opens on motion instead of reaching it one screen later — and it keeps the
+   unfold, which is the single most recognisable thing about the reference.
 2. **Credential strip** — PCB, 28 venues, named clients, three hubs. One line.
 3. **Four service families** — each a photograph, a name, a line, a count.
    Not ten divisions; four doors.
@@ -97,11 +98,17 @@ normally. The SPA fallback Netlify needs is already in `netlify.toml`.
 
 **Phase B — the landing page.** Build the six blocks above against the existing
 token system. The showreel moves into the hero rather than sitting in its own
-band below, so `CinematicBand` is absorbed: its video element, sound control
-and audio-handover logic carry over, while the sticky clip-path unfold does
-not survive the move — a hero cannot both be the first thing on screen and
-unfold over 140vh of scrolling. Expect to keep the component's playback
-behaviour and drop its scrub.
+band below, so `CinematicBand` is absorbed: its video element, sound control,
+audio handover **and its clip-path unfold** all carry over.
+
+An earlier draft of this plan said the unfold could not survive the move, on
+the grounds that a hero is the first thing on screen and so has no scroll
+above it to drive a scrub. That was wrong about where the travel has to come
+from. The trigger point moves, not the effect: the hero section carries its
+own travel (170vh with a sticky stage) and the unfold is scrubbed across the
+first part of it, resolving to full bleed well before the track releases. The
+polygon, the easing and the scale-up are unchanged from the measured
+original.
 
 Two consequences worth planning for. The hero now owns the largest asset on
 the page, so the 4.7 MB reel sits in front of the LCP rather than behind a
@@ -115,6 +122,22 @@ Today three catalogue JPEGs alone are 748 KB, 716 KB and 593 KB, unprocessed.
 Converting the library to WebP at two widths with `srcset` and proper lazy
 loading should take 3.9 MB down to roughly 1 MB. Needs `sharp` as a dev
 dependency and a build step.
+
+**Phase B2 — the motion vocabulary, site-wide.** The reference's feel is not
+only its hero. Read off their live page, it is three things used
+consistently:
+
+| Pattern | Trigger | Scrub |
+|---|---|---|
+| Headings, paragraphs, quotes (17 of their 20 triggers) | `top 85%` | none |
+| Reading reveal on a long statement | `top center` → `bottom center` | `1` |
+| The video unfold | `top 60%` → `bottom bottom` | yes |
+
+…riding on **Lenis**, which their `<html class="lenis">` confirms. Ours now
+matches: `useReveal` fires at the same `top 85%`, `Reveal` and `RevealGroup`
+apply it, and Lenis is mounted once in `App`. Note that `.vt-stagger` was
+already taken by an older convention in `index.css` that expects `.vt-rise`
+children, so the new group class is `.vt-enter`.
 
 **Phase D — per-page metadata.** Seven routes want seven titles, descriptions
 and OG images. Today one page carries one title, so nothing can rank for
