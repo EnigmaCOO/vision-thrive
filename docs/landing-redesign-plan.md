@@ -65,9 +65,12 @@ rank in search, be linked, and be sent to a client on its own.
 
 Six blocks, image-led, in the order a stranger needs them:
 
-1. **Hero** — full-bleed trophy photograph, dark scrim, one line:
-   *"Work you can hold. Work you can measure."* That sentence is the business:
-   physical manufacturing on one side, verifiable performance on the other.
+1. **Hero** — the showreel, full-bleed, muted autoplay loop with the sound
+   control in the corner, dark scrim, one line: *"Work you can hold. Work you
+   can measure."* That sentence is the business: physical manufacturing on one
+   side, verifiable performance on the other. The reel moves up out of its own
+   band and becomes the hero, so the page opens on motion instead of reaching
+   it one screen later.
 2. **Credential strip** — PCB, 28 venues, named clients, three hubs. One line.
 3. **Four service families** — each a photograph, a name, a line, a count.
    Not ten divisions; four doors.
@@ -93,8 +96,19 @@ is GitHub-synced and both Netlify and AI Studio install from `package.json`
 normally. The SPA fallback Netlify needs is already in `netlify.toml`.
 
 **Phase B — the landing page.** Build the six blocks above against the existing
-token system. Keep the showreel band; it earns its place as the cut from white
-page to black film.
+token system. The showreel moves into the hero rather than sitting in its own
+band below, so `CinematicBand` is absorbed: its video element, sound control
+and audio-handover logic carry over, while the sticky clip-path unfold does
+not survive the move — a hero cannot both be the first thing on screen and
+unfold over 140vh of scrolling. Expect to keep the component's playback
+behaviour and drop its scrub.
+
+Two consequences worth planning for. The hero now owns the largest asset on
+the page, so the 4.7 MB reel sits in front of the LCP rather than behind a
+lazy boundary: it needs a poster frame that is the real first paint, and
+`preload="none"` stops being viable. And audible autoplay stays subject to the
+browser policy already handled in `CinematicBand` — the fallback to muted
+applies in the hero exactly as it does today.
 
 **Phase C — images.** This becomes urgent once the design leads with pictures.
 Today three catalogue JPEGs alone are 748 KB, 716 KB and 593 KB, unprocessed.
@@ -126,3 +140,7 @@ broken.
 - **Image weight cuts both ways.** An image-led landing page that ships 4 MB
   is slower than the wall of text it replaced. Phase C is not optional once
   Phase B lands.
+- **A video hero raises that stake.** The reel is 4.7 MB and now sits above
+  the fold. Poster-first paint, and a hard look at whether a shorter loop
+  belongs in the hero with the full 93 seconds behind the full-screen control,
+  are both Phase B decisions rather than Phase C ones.
