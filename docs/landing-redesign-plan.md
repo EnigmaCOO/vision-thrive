@@ -158,10 +158,31 @@ apply it, and Lenis is mounted once in `App`. Note that `.vt-stagger` was
 already taken by an older convention in `index.css` that expects `.vt-rise`
 children, so the new group class is `.vt-enter`.
 
-**Phase D — per-page metadata.** Seven routes want seven titles, descriptions
-and OG images. Today one page carries one title, so nothing can rank for
-"architectural visualisation Lahore" or "corporate trophies Pakistan"
-separately. This is most of the SEO upside of the split.
+**Phase D — per-page metadata.** *Done.* Eight routes, eight titles,
+descriptions, canonicals and share images, all from one table in
+`src/app/meta.ts`.
+
+It takes two mechanisms, not one, and the second is the one that matters:
+
+- `useDocumentMeta` updates the document on navigation. This serves browsers,
+  tabs, bookmarks, history and crawlers that execute JavaScript.
+- `scripts/prerender-meta.ts` runs after `vite build` and writes a real HTML
+  file per route with the tags already in the `<head>`. **Link-preview
+  scrapers — Slack, WhatsApp, iMessage, LinkedIn, X — never run the app**, so
+  on a plain SPA every shared URL would have shown the homepage's title no
+  matter which page was linked. Netlify serves an existing file before
+  applying the SPA rewrite (that rule is not `force`d), so these are picked up
+  with no config change, and any route without a file still falls through.
+
+Both read the same table, so they cannot drift.
+
+Share images are built separately by `scripts/og-images.mjs` at the canonical
+1200x630, as JPEG rather than the WebP the pages themselves render: preview
+scrapers are not browsers, and LinkedIn in particular is unreliable with WebP
+and will often show no image at all.
+
+`sitemap.xml` and `robots.txt` are generated from the same route list, so a
+new route cannot be left out of them.
 
 **Phase E — contact.** `/contact` replaces the modal, and the form finally gets
 a working backend. Still outstanding from launch: it posts into a 404.

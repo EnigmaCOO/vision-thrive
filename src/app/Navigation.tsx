@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { LEGACY_HASH_MAP } from './routes';
+import { useDocumentMeta } from './useDocumentMeta';
 
 /**
  * Two things every multi-page SPA needs and neither comes for free.
@@ -14,6 +15,8 @@ import { LEGACY_HASH_MAP } from './routes';
 export const Navigation = (): null => {
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
+
+  useDocumentMeta();
 
   // Redirect the retired hash anchors.
   useEffect(() => {
