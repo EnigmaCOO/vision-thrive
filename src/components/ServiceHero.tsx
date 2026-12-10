@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Compass } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { EASE_OUT_EXPO, useReducedMotion } from '../motion';
 import { QuoteDraft } from '../types';
 
@@ -103,13 +104,13 @@ export const ServiceHero: React.FC<ServiceHeroProps> = ({ onOpenQuote }) => {
               <span>Start a project</span>
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
-            <a
-              href="#services"
+            <Link
+              to="/services"
               className="inline-flex items-center justify-center gap-2 px-6 py-4 border border-[var(--line-strong)] text-[var(--ink)] hover:border-[var(--gold)] text-xs font-mono uppercase tracking-wider transition-colors"
             >
               <Compass className="w-3.5 h-3.5 text-[var(--gold-deep)]" />
               <span>See all services</span>
-            </a>
+            </Link>
           </div>
         </div>
       </div>

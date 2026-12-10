@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowUpRight, Sun, Moon, FileText } from 'lucide-react';
 import { TextRollLink } from './TextRollLink';
+import { Link } from 'react-router-dom';
 import { ASSETS } from '../assets';
 
 interface HeaderProps {
@@ -39,8 +40,9 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-8">
         
         {/* Zone 1: Single brand wordmark element lockup with Official Logo */}
-        <a 
-          href="#" 
+        <Link
+          to="/"
+          aria-label="Vision Thrive — home"
           className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] shrink-0"
         >
           {/* Official wordmark. Two keyed files so it reads on either ground. */}
@@ -59,29 +61,29 @@ export const Header: React.FC<HeaderProps> = ({
             height={650}
             className="h-11 sm:h-12 w-auto transition-transform group-hover:scale-[1.03] hidden dark:block"
           />
-        </a>
+        </Link>
 
         {/* Zone 2: 4–5 clean single-line text navigation links with TextRollLink */}
         <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-[var(--body)]" aria-label="Main Navigation">
-          <TextRollLink href="#services" className="tracking-wide whitespace-nowrap shrink-0">
+          <TextRollLink href="/services" className="tracking-wide whitespace-nowrap shrink-0">
             Services
           </TextRollLink>
-          <TextRollLink href="#work" className="tracking-wide whitespace-nowrap shrink-0">
+          <TextRollLink href="/work" className="tracking-wide whitespace-nowrap shrink-0">
             Work
           </TextRollLink>
-          <TextRollLink href="#paid-media" className="tracking-wide whitespace-nowrap shrink-0">
+          <TextRollLink href="/proof" className="tracking-wide whitespace-nowrap shrink-0">
             Paid Media
           </TextRollLink>
-          <TextRollLink href="#catalog" className="tracking-wide whitespace-nowrap shrink-0">
+          <TextRollLink href="/trophies" className="tracking-wide whitespace-nowrap shrink-0">
             Awards
           </TextRollLink>
-          <TextRollLink href="#flagship" className="tracking-wide whitespace-nowrap shrink-0">
+          <TextRollLink href="/trophies" className="tracking-wide whitespace-nowrap shrink-0">
             PCB Trophies
           </TextRollLink>
-          <TextRollLink href="#tenders" className="tracking-wide whitespace-nowrap shrink-0">
+          <TextRollLink href="/tenders" className="tracking-wide whitespace-nowrap shrink-0">
             Tenders
           </TextRollLink>
-          <TextRollLink href="#offices" className="tracking-wide whitespace-nowrap shrink-0">
+          <TextRollLink href="/contact" className="tracking-wide whitespace-nowrap shrink-0">
             Hubs
           </TextRollLink>
           <button 
@@ -149,49 +151,49 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
           <nav className="flex flex-col space-y-4 text-base font-medium text-[var(--body)]" aria-label="Mobile Navigation">
             <a 
-              href="#services" 
+              href="/services" 
               onClick={() => setMobileMenuOpen(false)}
               className="hover:text-[var(--gold-deep)] transition-colors py-1"
             >
               Services & Divisions
             </a>
             <a 
-              href="#work" 
+              href="/work" 
               onClick={() => setMobileMenuOpen(false)}
               className="hover:text-[var(--gold-deep)] transition-colors py-1"
             >
               Selected Digital Work
             </a>
             <a 
-              href="#paid-media" 
+              href="/proof" 
               onClick={() => setMobileMenuOpen(false)}
               className="hover:text-[var(--gold-deep)] transition-colors py-1"
             >
               Google Ads Evidence
             </a>
             <a 
-              href="#catalog" 
+              href="/trophies" 
               onClick={() => setMobileMenuOpen(false)}
               className="hover:text-[var(--gold-deep)] transition-colors py-1"
             >
               Awards Collection & Protocols
             </a>
             <a 
-              href="#flagship" 
+              href="/trophies" 
               onClick={() => setMobileMenuOpen(false)}
               className="hover:text-[var(--gold-deep)] transition-colors py-1"
             >
               PCB Flagship Trophies
             </a>
             <a 
-              href="#tenders" 
+              href="/tenders" 
               onClick={() => setMobileMenuOpen(false)}
               className="hover:text-[var(--gold-deep)] transition-colors py-1"
             >
               Government Tenders & Stadiums (28 Venues)
             </a>
             <a 
-              href="#offices" 
+              href="/contact" 
               onClick={() => setMobileMenuOpen(false)}
               className="hover:text-[var(--gold-deep)] transition-colors py-1"
             >

@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { ASSETS } from '../assets';
 
 interface FooterProps {
@@ -69,14 +70,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote, onOpenBlueprint }) 
           <div className="space-y-3">
             <div className="font-mono uppercase tracking-wider text-[var(--body)]">Services</div>
             <ul className="space-y-2">
-              <li><a href="#services" className="hover:text-[var(--gold-deep)] transition-colors">Digital Growth & Paid Media</a></li>
-              <li><a href="#services" className="hover:text-[var(--gold-deep)] transition-colors">Website & Mobile Systems</a></li>
-              <li><a href="#services" className="hover:text-[var(--gold-deep)] transition-colors">Ecommerce Architecture</a></li>
-              <li><a href="#services" className="hover:text-[var(--gold-deep)] transition-colors">Creative Studio & Branding</a></li>
-              <li><a href="#services" className="hover:text-[var(--gold-deep)] transition-colors">Printing & Packaging</a></li>
-              <li><a href="#catalog" className="hover:text-[var(--gold-deep)] transition-colors">Corporate Awards & Gifts</a></li>
-              <li><a href="#services" className="hover:text-[var(--gold-deep)] transition-colors">Architecture & CGI</a></li>
-              <li><a href="#services" className="hover:text-[var(--gold-deep)] transition-colors">Technical Procurement</a></li>
+              <li><Link to="/services" className="hover:text-[var(--gold-deep)] transition-colors">Digital Growth & Paid Media</Link></li>
+              <li><Link to="/services" className="hover:text-[var(--gold-deep)] transition-colors">Website & Mobile Systems</Link></li>
+              <li><Link to="/services" className="hover:text-[var(--gold-deep)] transition-colors">Ecommerce Architecture</Link></li>
+              <li><Link to="/services" className="hover:text-[var(--gold-deep)] transition-colors">Creative Studio & Branding</Link></li>
+              <li><Link to="/services" className="hover:text-[var(--gold-deep)] transition-colors">Printing & Packaging</Link></li>
+              <li><Link to="/trophies" className="hover:text-[var(--gold-deep)] transition-colors">Corporate Awards & Gifts</Link></li>
+              <li><Link to="/services" className="hover:text-[var(--gold-deep)] transition-colors">Architecture & CGI</Link></li>
+              <li><Link to="/services" className="hover:text-[var(--gold-deep)] transition-colors">Technical Procurement</Link></li>
             </ul>
           </div>
 
@@ -84,13 +85,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote, onOpenBlueprint }) 
           <div className="space-y-3">
             <div className="font-mono uppercase tracking-wider text-[var(--body)]">Verified Work & Hubs</div>
             <ul className="space-y-2">
-              <li><a href="#work" className="hover:text-[var(--gold-deep)] transition-colors">Digital Engineering & Portals</a></li>
-              <li><a href="#paid-media" className="hover:text-[var(--gold-deep)] transition-colors">Google Ads Performance Evidence</a></li>
-              <li><a href="#flagship" className="hover:text-[var(--gold-deep)] transition-colors">PCB Flagship Trophies</a></li>
-              <li><a href="#tenders" className="hover:text-[var(--gold-deep)] transition-colors">Government Stadium Tenders (28 Venues)</a></li>
-              <li><a href="#offices" className="hover:text-[var(--gold-deep)] transition-colors">New York (Americas HQ)</a></li>
-              <li><a href="#offices" className="hover:text-[var(--gold-deep)] transition-colors">Dubai (MENA Operations)</a></li>
-              <li><a href="#offices" className="hover:text-[var(--gold-deep)] transition-colors">Lahore (Engineering Labs)</a></li>
+              <li><Link to="/work" className="hover:text-[var(--gold-deep)] transition-colors">Digital Engineering & Portals</Link></li>
+              <li><Link to="/proof" className="hover:text-[var(--gold-deep)] transition-colors">Google Ads Performance Evidence</Link></li>
+              <li><Link to="/trophies" className="hover:text-[var(--gold-deep)] transition-colors">PCB Flagship Trophies</Link></li>
+              <li><Link to="/tenders" className="hover:text-[var(--gold-deep)] transition-colors">Government Stadium Tenders (28 Venues)</Link></li>
+              <li><Link to="/contact" className="hover:text-[var(--gold-deep)] transition-colors">New York (Americas HQ)</Link></li>
+              <li><Link to="/contact" className="hover:text-[var(--gold-deep)] transition-colors">Dubai (MENA Operations)</Link></li>
+              <li><Link to="/contact" className="hover:text-[var(--gold-deep)] transition-colors">Lahore (Engineering Labs)</Link></li>
               <li>
                 <button onClick={onOpenBlueprint} className="hover:text-[var(--gold-deep)] transition-colors text-left cursor-pointer">
                   Execution Blueprint
