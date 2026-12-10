@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { absoluteUrl, metaFor, SITE_NAME } from './meta';
+import { absoluteUrl, metaFor, normalisePath, SITE_NAME } from './meta';
 
 /** Create the tag if it is missing, then set its content. */
 const setMeta = (selector: string, attr: 'name' | 'property', key: string, content: string) => {
@@ -38,7 +38,9 @@ export const useDocumentMeta = (): void => {
 
   useEffect(() => {
     const meta = metaFor(pathname);
-    const url = absoluteUrl(pathname);
+    // Canonical must not vary by trailing slash, or /trophies and /trophies/
+    // declare themselves as two pages.
+    const url = absoluteUrl(normalisePath(pathname));
     const image = absoluteUrl(meta.image);
 
     document.title = meta.title;

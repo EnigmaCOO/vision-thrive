@@ -19,6 +19,24 @@ import { useReducedMotion } from './index';
  * document scroll, so `scroll` events and `getBoundingClientRect` stay
  * truthful.
  */
+/**
+ * The live instance, so route changes can scroll through Lenis instead of
+ * fighting it. window.scrollTo moves the document, but Lenis keeps its own
+ * target and eases back to it on the next frame, which undoes the jump.
+ */
+let instance: Lenis | null = null;
+
+export const getLenis = (): Lenis | null => instance;
+
+/** Scroll to the top, through Lenis when it is running. */
+export const scrollToTop = (): void => {
+  if (instance) {
+    instance.scrollTo(0, { immediate: true });
+    return;
+  }
+  window.scrollTo(0, 0);
+};
+
 export const SmoothScroll = (): null => {
   const reduced = useReducedMotion();
 
@@ -36,6 +54,8 @@ export const SmoothScroll = (): null => {
       syncTouch: false
     });
 
+    instance = lenis;
+
     let frame = 0;
     const raf = (time: number) => {
       lenis.raf(time);
@@ -46,6 +66,7 @@ export const SmoothScroll = (): null => {
     return () => {
       cancelAnimationFrame(frame);
       lenis.destroy();
+      instance = null;
     };
   }, [reduced]);
 

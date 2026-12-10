@@ -14,8 +14,11 @@ import { useIsCompact, useReducedMotion, useScrollScrub } from '../motion';
  *   polygon(16.69% 0.83%, 89.99% 33.37%, 99.17% 99.17%, 0% 78.31%)
  *
  * Read off their live page: trigger `top 60%`, end `bottom bottom`,
- * `scrub: true`. The panel grows to full bleed over the same travel, so the
- * reel appears to unfold out of the page rather than simply fade in.
+ * `scrub: true`, on a `.sticky-track` of two viewports holding a sticky
+ * 100vh wrap. Measured through that scroll, their panel grows from 688x625
+ * to 859x780 — a scale of 0.8 to 1 — while the clip resolves, and it is
+ * square by roughly half the track. The reel therefore appears to unfold out
+ * of the page rather than simply fade in. Those are the numbers used here.
  *
  * Moving the reel into the hero does not cost the effect — it costs the
  * trigger point. There is no scroll above a hero, so the track carries its
@@ -83,7 +86,7 @@ export const ShowreelHero: React.FC<{ onOpenQuote: () => void }> = ({ onOpenQuot
     if (!panel) return;
     const t = ease(Math.min(progress / UNFOLD_SPAN, 1));
     panel.style.clipPath = polygonAt(t);
-    panel.style.transform = `scale(${lerp(0.9, 1, t).toFixed(4)})`;
+    panel.style.transform = `scale(${lerp(0.8, 1, t).toFixed(4)})`;
 
     // The copy settles as the panel resolves.
     const copy = copyRef.current;
@@ -192,7 +195,7 @@ export const ShowreelHero: React.FC<{ onOpenQuote: () => void }> = ({ onOpenQuot
           className="absolute inset-0 will-change-[clip-path,transform]"
           style={
             scrub
-              ? { clipPath: polygonAt(0), transform: 'scale(0.9)' }
+              ? { clipPath: polygonAt(0), transform: 'scale(0.8)' }
               : undefined
           }
         >

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { LEGACY_HASH_MAP } from './routes';
 import { useDocumentMeta } from './useDocumentMeta';
+import { scrollToTop } from '../motion/SmoothScroll';
 
 /**
  * Two things every multi-page SPA needs and neither comes for free.
@@ -28,9 +29,11 @@ export const Navigation = (): null => {
   }, [hash, pathname, navigate]);
 
   // Start each page at the top, unless the visitor asked for an anchor.
+  // Routed through Lenis: a bare window.scrollTo is eased back to Lenis's own
+  // target on the next frame.
   useEffect(() => {
     if (hash) return;
-    window.scrollTo(0, 0);
+    scrollToTop();
   }, [pathname, hash]);
 
   return null;

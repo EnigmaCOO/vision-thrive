@@ -81,9 +81,21 @@ export const PAGE_META: Record<string, PageMeta> = {
   }
 };
 
+/**
+ * Netlify serves the prerendered file for /trophies at /trophies/, so the
+ * path the app sees carries a trailing slash. Without normalising it the
+ * lookup missed, the homepage entry was used as the fallback, and the
+ * client-side hook overwrote the correct prerendered title with the
+ * homepage's — actively worse than doing nothing.
+ */
+export const normalisePath = (pathname: string): string => {
+  if (pathname.length > 1 && pathname.endsWith('/')) return pathname.replace(/\/+$/, '');
+  return pathname || '/';
+};
+
 /** Unknown paths render the homepage, so they should describe it. */
 export const metaFor = (pathname: string): PageMeta =>
-  PAGE_META[pathname] ?? PAGE_META['/'];
+  PAGE_META[normalisePath(pathname)] ?? PAGE_META['/'];
 
 export const absoluteUrl = (pathOrUrl: string): string =>
   pathOrUrl.startsWith('http') ? pathOrUrl : `${SITE_URL}${pathOrUrl}`;
