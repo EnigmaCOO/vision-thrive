@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { SERVICE_FAMILIES, SERVICES } from '../data/content';
 import { ASSETS } from '../assets';
+import { Photo } from './Photo';
 import { Reveal } from '../motion/Reveal';
 
 /**
@@ -101,8 +102,9 @@ export const ServiceFamilies: React.FC = () => (
               to={FAMILY_ROUTE[family.id] ?? '/services'}
               className="group relative overflow-hidden rounded-2xl border border-[var(--line)] hover:border-[var(--gold)]/60 transition-colors min-h-[300px] sm:min-h-[340px] flex items-end on-ink"
             >
-              <img
+              <Photo
                 src={FAMILY_IMAGE[family.id]}
+                sizes="(min-width: 640px) 50vw, 100vw"
                 alt=""
                 aria-hidden="true"
                 loading="lazy"
@@ -174,8 +176,9 @@ export const WorkTiles: React.FC = () => (
           <Reveal key={item.title} delay={i * 110}>
           <Link to="/work" className="group block">
             <div className="relative overflow-hidden rounded-xl border border-[var(--line)] aspect-[4/3] bg-[var(--paper)]">
-              <img
+              <Photo
                 src={item.image}
+                sizes="(min-width: 768px) 33vw, 100vw"
                 alt={`${item.title} — ${item.kind}`}
                 loading="lazy"
                 decoding="async"

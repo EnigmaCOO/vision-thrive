@@ -117,11 +117,30 @@ lazy boundary: it needs a poster frame that is the real first paint, and
 browser policy already handled in `CinematicBand` — the fallback to muted
 applies in the hero exactly as it does today.
 
-**Phase C — images.** This becomes urgent once the design leads with pictures.
-Today three catalogue JPEGs alone are 748 KB, 716 KB and 593 KB, unprocessed.
-Converting the library to WebP at two widths with `srcset` and proper lazy
-loading should take 3.9 MB down to roughly 1 MB. Needs `sharp` as a dev
-dependency and a build step.
+**Phase C — images.** *Done.* Landing-page images went from **3.9 MB to
+1.04 MB**, measured the same way as the original audit.
+
+The six JPEGs in `public/assets/images` were the problem and were worse than
+they looked: 4.3 MB in total, stored at 300 DPI with no compression to speak
+of. At WebP q76 the same pictures are 407 KB across their largest variants —
+a 90% cut with no visible loss, checked by eye at full size, not inferred from
+the numbers. Each now exists at 640 / 1280 / native, and `Photo` attaches the
+`srcset` so the browser chooses. Regenerate with:
+
+    node scripts/to-webp.mjs public/assets/images
+
+Also removed **38 orphaned files (14.5 MB)** from `public/assets/aistudio`,
+including three zips of ~12 MB that were publicly downloadable from the live
+site and referenced by nothing. `public/` went 64 MB to 49 MB; the deployed
+build is 15 MB.
+
+**The reel was left alone, deliberately.** It is already 1280x720 at 414 kbps
+total — 318 kbps of video — for 93 seconds. That is a lean encode, and taking
+it lower would show on a full-bleed hero. It streams rather than blocking
+(`preload="metadata"`), so what the visitor actually sees first is the poster;
+that is now preloaded at high priority, which is the real first-paint win
+here. Note that `ffmpeg` is not installed in this environment, so a re-encode
+would need it (or macOS's built-in `avconvert`).
 
 **Phase B2 — the motion vocabulary, site-wide.** The reference's feel is not
 only its hero. Read off their live page, it is three things used

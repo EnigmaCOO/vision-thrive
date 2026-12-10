@@ -7,12 +7,12 @@ export const ASSETS = {
   /** Square star mark, cut from the wordmark, for favicons and tight slots. */
   brandMark: '/brand/mark-512.png',
   officialLogo: '/brand/logo-on-light.png',
-  heroStudio: '/assets/images/hero_cinematic_studio_1794217291465.jpg',
-  projectArchViz: '/assets/images/project_arch_viz_1794217291428.jpg',
-  projectCommerce: '/assets/images/project_digital_commerce_1794217291679.jpg',
-  projectAwards: '/assets/images/project_corporate_awards_1794217292125.jpg',
-  catalogExecutiveSet: '/assets/images/catalog_executive_gift_set_1794218504233.jpg',
-  catalogSustainableKit: '/assets/images/catalog_sustainable_welcome_kit_1794218503749.jpg',
+  heroStudio: '/assets/images/hero_cinematic_studio-1376.webp',
+  projectArchViz: '/assets/images/project_arch_viz-1376.webp',
+  projectCommerce: '/assets/images/project_digital_commerce-1376.webp',
+  projectAwards: '/assets/images/project_corporate_awards-1376.webp',
+  catalogExecutiveSet: '/assets/images/catalog_executive_gift_set-1200.webp',
+  catalogSustainableKit: '/assets/images/catalog_sustainable_welcome_kit-1200.webp',
 
   // Curated media from upload kit
   trophyT002: '/media/trophies/t002-series-trophy-setting-1280.webp',
@@ -45,4 +45,32 @@ export const ASSETS = {
   tenderPeCovers: '/assets/aistudio/3c2adaf9-e554-4159-a2a7-1d5a3d5c3f2d_9b4d7888.JPG',
   tenderManualRoller: '/assets/aistudio/28a2154b-0d77-4b69-90bd-4b12b7d6b767_a7dea332.JPG'
 } as const;
+
+/**
+ * Responsive variants, keyed by the path in ASSETS above.
+ *
+ * Phase C of docs/landing-redesign-plan.md. Every photograph on the site now
+ * exists at several widths, so an <img> can let the browser pick instead of
+ * sending a desktop file to a phone. Regenerate with:
+ *
+ *   node scripts/to-webp.mjs public/assets/images
+ */
+const widthsFor = (base: string, widths: number[]) =>
+  widths.map((w) => `${base}-${w}.webp ${w}w`).join(', ');
+
+export const SRCSET: Record<string, string> = {
+  [ASSETS.heroStudio]: widthsFor('/assets/images/hero_cinematic_studio', [640, 1280, 1376]),
+  [ASSETS.projectArchViz]: widthsFor('/assets/images/project_arch_viz', [640, 1280, 1376]),
+  [ASSETS.projectCommerce]: widthsFor('/assets/images/project_digital_commerce', [640, 1280, 1376]),
+  [ASSETS.projectAwards]: widthsFor('/assets/images/project_corporate_awards', [640, 1280, 1376]),
+  [ASSETS.catalogExecutiveSet]: widthsFor('/assets/images/catalog_executive_gift_set', [640, 1200]),
+  [ASSETS.catalogSustainableKit]: widthsFor('/assets/images/catalog_sustainable_welcome_kit', [640, 1200]),
+
+  // The trophy and project libraries already shipped at three widths.
+  [ASSETS.trophyT052]: widthsFor('/media/trophies/t052-gold-trophy-detail', [640, 1280]),
+  [ASSETS.projectEssOverview]: widthsFor('/media/projects/ess-screen-01', [640, 1280, 1920]),
+  [ASSETS.projectHplOverview]: widthsFor('/media/projects/hpl-screen-01', [640, 1280, 1920]),
+  [ASSETS.projectLegendLabsOverview]: widthsFor('/media/projects/legendlabs-screen-01', [640, 1280, 1920]),
+  [ASSETS.projectRellioOverview]: widthsFor('/media/projects/rellio-screen-01', [640, 1280, 1920])
+};
 
