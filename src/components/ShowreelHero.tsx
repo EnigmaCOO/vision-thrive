@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Compass, Maximize2, Volume2, VolumeX } from 'lucide-react';
+import { ArrowUpRight, Maximize2, Volume2, VolumeX } from 'lucide-react';
 import { useIsCompact, useReducedMotion, useScrollScrub } from '../motion';
 
 /**
@@ -88,11 +88,11 @@ export const ShowreelHero: React.FC<{ onOpenQuote: () => void }> = ({ onOpenQuot
     panel.style.clipPath = polygonAt(t);
     panel.style.transform = `scale(${lerp(0.8, 1, t).toFixed(4)})`;
 
-    // The copy settles as the panel resolves.
+    // The two buttons arrive once the film has opened.
     const copy = copyRef.current;
     if (copy) {
-      copy.style.opacity = String(Math.min(0.72 + t * 0.28, 1));
-      copy.style.transform = `translateY(${lerp(18, 0, t).toFixed(2)}px)`;
+      copy.style.opacity = String(Math.max(0, (t - 0.6) / 0.4).toFixed(3));
+      copy.style.transform = `translateY(${lerp(14, 0, t).toFixed(2)}px)`;
     }
   }, scrub);
 
@@ -180,6 +180,7 @@ export const ShowreelHero: React.FC<{ onOpenQuote: () => void }> = ({ onOpenQuot
     <section
       ref={setSection}
       aria-label="Vision Thrive showreel"
+      data-hero
       className={`relative bg-[var(--paper)] ${scrub ? 'h-[170vh]' : ''}`}
     >
       <div
@@ -209,9 +210,11 @@ export const ShowreelHero: React.FC<{ onOpenQuote: () => void }> = ({ onOpenQuot
             aria-hidden="true"
             className="absolute inset-0 w-full h-full object-cover"
           />
+          {/* Only a thin shade under the header, so the bar reads; the
+              film itself is left untouched. */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,12,12,0.94)_0%,rgba(10,12,12,0.74)_44%,rgba(10,12,12,0.28)_100%)]"
+            className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/45 to-transparent"
           />
         </div>
 
@@ -240,51 +243,30 @@ export const ShowreelHero: React.FC<{ onOpenQuote: () => void }> = ({ onOpenQuot
           </button>
         </div>
 
+        {/* The film is the headline. The words stay in the document for
+            search engines and screen readers, not on top of the reel. */}
+        <h1 className="sr-only">
+          Vision Thrive — creative, technology and growth studio in Pakistan, the UAE and the USA
+        </h1>
+
         <div
-          className={`relative z-10 w-full max-w-7xl mx-auto px-6 ${
-            scrub
-              ? 'h-full flex flex-col justify-end pb-16 sm:pb-24 pt-32'
-              : 'pb-16 sm:pb-24 pt-32'
-          }`}
+          ref={copyRef}
+          className="absolute bottom-6 sm:bottom-8 right-5 sm:right-7 z-20 flex items-center gap-2"
         >
-          <div ref={copyRef} className="max-w-4xl" style={scrub ? { opacity: 0.72 } : undefined}>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] sm:text-xs font-mono uppercase tracking-[0.22em] text-[var(--gold)]">
-              <span>Design. Build. Grow.</span>
-              <span aria-hidden="true" className="opacity-40">
-                /
-              </span>
-              <span className="text-white/70">USA · UAE · Pakistan</span>
-            </div>
-
-            <h1 className="mt-5 text-[2.6rem] leading-[0.98] sm:text-6xl lg:text-7xl font-black tracking-[-0.03em] text-white">
-              Work you can hold.
-              <br />
-              Work you can measure.
-            </h1>
-
-            <p className="mt-6 text-base sm:text-lg leading-relaxed text-white/80 max-w-lg">
-              A full-service creative and technology studio. Eleven disciplines, three
-              continents, and evidence for every claim on this site.
-            </p>
-
-            <div className="mt-9 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={onOpenQuote}
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-[var(--gold)] hover:bg-[var(--gold-hover)] text-[var(--on-gold)] text-xs font-mono font-bold uppercase tracking-wider transition-colors"
-              >
-                <span>Start a project</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
-              <Link
-                to="/services"
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 border border-white/35 hover:border-[var(--gold)] text-white text-xs font-mono uppercase tracking-wider transition-colors"
-              >
-                <Compass className="w-3.5 h-3.5 text-[var(--gold)]" />
-                <span>See all services</span>
-              </Link>
-            </div>
-          </div>
+          <button
+            type="button"
+            onClick={onOpenQuote}
+            className="inline-flex items-center gap-2 bg-[var(--gold)] hover:bg-[var(--gold-hover)] text-[var(--on-gold)] px-4 py-2.5 text-[11px] font-mono font-bold uppercase tracking-wider transition-colors"
+          >
+            <span>Start a project</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
+          <Link
+            to="/work"
+            className="inline-flex items-center gap-2 bg-black/55 hover:bg-black/75 border border-white/30 text-white px-4 py-2.5 text-[11px] font-mono uppercase tracking-wider transition-colors backdrop-blur-sm"
+          >
+            <span>See the work</span>
+          </Link>
         </div>
       </div>
     </section>

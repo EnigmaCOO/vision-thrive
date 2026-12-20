@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowUpRight, Sun, Moon, FileText } from 'lucide-react';
 import { TextRollLink } from './TextRollLink';
-import { Link } from 'react-router-dom';
-import { ASSETS } from '../assets';
+import { Link, useLocation } from 'react-router-dom';
+import { StarMark } from './StarMark';
 
 interface HeaderProps {
   onOpenQuote: () => void;
@@ -18,22 +18,39 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleTheme
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [overHero, setOverHero] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
+    // While the bar sits over the showreel it stays transparent and turns
+    // white (`on-ink` flips the tokens), so the star and links read on the
+    // film. Once the hero has scrolled away it takes the page's own colours.
     const handleScroll = () => {
+      const hero = document.querySelector<HTMLElement>('[data-hero]');
+      const heroBottom = hero ? hero.getBoundingClientRect().bottom : 0;
+      setOverHero(heroBottom > 80);
       setIsScrolled(window.scrollY > 20);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, [pathname]);
+
+  const onFilm = overHero && !mobileMenuOpen;
 
   return (
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-[var(--bone)]/95 border-b border-[var(--line)] shadow-xl backdrop-blur-md' 
-          : 'bg-transparent border-b border-transparent'
+        onFilm
+          ? 'on-ink !bg-transparent border-b border-transparent'
+          : isScrolled
+            ? 'bg-[var(--bone)]/95 border-b border-[var(--line)] shadow-xl backdrop-blur-md'
+            : 'bg-transparent border-b border-transparent'
       }`}
     >
       {/* Strict 3-Zone Top Bar Contract with Official Logo */}
@@ -45,21 +62,11 @@ export const Header: React.FC<HeaderProps> = ({
           aria-label="Vision Thrive — home"
           className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] shrink-0"
         >
-          {/* Official wordmark. Two keyed files so it reads on either ground. */}
-          <img
-            src={ASSETS.logoOnLight}
-            alt="Vision Thrive"
-            width={1406}
-            height={650}
-            className="h-11 sm:h-12 w-auto transition-transform group-hover:scale-[1.03] dark:hidden"
-          />
-          <img
-            src={ASSETS.logoOnDark}
-            alt=""
-            aria-hidden="true"
-            width={1406}
-            height={650}
-            className="h-11 sm:h-12 w-auto transition-transform group-hover:scale-[1.03] hidden dark:block"
+          {/* The star alone, in the colour of the bar's text: black on a
+              light page, white on a dark one or over the showreel. */}
+          <StarMark
+            label="Vision Thrive"
+            className="h-9 sm:h-10 text-[var(--ink)] transition-transform duration-300 group-hover:rotate-[-8deg] group-hover:scale-105"
           />
         </Link>
 
@@ -133,21 +140,7 @@ export const Header: React.FC<HeaderProps> = ({
       {mobileMenuOpen && (
         <div className="lg:hidden bg-[var(--bone)] border-b border-[var(--line-strong)] px-6 py-6 space-y-4 shadow-2xl">
           <div className="flex items-center gap-3 pb-3 border-b border-[var(--line)]">
-            <img
-              src={ASSETS.logoOnLight}
-              alt="Vision Thrive"
-              width={1406}
-              height={650}
-              className="h-10 w-auto dark:hidden"
-            />
-            <img
-              src={ASSETS.logoOnDark}
-              alt=""
-              aria-hidden="true"
-              width={1406}
-              height={650}
-              className="h-10 w-auto hidden dark:block"
-            />
+            <StarMark label="Vision Thrive" className="h-9 text-[var(--ink)]" />
           </div>
           <nav className="flex flex-col space-y-4 text-base font-medium text-[var(--body)]" aria-label="Mobile Navigation">
             <a 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ASSETS } from '../assets';
+import { StarMark } from './StarMark';
 
 interface FooterProps {
   onOpenQuote: () => void;
@@ -42,21 +42,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote, onOpenBlueprint }) 
           {/* Col 1: Brand & Overview */}
           <div className="space-y-4 col-span-2 md:col-span-1">
             <div className="flex items-center">
-              <img
-                src={ASSETS.logoOnLight}
-                alt="Vision Thrive"
-                width={1406}
-                height={650}
-                className="h-12 w-auto dark:hidden"
-              />
-              <img
-                src={ASSETS.logoOnDark}
-                alt=""
-                aria-hidden="true"
-                width={1406}
-                height={650}
-                className="h-12 w-auto hidden dark:block"
-              />
+              <StarMark label="Vision Thrive" className="h-11 text-[var(--ink)]" />
             </div>
             <p className="text-[var(--muted)] leading-relaxed text-xs">
               A cinematic, multi-disciplinary growth and production engine uniting advertising, web engineering, 3D architectural CGI, and technical procurement.
