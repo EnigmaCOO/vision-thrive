@@ -35,7 +35,8 @@ const stripExisting = (html: string) =>
     .replace(/<meta\s+name="description"[^>]*>\s*/gi, '')
     .replace(/<meta\s+property="og:[^"]*"[^>]*>\s*/gi, '')
     .replace(/<meta\s+name="twitter:[^"]*"[^>]*>\s*/gi, '')
-    .replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '');
+    .replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '')
+    .replace(/<script\s+type="application\/ld\+json"[\s\S]*?<\/script>\s*/gi, '');
 
 const headFor = (route: string) => {
   const meta = PAGE_META[route];
@@ -53,7 +54,11 @@ const headFor = (route: string) => {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escape(meta.title)}" />
     <meta name="twitter:description" content="${escape(meta.description)}" />
-    <meta name="twitter:image" content="${image}" />`;
+    <meta name="twitter:image" content="${image}" />${
+      meta.jsonLd
+        ? `\n    <script type="application/ld+json" id="route-ld">${JSON.stringify(meta.jsonLd).replace(/</g, '\\u003c')}</script>`
+        : ''
+    }`;
 };
 
 const template = await readFile(path.join(DIST, 'index.html'), 'utf8');
@@ -67,7 +72,7 @@ for (const route of routes) {
       : path.join(DIST, route.replace(/^\//, ''), 'index.html');
   await mkdir(path.dirname(out), { recursive: true });
   await writeFile(out, html, 'utf8');
-  console.log(`  ${route.padEnd(11)} -> ${path.relative(DIST, out)}`);
+  console.log(`  ${route.padEnd(44)} -> ${path.relative(DIST, out)}`);
 }
 
 const today = new Date().toISOString().slice(0, 10);

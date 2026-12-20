@@ -1,14 +1,16 @@
 import React from 'react';
-import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Moon, Sun } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { StarMark } from './StarMark';
 
 interface FooterProps {
   onOpenQuote: () => void;
   onOpenBlueprint: () => void;
+  isDark: boolean;
+  onToggleTheme: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenQuote, onOpenBlueprint }) => {
+export const Footer: React.FC<FooterProps> = ({ onOpenQuote, onOpenBlueprint, isDark, onToggleTheme }) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -56,14 +58,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote, onOpenBlueprint }) 
           <div className="space-y-3">
             <div className="font-mono uppercase tracking-wider text-[var(--body)]">Services</div>
             <ul className="space-y-2">
-              <li><Link to="/services" className="hover:text-[var(--gold-deep)] transition-colors">Digital Growth & Paid Media</Link></li>
-              <li><Link to="/services" className="hover:text-[var(--gold-deep)] transition-colors">Website & Mobile Systems</Link></li>
-              <li><Link to="/services" className="hover:text-[var(--gold-deep)] transition-colors">Ecommerce Architecture</Link></li>
-              <li><Link to="/services" className="hover:text-[var(--gold-deep)] transition-colors">Creative Studio & Branding</Link></li>
-              <li><Link to="/services" className="hover:text-[var(--gold-deep)] transition-colors">Printing & Packaging</Link></li>
-              <li><Link to="/trophies" className="hover:text-[var(--gold-deep)] transition-colors">Corporate Awards & Gifts</Link></li>
-              <li><Link to="/services" className="hover:text-[var(--gold-deep)] transition-colors">Architecture & CGI</Link></li>
-              <li><Link to="/services" className="hover:text-[var(--gold-deep)] transition-colors">Technical Procurement</Link></li>
+              <li><Link to="/services/digital-marketing" className="hover:text-[var(--gold-deep)] transition-colors">Digital Marketing & Paid Ads</Link></li>
+              <li><Link to="/services/website-app-development" className="hover:text-[var(--gold-deep)] transition-colors">Website & App Development</Link></li>
+              <li><Link to="/services/ecommerce-development" className="hover:text-[var(--gold-deep)] transition-colors">Ecommerce Development</Link></li>
+              <li><Link to="/services/branding" className="hover:text-[var(--gold-deep)] transition-colors">Branding & Identity</Link></li>
+              <li><Link to="/services/printing-packaging" className="hover:text-[var(--gold-deep)] transition-colors">Printing & Packaging</Link></li>
+              <li><Link to="/services/corporate-gifts-awards-trophies" className="hover:text-[var(--gold-deep)] transition-colors">Trophies, Awards & Gifts</Link></li>
+              <li><Link to="/services/3d-visualization" className="hover:text-[var(--gold-deep)] transition-colors">3D Visualization & CGI</Link></li>
+              <li><Link to="/services/technical-procurement" className="hover:text-[var(--gold-deep)] transition-colors">Procurement & Tenders</Link></li>
             </ul>
           </div>
 
@@ -112,6 +114,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote, onOpenBlueprint }) 
           <div className="flex items-center gap-6">
             <a href="#" className="hover:text-[var(--muted)] transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-[var(--muted)] transition-colors">Terms of Engagement</a>
+            {/* Moved here from the top bar, which now carries one action. */}
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="flex items-center gap-1.5 hover:text-[var(--gold-deep)] transition-colors"
+            >
+              {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              <span>{isDark ? 'Light mode' : 'Dark mode'}</span>
+            </button>
             <button
               onClick={scrollToTop}
               className="flex items-center gap-1.5 hover:text-[var(--gold-deep)] transition-colors"

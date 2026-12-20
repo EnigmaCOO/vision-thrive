@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowUpRight, Maximize2, Volume2, VolumeX } from 'lucide-react';
+import { Maximize2, Volume2, VolumeX } from 'lucide-react';
 import { useIsCompact, useReducedMotion, useScrollScrub } from '../motion';
 
 /**
@@ -68,7 +67,6 @@ const UNFOLD_SPAN = 0.55;
 export const ShowreelHero: React.FC<{ onOpenQuote: () => void }> = ({ onOpenQuote }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const copyRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const compact = useIsCompact();
@@ -88,12 +86,6 @@ export const ShowreelHero: React.FC<{ onOpenQuote: () => void }> = ({ onOpenQuot
     panel.style.clipPath = polygonAt(t);
     panel.style.transform = `scale(${lerp(0.8, 1, t).toFixed(4)})`;
 
-    // The two buttons arrive once the film has opened.
-    const copy = copyRef.current;
-    if (copy) {
-      copy.style.opacity = String(Math.max(0, (t - 0.6) / 0.4).toFixed(3));
-      copy.style.transform = `translateY(${lerp(14, 0, t).toFixed(2)}px)`;
-    }
   }, scrub);
 
   // One node, two refs.
@@ -249,25 +241,6 @@ export const ShowreelHero: React.FC<{ onOpenQuote: () => void }> = ({ onOpenQuot
           Vision Thrive — creative, technology and growth studio in Pakistan, the UAE and the USA
         </h1>
 
-        <div
-          ref={copyRef}
-          className="absolute bottom-6 sm:bottom-8 right-5 sm:right-7 z-20 flex items-center gap-2"
-        >
-          <button
-            type="button"
-            onClick={onOpenQuote}
-            className="inline-flex items-center gap-2 bg-[var(--gold)] hover:bg-[var(--gold-hover)] text-[var(--on-gold)] px-4 py-2.5 text-[11px] font-mono font-bold uppercase tracking-wider transition-colors"
-          >
-            <span>Start a project</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </button>
-          <Link
-            to="/work"
-            className="inline-flex items-center gap-2 bg-black/55 hover:bg-black/75 border border-white/30 text-white px-4 py-2.5 text-[11px] font-mono uppercase tracking-wider transition-colors backdrop-blur-sm"
-          >
-            <span>See the work</span>
-          </Link>
-        </div>
       </div>
     </section>
   );

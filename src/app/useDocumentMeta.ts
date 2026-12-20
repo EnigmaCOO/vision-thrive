@@ -56,5 +56,20 @@ export const useDocumentMeta = (): void => {
     setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', meta.title);
     setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', meta.description);
     setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', image);
+
+    // Structured data follows the route; a page without any drops the
+    // previous page's rather than inheriting it.
+    let ld = document.getElementById('route-ld');
+    if (meta.jsonLd) {
+      if (!ld) {
+        ld = document.createElement('script');
+        ld.id = 'route-ld';
+        ld.setAttribute('type', 'application/ld+json');
+        document.head.appendChild(ld);
+      }
+      ld.textContent = JSON.stringify(meta.jsonLd);
+    } else {
+      ld?.remove();
+    }
   }, [pathname]);
 };

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { sendLead } from '../app/leads';
 import { X, Check, ArrowRight, Upload, FileCheck, Sparkles, AlertCircle, RefreshCw, Paperclip } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { ServiceFamily, QuoteFormData, AttachmentFileState, QuoteDraft } from '../types';
@@ -243,41 +244,26 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
     setIsSubmitting(true);
 
     try {
-      const serverPayload = {
+      // Delivered through Netlify Forms (src/app/leads.ts). The old
+      // /api/enquiries endpoint only ever existed on the local dev server,
+      // so on the live site every submission here returned 404.
+      const uploaded = attachments.filter((a) => a.status === 'uploaded');
+      const result = await sendLead('proposal', {
         fullName: formData.fullName.trim(),
         email: formData.email.trim(),
         organization: formData.organization.trim(),
         phone: formData.phone.trim(),
         serviceName: formData.serviceName,
         serviceFamily: formData.serviceFamily,
-        serviceId: formData.serviceId,
-        productId: formData.productId,
-        projectReference: formData.projectReference,
         office: formData.office,
         budgetRange: formData.budgetRange,
         timeline: formData.timeline,
         projectBrief: formData.projectBrief.trim(),
-        attachments: attachments
-          .filter((a) => a.status === 'uploaded')
-          .map((a) => ({ fileId: a.serverFileId, name: a.name, size: a.size })),
-        privacyConsent: formData.privacyConsent,
-        marketingConsent: formData.marketingConsent
-      };
-
-      const res = await fetch('/api/enquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(serverPayload)
+        attachments: uploaded.map((a) => a.name).join(', '),
+        marketingConsent: formData.marketingConsent ? 'yes' : 'no'
       });
-
-      if (!res.ok) {
-        const errorData = await res.json().catch(() => ({}));
-        throw new Error(errorData.error || 'Server error persisting enquiry.');
-      }
-
-      const result = await res.json();
-      setSubmittedReceipt(result.receiptId);
-      setServerTimestamp(result.timestamp);
+      setSubmittedReceipt(result.receipt);
+      setServerTimestamp(new Date().toISOString());
       setIsSubmitting(false);
 
       confetti({

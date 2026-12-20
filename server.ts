@@ -204,6 +204,26 @@ app.post('/api/enquiries', (req, res) => {
   }
 });
 
+// 3b. Netlify Forms stand-in (dev only).
+// On Netlify, src/app/leads.ts posts url-encoded forms to "/" and Netlify
+// Forms takes them. Locally nothing would answer, so this accepts the same
+// POST and stores it alongside the other enquiries.
+app.post('/', (req, res) => {
+  const { 'form-name': formName, 'bot-field': bot, ...fields } = req.body || {};
+  if (!formName) return res.status(400).send('Missing form-name');
+  if (bot) return res.status(200).send('ok');
+  const enquiries = readEnquiries();
+  enquiries.unshift({
+    id: `lead_${Date.now()}`,
+    form: formName,
+    submittedAt: new Date().toISOString(),
+    ...fields
+  });
+  writeEnquiries(enquiries);
+  console.log(`[Vision Thrive] ${formName} received: ${fields.receipt || ''} ${fields.name || fields.fullName || ''}`);
+  res.status(200).send('ok');
+});
+
 // 4. View Enquiries (for demonstration, audits & verified proof check)
 app.get('/api/enquiries', (req, res) => {
   const enquiries = readEnquiries();

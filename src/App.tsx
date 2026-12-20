@@ -3,11 +3,13 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { BlueprintDrawer } from './components/BlueprintDrawer';
+import { ChatWidget } from './components/ChatWidget';
 import { QuoteProvider, useQuote } from './app/quote';
 import { Navigation } from './app/Navigation';
 import { SmoothScroll } from './motion/SmoothScroll';
 import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
+import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { WorkPage } from './pages/WorkPage';
 import { ProofPage } from './pages/ProofPage';
 import { TrophiesPage } from './pages/TrophiesPage';
@@ -32,17 +34,13 @@ const Shell: React.FC<{
       <SmoothScroll />
       <Navigation />
 
-      <Header
-        onOpenQuote={() => openQuote()}
-        onOpenBlueprint={() => setBlueprintOpen(true)}
-        isDark={isDark}
-        onToggleTheme={onToggleTheme}
-      />
+      <Header />
 
       <main>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/services" element={<ServicesPage />} />
+          <Route path="/services/:slug" element={<ServiceDetailPage />} />
           <Route path="/work" element={<WorkPage />} />
           <Route path="/proof" element={<ProofPage />} />
           <Route path="/trophies" element={<TrophiesPage />} />
@@ -54,9 +52,15 @@ const Shell: React.FC<{
         </Routes>
       </main>
 
-      <Footer onOpenQuote={() => openQuote()} onOpenBlueprint={() => setBlueprintOpen(true)} />
+      <Footer
+        onOpenQuote={() => openQuote()}
+        onOpenBlueprint={() => setBlueprintOpen(true)}
+        isDark={isDark}
+        onToggleTheme={onToggleTheme}
+      />
 
       <BlueprintDrawer isOpen={blueprintOpen} onClose={() => setBlueprintOpen(false)} />
+      <ChatWidget />
     </>
   );
 };

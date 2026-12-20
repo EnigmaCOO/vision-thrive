@@ -64,10 +64,10 @@ const FAMILY_IMAGE: Record<string, string> = {
 
 /** Where each family's detail lives now. */
 const FAMILY_ROUTE: Record<string, string> = {
-  'digital-growth': '/services',
-  'creative-production': '/trophies',
-  'architecture-visualization': '/services',
-  'technical-procurement': '/tenders'
+  'digital-growth': '/services#digital-growth',
+  'creative-production': '/services#creative-production',
+  'architecture-visualization': '/services#architecture-visualization',
+  'technical-procurement': '/services#technical-procurement'
 };
 
 export const ServiceFamilies: React.FC = () => (
