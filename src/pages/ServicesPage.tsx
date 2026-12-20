@@ -121,7 +121,7 @@ const ServiceRow: React.FC<{ slug: string; delay: number }> = ({ slug, delay }) 
             aria-hidden="true"
           >
             <MediaPanel
-              media={s.hero.kind === 'video' ? { alt: '' } : s.hero}
+              media={s.hero.kind === 'video' ? { src: s.hero.poster, alt: '' } : s.hero}
               icon={s.icon}
               className="aspect-[4/3] !rounded-2xl"
               sizes="160px"

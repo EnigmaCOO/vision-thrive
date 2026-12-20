@@ -39,6 +39,8 @@ export interface Media {
   src?: string;
   alt: string;
   kind?: 'image' | 'video';
+  /** For a video: the still shown while it loads, and wherever a still is needed. */
+  poster?: string;
   /** Screenshots and reports read better contained on a panel. */
   fit?: 'cover' | 'contain';
 }
@@ -64,7 +66,11 @@ export interface ServicePage {
   process: { title: string; body: string }[];
   tools: string[];
   sectors: string[];
-  related: { label: string; note: string; to: string; image?: string }[];
+  /**
+   * A tile with no `image` shows the banner of the page it links to, so it
+   * fills itself once that banner exists. `interim` covers the gap until then.
+   */
+  related: { label: string; note: string; to: string; image?: string; interim?: string; imageFrom?: string }[];
   faqs: { q: string; a: string }[];
 }
 
@@ -317,7 +323,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     heading: ['Graphic Design', '& Video'],
     intro:
       'Static ads, social content, motion graphics and short films — made to a plan, in every size each platform needs, and refreshed before they go stale.',
-    hero: { src: '/media/hero/hero-stream.mp4', alt: 'Vision Thrive showreel', kind: 'video' },
+    hero: { src: '/media/hero/hero-stream.mp4', alt: 'Vision Thrive showreel', kind: 'video', poster: ASSETS.reelGoldStar },
     band: ['Graphic design agency in Pakistan', 'Video production', 'Motion graphics', 'Social media content'],
     standfirst: 'Design that does a job: stops the scroll, explains the offer and gets the click.',
     offerings: [
@@ -376,7 +382,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     sectors: ['Corporate', 'Retail', 'Hospitality', 'Events', 'Ecommerce', 'Government'],
     related: [
       { label: 'Corporate gifts & trophies', note: 'Awards and executive gifting', to: '/services/corporate-gifts-awards-trophies', image: ASSETS.trophyT052 },
-      { label: 'Branding & identity', note: 'Artwork that’s worth printing', to: '/services/branding' }
+      { label: 'Branding & identity', note: 'Artwork that’s worth printing', to: '/services/branding', interim: ASSETS.reelBrandIdentity }
     ],
     faqs: [
       { q: 'What are your minimum quantities?', a: 'It depends on the item and finish. Tell us what you need and we will quote the most economical run.' },
@@ -542,7 +548,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     tools: ['OEM partners', 'Compliance sheets', 'Customs clearance', 'Freight', 'On-site installation'],
     sectors: ['Sports boards', 'Government departments', 'Universities', 'Hospitals', 'Enterprise', 'Municipalities'],
     related: [
-      { label: 'Tenders & stadiums', note: '28 first-class venues served', to: '/tenders' },
+      { label: 'Tenders & stadiums', note: '28 first-class venues served', to: '/tenders', imageFrom: 'technical-procurement' },
       { label: 'Trophies for the PCB', note: 'Official supplier', to: '/trophies', image: ASSETS.trophyT009 }
     ],
     faqs: [
@@ -556,5 +562,15 @@ export const SERVICE_PAGES: ServicePage[] = [
 export const servicePath = (slug: string) => `/services/${slug}`;
 
 export const findService = (slug?: string) => SERVICE_PAGES.find((s) => s.slug === slug);
+
+/** The still that stands for a service: its banner, or a video banner's poster. */
+export const serviceStill = (service?: ServicePage) =>
+  service ? (service.hero.kind === 'video' ? service.hero.poster : service.hero.src) : undefined;
+
+/** What a related tile shows: its own image, else the linked page's banner, else its interim. */
+export const relatedImage = (r: ServicePage['related'][number]) =>
+  r.image ??
+  serviceStill(findService(r.imageFrom ?? (r.to.startsWith('/services/') ? r.to.slice('/services/'.length) : undefined))) ??
+  r.interim;
 
 export const servicesInFamily = (family: FamilyId) => SERVICE_PAGES.filter((s) => s.family === family);

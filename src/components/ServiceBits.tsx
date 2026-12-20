@@ -76,6 +76,7 @@ export const MediaPanel: React.FC<{
       <div className={`${base} bg-[#0A0C0C]`}>
         <video
           src={media.src}
+          poster={media.poster}
           autoPlay
           muted
           loop

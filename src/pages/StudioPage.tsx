@@ -8,7 +8,7 @@ import { OfficesSection } from '../components/OfficesSection';
 import { MediaPanel, ServiceIcon } from '../components/ServiceBits';
 import { openChat } from '../app/chat';
 import { ASSETS } from '../assets';
-import { SERVICE_PAGES, servicePath } from '../data/servicePages';
+import { findService, SERVICE_PAGES, serviceStill, servicePath } from '../data/servicePages';
 
 /**
  * The studio — who we are. Replaces a single heading and paragraph that read
@@ -37,7 +37,8 @@ const PRINCIPLES = [
 
 const MILESTONES = [
   { label: 'Pakistan Cricket Board', note: 'Official trophy supplier', image: ASSETS.trophyT009, to: '/trophies', icon: 'trophy' as const },
-  { label: '28 first-class venues', note: 'Stadium equipment delivered', image: undefined, to: '/tenders', icon: 'truck' as const },
+  // Fills itself from the procurement page's banner once the designer delivers it.
+  { label: '28 first-class venues', note: 'Stadium equipment delivered', image: serviceStill(findService('technical-procurement')), to: '/tenders', icon: 'truck' as const },
   { label: '151,202 clicks', note: 'On one published Google Ads report', image: '/media/paid-media/gads-report-performance-totals-1600.webp', to: '/proof', contain: true },
   { label: 'Sites & apps shipped', note: 'ESS, HPL, Legend Labs, Rellio', image: ASSETS.projectEssOverview, to: '/work' }
 ];

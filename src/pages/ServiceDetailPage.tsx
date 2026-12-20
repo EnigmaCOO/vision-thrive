@@ -6,7 +6,7 @@ import { ReadingReveal } from '../components/ReadingReveal';
 import { MediaPanel, ServiceIcon } from '../components/ServiceBits';
 import { Photo } from '../components/Photo';
 import { openChat } from '../app/chat';
-import { FAMILIES, findService, SERVICE_PAGES, servicePath } from '../data/servicePages';
+import { FAMILIES, findService, relatedImage, SERVICE_PAGES, servicePath } from '../data/servicePages';
 
 /**
  * One service, laid out after Buzz Interactive's service pages:
@@ -173,12 +173,14 @@ export const ServiceDetailPage: React.FC = () => {
           <h2 className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-[var(--ink)]">Proof & related work</h2>
         </Reveal>
         <div className="mt-10 grid md:grid-cols-2 gap-5">
-          {service.related.map((r, i) => (
+          {service.related.map((r, i) => {
+            const image = relatedImage(r);
+            return (
             <Reveal key={r.to} delay={i * 100}>
               <Link to={r.to} className="group block relative overflow-hidden rounded-[28px] aspect-[16/10] bg-[#0A0C0C] on-ink">
-                {r.image ? (
+                {image ? (
                   <Photo
-                    src={r.image}
+                    src={image}
                     alt=""
                     loading="lazy"
                     decoding="async"
@@ -200,7 +202,8 @@ export const ServiceDetailPage: React.FC = () => {
                 </div>
               </Link>
             </Reveal>
-          ))}
+            );
+          })}
         </div>
       </section>
 

@@ -33,6 +33,10 @@ export const ASSETS = {
   projectLegendLabsOverview: '/media/projects/legendlabs-screen-01-1280.webp',
   projectLegendLabsDetail: '/media/projects/legendlabs-screen-08-1280.webp',
   projectRellioOverview: '/media/projects/rellio-screen-01-1280.webp',
+
+  /** Stills from the hero showreel, for tiles that point at a video. */
+  reelGoldStar: '/media/reel/reel-gold-star-1920.webp',
+  reelBrandIdentity: '/media/reel/reel-brand-identity-1920.webp',
   projectRellioDetail: '/media/projects/rellio-screen-10-1280.webp',
 
   // Completed Government Tenders Proof Documents
@@ -71,6 +75,8 @@ export const SRCSET: Record<string, string> = {
   [ASSETS.projectEssOverview]: widthsFor('/media/projects/ess-screen-01', [640, 1280, 1920]),
   [ASSETS.projectHplOverview]: widthsFor('/media/projects/hpl-screen-01', [640, 1280, 1920]),
   [ASSETS.projectLegendLabsOverview]: widthsFor('/media/projects/legendlabs-screen-01', [640, 1280, 1920]),
-  [ASSETS.projectRellioOverview]: widthsFor('/media/projects/rellio-screen-01', [640, 1280, 1920])
+  [ASSETS.projectRellioOverview]: widthsFor('/media/projects/rellio-screen-01', [640, 1280, 1920]),
+  [ASSETS.reelGoldStar]: widthsFor('/media/reel/reel-gold-star', [640, 1280, 1920]),
+  [ASSETS.reelBrandIdentity]: widthsFor('/media/reel/reel-brand-identity', [640, 1280, 1920])
 };
 
