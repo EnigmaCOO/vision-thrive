@@ -1,0 +1,17 @@
+# Cloudflare Pages project for visionthrive.co. See docs/deployment.md.
+#
+# Deploy from this machine:   npx wrangler pages deploy
+# Or connect the GitHub repo in Cloudflare so every push to main deploys.
+#
+# functions/ is picked up automatically: functions/api/lead.ts is POST /api/lead.
+
+name = "vision-thrive"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+# Lead backup store. Create it once with
+#   npx wrangler kv namespace create LEADS
+# then paste the id it prints below and uncomment.
+# [[kv_namespaces]]
+# binding = "LEADS"
+# id = "<id from the command above>"

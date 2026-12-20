@@ -136,7 +136,7 @@ export const PAGE_META: Record<string, PageMeta> = {
 };
 
 /**
- * Netlify serves the prerendered file for /trophies at /trophies/, so the
+ * The host serves the prerendered file for /trophies at /trophies/, so the
  * path the app sees carries a trailing slash. Without normalising it the
  * lookup missed, the homepage entry was used as the fallback, and the
  * client-side hook overwrote the correct prerendered title with the

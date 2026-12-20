@@ -26,3 +26,6 @@ paid-media-bundle/
 
 # Full 36 MB showreel master. Compress before committing (ffmpeg).
 public/media/hero/hero-source.mp4
+
+# Cloudflare local emulator state
+.wrangler/

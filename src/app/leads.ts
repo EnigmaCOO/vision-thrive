@@ -1,17 +1,13 @@
 /**
  * Lead delivery.
  *
- * The site is static on Netlify, so there is no server of ours to receive a
- * form. Netlify Forms is: it accepts a url-encoded POST to "/" carrying
- * `form-name`, stores the submission and emails it to whoever is set under
- * Forms -> Form notifications. Free tier: 100 submissions a month.
- *
- * Netlify only accepts a form it found at deploy time, so every form name and
- * field posted here must also exist as a hidden <form> in index.html. Add a
- * field here without adding it there and Netlify silently drops it.
- *
- * Locally, server.ts answers the same POST and writes to data/enquiries.json,
+ * Leads are sent as JSON to /api/lead. On Cloudflare Pages that route is
+ * functions/api/lead.ts, which emails the lead to the team and keeps a copy.
+ * Locally, server.ts answers the same route and writes to data/enquiries.json,
  * so the flow can be tested end to end without deploying.
+ *
+ * Callers fall back to a prefilled email when this throws, so a failed send
+ * never loses a visitor's message.
  */
 
 export type LeadForm = 'chat-lead' | 'proposal';
@@ -29,18 +25,16 @@ export async function sendLead(
   fields: Record<string, string>
 ): Promise<LeadResult> {
   const receipt = makeReceipt();
-  const body = new URLSearchParams({
-    'form-name': form,
-    'bot-field': '',
-    receipt,
-    page: typeof window !== 'undefined' ? window.location.pathname : '',
-    ...fields
-  });
-
-  const res = await fetch('/', {
+  const res = await fetch('/api/lead', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: body.toString()
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      form,
+      'bot-field': '',
+      receipt,
+      page: typeof window !== 'undefined' ? window.location.pathname : '',
+      fields
+    })
   });
 
   if (!res.ok) {

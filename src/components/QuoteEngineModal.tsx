@@ -244,7 +244,7 @@ export const QuoteEngineModal: React.FC<QuoteEngineModalProps> = ({
     setIsSubmitting(true);
 
     try {
-      // Delivered through Netlify Forms (src/app/leads.ts). The old
+      // Delivered to /api/lead (src/app/leads.ts). The old
       // /api/enquiries endpoint only ever existed on the local dev server,
       // so on the live site every submission here returned 404.
       const uploaded = attachments.filter((a) => a.status === 'uploaded');

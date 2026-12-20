@@ -1,3 +1,5 @@
+> **Superseded (December 2026):** the site now deploys to Cloudflare Pages. Follow `docs/deployment.md`; the Netlify steps below are kept for history only.
+
 # Going live: visionthrive.co
 
 Written against commit `beac830`, verified by building and serving `dist/`

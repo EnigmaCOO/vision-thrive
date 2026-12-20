@@ -8,8 +8,8 @@ import { onOpenChat } from '../app/chat';
 /**
  * The lead chat, after Buzz Interactive's: a bubble bottom-right, and a
  * scripted conversation that asks one thing at a time. It is not a live
- * chat and does not pretend to be — every message it collects is delivered
- * through Netlify Forms (src/app/leads.ts) to the team's inbox, and the
+ * chat and does not pretend to be — every message it collects is sent to
+ * the team's inbox through /api/lead (src/app/leads.ts), and the
  * visitor can carry on over WhatsApp or email straight away.
  *
  * Three paths, matching what people actually arrive for:

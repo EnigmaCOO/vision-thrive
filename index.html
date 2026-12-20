@@ -21,24 +21,6 @@
   </head>
   <body class="bg-[var(--paper)] text-[var(--ink)] antialiased selection:bg-[var(--gold)] selection:text-[var(--on-gold)]">
     <div id="root"></div>
-    <!-- Netlify Forms detects forms in the deployed HTML, not in React.
-         These hidden copies declare every field src/app/leads.ts posts;
-         a field missing here is dropped by Netlify without an error. -->
-    <form name="chat-lead" data-netlify="true" netlify-honeypot="bot-field" hidden>
-      <input name="bot-field" /><input name="receipt" /><input name="page" />
-      <input name="intent" /><input name="name" /><input name="contact" />
-      <input name="service" /><input name="budget" /><input name="role" />
-      <input name="portfolio" /><textarea name="message"></textarea>
-      <textarea name="transcript"></textarea>
-    </form>
-    <form name="proposal" data-netlify="true" netlify-honeypot="bot-field" hidden>
-      <input name="bot-field" /><input name="receipt" /><input name="page" />
-      <input name="fullName" /><input name="email" /><input name="organization" />
-      <input name="phone" /><input name="serviceName" /><input name="serviceFamily" />
-      <input name="office" /><input name="budgetRange" /><input name="timeline" />
-      <textarea name="projectBrief"></textarea><input name="attachments" />
-      <input name="marketingConsent" />
-    </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

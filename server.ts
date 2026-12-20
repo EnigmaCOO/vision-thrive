@@ -208,20 +208,19 @@ app.post('/api/enquiries', (req, res) => {
 // On Netlify, src/app/leads.ts posts url-encoded forms to "/" and Netlify
 // Forms takes them. Locally nothing would answer, so this accepts the same
 // POST and stores it alongside the other enquiries.
-app.post('/', (req, res) => {
-  const { 'form-name': formName, 'bot-field': bot, ...fields } = req.body || {};
-  if (!formName) return res.status(400).send('Missing form-name');
-  if (bot) return res.status(200).send('ok');
+// Local stand-in for functions/api/lead.ts (Cloudflare Pages).
+app.post('/api/lead', (req, res) => {
+  const { form, 'bot-field': bot, receipt = '', page = '', fields = {} } = req.body || {};
+  if (form !== 'chat-lead' && form !== 'proposal') return res.status(400).json({ ok: false, error: 'Unknown form.' });
+  if (bot) return res.json({ ok: true, receipt });
+  if (!(fields.contact || fields.email || fields.phone)) {
+    return res.status(422).json({ ok: false, error: 'Leave an email or phone number.' });
+  }
   const enquiries = readEnquiries();
-  enquiries.unshift({
-    id: `lead_${Date.now()}`,
-    form: formName,
-    submittedAt: new Date().toISOString(),
-    ...fields
-  });
+  enquiries.unshift({ id: `lead_${Date.now()}`, form, submittedAt: new Date().toISOString(), receipt, page, ...fields });
   writeEnquiries(enquiries);
-  console.log(`[Vision Thrive] ${formName} received: ${fields.receipt || ''} ${fields.name || fields.fullName || ''}`);
-  res.status(200).send('ok');
+  console.log(`[Vision Thrive] ${form} received: ${receipt} ${fields.name || fields.fullName || ''}`);
+  res.json({ ok: true, receipt, emailed: false, stored: true });
 });
 
 // 4. View Enquiries (for demonstration, audits & verified proof check)

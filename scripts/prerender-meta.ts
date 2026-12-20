@@ -10,10 +10,10 @@
  * plain SPA every route shares the one title in index.html. This step gives
  * each route a real file whose <head> is already correct.
  *
- * Netlify serves an existing file before applying the `/*  ->  /index.html`
- * rewrite (that rule is not `force`d), so /services is answered by
- * dist/services/index.html, while any route without a file still falls
- * through to the SPA.
+ * Cloudflare Pages serves an existing file first and, because dist has no
+ * 404.html, answers every other path with index.html (its SPA mode). So
+ * /services is answered by dist/services.html, while any route
+ * without a file still falls through to the app.
  *
  * Both halves read PAGE_META, so the tags cannot drift apart.
  *
@@ -69,7 +69,11 @@ for (const route of routes) {
   const out =
     route === '/'
       ? path.join(DIST, 'index.html')
-      : path.join(DIST, route.replace(/^\//, ''), 'index.html');
+      : // `services/branding.html`, not `services/branding/index.html`:
+        // Cloudflare serves a .html file at the bare path, while a folder
+        // index gets a 308 to the trailing-slash URL, which would make every
+        // canonical link a redirect.
+        path.join(DIST, `${route.replace(/^\//, '')}.html`);
   await mkdir(path.dirname(out), { recursive: true });
   await writeFile(out, html, 'utf8');
   console.log(`  ${route.padEnd(44)} -> ${path.relative(DIST, out)}`);

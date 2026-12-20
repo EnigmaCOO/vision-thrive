@@ -1,76 +1,95 @@
-# Deploying visionthrive.co
+# Deploying visionthrive.co (Cloudflare Pages)
 
-## What works as a static deploy, and what does not
+The site moved off Netlify in December 2026. Netlify's credit-based plan paused
+production deploys once the team ran out of credits, so pushes to `main` were
+built and then skipped. Cloudflare Pages hosts the same build for free, with
+commercial use allowed, unlimited bandwidth and 500 builds a month
+([limits](https://developers.cloudflare.com/pages/platform/limits/)).
 
-`npm run build` emits a static SPA to `dist/`, and Netlify serves that happily.
+## What ships
 
-**The API does not come with it.** `server.ts` is an Express app that runs only
-in local development. It currently does two things that a static host cannot:
+| Path | What it is |
+|---|---|
+| `dist/` | `npm run build`: the Vite app plus a prerendered page per route, `sitemap.xml` and `robots.txt` |
+| `functions/api/lead.ts` | `POST /api/lead`: chat and proposal leads. Emails the team through Resend and keeps a copy in KV |
+| `public/_headers` | Long caching for `/media` and `/assets`, security headers everywhere |
+| `wrangler.toml` | Project name, output folder, optional KV binding |
 
-1. `POST /api/enquiries` appends to `data/enquiries.json` on disk.
-2. `POST /api/attachments` writes uploaded files to `data/uploads/`.
+There is no `404.html` in `dist`, so Cloudflare runs it as a single-page app:
+any path without a file is answered with `index.html`.
 
-Netlify has no persistent filesystem — a Function's disk is wiped between
-invocations. Ported as-is, **the enquiry form would appear to succeed and
-silently lose every submission.** That is the one thing to fix before pointing
-the domain at it.
+`server.ts` is the local dev server only. It mirrors `/api/lead` by writing to
+`data/enquiries.json`, so the chat can be tested without deploying.
 
-### Options for the enquiry endpoint, cheapest first
+## One-time setup
 
-| Option | Effort | Notes |
-|---|---|---|
-| **Netlify Forms** | Lowest | Add `netlify` + `data-netlify="true"` to the form; submissions land in the Netlify UI with email notifications. Loses the custom receipt ID. |
-| **Netlify Blobs** | Low | Keeps the current JSON-append shape and the `VT-YYYY-XXXXXX` receipt IDs. Needs `@netlify/blobs`. |
-| **External store** | Medium | Supabase/Airtable/CRM webhook. The right answer if enquiries must reach a CRM anyway. |
+### 1. Cloudflare project
 
-Attachments should go to Blobs or object storage in every case; do not base64
-them through a Function with the current 30 MB body limit.
+Either:
 
-## First deploy
+- **Connect GitHub (recommended).** Cloudflare dashboard → Workers & Pages →
+  Create → Pages → Connect to Git → `EnigmaCOO/vision-thrive`, branch `main`.
+  Build command `npm run build`, output directory `dist`. Every push to `main`
+  then deploys, and other branches get preview links.
+- **Or deploy from this machine.** `npx wrangler login`, then
+  `npm run build && npx wrangler pages deploy`.
 
-1. Push this repo to GitHub (see below).
-2. In Netlify: **Add new site → Import an existing project → GitHub**, pick the
-   repo. `netlify.toml` already supplies build command, publish directory and
-   Node version, so the defaults it offers should be left alone.
-3. Deploy. Confirm the build log ends with `dist/index.html`.
+Set the environment variable `NODE_VERSION` = `22` for builds.
 
-## Domain
+### 2. Lead email (free)
 
-`visionthrive.co` is registered. In Netlify: **Domain management → Add a domain
-you already own**, then either
-- point the registrar's nameservers at Netlify DNS (simplest, gets automatic
-  certificates and redirects), or
-- keep DNS where it is and add Netlify's `A`/`CNAME` records by hand.
+1. Create a Resend account with the inbox that should receive leads.
+2. Resend → API keys → create one.
+3. Cloudflare → the Pages project → Settings → Variables and secrets:
+   - `RESEND_API_KEY` (secret): the key
+   - `LEAD_TO`: the inbox that receives leads (comma-separate several)
+4. Redeploy so the settings apply.
 
-Set the primary domain to one of `visionthrive.co` or `www.visionthrive.co` and
-let Netlify redirect the other, so the site has a single canonical host.
+Until `visionthrive.co` is verified in Resend, mail comes from Resend's test
+sender and reaches **only the address the Resend account was created with**.
+After verifying the domain (Resend → Domains, add the DNS records it lists),
+set `LEAD_FROM` to e.g. `Vision Thrive <leads@visionthrive.co>` and any
+`LEAD_TO` works. Free tier: 100 emails a day, 3,000 a month.
+
+### 3. Lead backup (optional, free)
+
+`npx wrangler kv namespace create LEADS`, paste the id into `wrangler.toml`
+(or add the binding under Settings → Bindings, variable name `LEADS`). Each lead
+is then also stored, readable under Storage & databases → KV.
+
+If neither email nor KV works, `/api/lead` answers 502 and the site offers a
+prefilled email instead, so a visitor's message is never silently lost.
+
+### 4. Domain
+
+Cloudflare → the Pages project → Custom domains → add `visionthrive.co` and
+`www.visionthrive.co`. Simplest is moving the domain's nameservers to
+Cloudflare (free plan): certificates and the `www` redirect are then automatic,
+and Cloudflare Email Routing can forward `sales@` and `careers@visionthrive.co`
+to existing inboxes at no cost.
+
+Before switching nameservers, copy every existing DNS record (especially any
+`MX` or `TXT`) into Cloudflare, or mail and verifications break.
+
+### 5. Retire Netlify
+
+Once the Cloudflare site answers on the domain, unlink the repo in Netlify
+(Project configuration → Build & deploy) so a renewed credit balance does not
+start deploying the same code to a host whose lead route no longer exists.
+
+## Known gap
+
+Proposal-form attachments still post to `/api/attachments`, which only the
+local server implements. Live, the form submits without them. Fix with
+Cloudflare R2 when attachments matter.
 
 ## The showreel
 
-`public/media/hero/hero-stream.mp4` ships: the full 93-second reel, uncut, at
-1280x720 / 30fps / ~300 kb/s H.264, **3.6 MB**, encoded with `-movflags
-+faststart` so the `moov` atom sits ahead of the media and playback begins on
-the first chunk rather than after the whole file.
-
-The band uses `preload="none"`, starts fetching only when it scrolls near, and
-pauses when it leaves. "Watch with sound" reuses the same file and resumes at
-the band's current timestamp, so nothing downloads twice.
-
-`hero-source.mp4` is the 36 MB master. It stays **gitignored** and is not
-needed at runtime; keep it for re-encodes. The command used was:
+`public/media/hero/hero-stream.mp4` ships: the full 93-second reel at
+1280x720 / 30fps / ~300 kb/s H.264, **3.6 MB**, with `+faststart` so playback
+begins on the first chunk. `hero-source.mp4` is the 36 MB master, gitignored,
+kept for re-encodes:
 
     ffmpeg -i hero-source.mp4 -vf "scale=1280:-2,fps=30" -c:v libx264 \
       -crf 31 -preset slow -profile:v main -pix_fmt yuv420p -g 60 \
       -movflags +faststart -an hero-stream.mp4
-
-## Pushing to GitHub
-
-The repo is initialised with commits on `main` and the SSH key on this machine
-authenticates as `EnigmaCOO`. It needs an empty **private** repository — private
-because the archive contains client names and ad spend.
-
-    git remote add origin git@github.com:EnigmaCOO/<repo-name>.git
-    git push -u origin main
-
-Then connect that repo in both Netlify and AI Studio, which ends the
-hand-carrying of files between the two.
